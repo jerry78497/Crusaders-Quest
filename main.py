@@ -1,6 +1,6 @@
 """Press Run to execute RUN below; or: python main.py [<name> [args...]] [--record] [--step] [--show] | --list   (esc stops anytime)
 --record saves a marked screenshot to runs/ before every click; --step also waits for Enter/s/q;
---show rings each click on Vysor for 1 s before sending it."""
+--show rings each click on Vysor without delaying it."""
 import ast
 import os
 import sys
@@ -13,6 +13,7 @@ from core import window
 from tasks import battle, daily, fishing, misc
 
 MODE_FLAGS = {"--record": "record", "--step": "step", "--show": "show"}
+SHOW = True  # True: magenta ring on each click + countdown on each wait, on Vysor (same as --show)
 
 # Edit this list, then press Run. Comment out what you don't want; use lambda for arguments.
 RUN = [
@@ -57,6 +58,8 @@ if __name__ == "__main__":
 
     args = [a for a in sys.argv[1:] if a not in MODE_FLAGS]
     inp.modes = {MODE_FLAGS[a] for a in sys.argv[1:] if a in MODE_FLAGS}
+    if SHOW:
+        inp.modes.add("show")
 
     if args and args[0] not in TASKS:
         print(__doc__)

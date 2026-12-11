@@ -1,5 +1,4 @@
 import random
-import time
 
 import keyboard
 
@@ -35,10 +34,10 @@ def click_until_weapon_modification_seccess():
             break
         r_s = random.uniform(-0.1, 0.1)
         inp.click("weapon_modification_newWeapon")
-        time.sleep(0.3+r_s)
-    time.sleep(1.0)
+        inp.wait(0.3+r_s)
+    inp.wait(1.0)
     inp.click("weapon_modification_newWeapon")
-    time.sleep(1.0)
+    inp.wait(1.0)
     inp.click("weapon_modification_ok")
 
 
@@ -63,7 +62,7 @@ def bingo(delay):
 
     for i, pos in enumerate(off_diagonal_targets):
         inp.click_xy(pos[0], pos[1])
-        time.sleep(delay + random.uniform(-0.1, 0.1))
+        inp.wait(delay + random.uniform(-0.1, 0.1))
 
     # 階段二: 等待使用者輸入大獎所在的行號
     prize_index = 0
@@ -85,7 +84,7 @@ def bingo(delay):
         px = x1 + i * step_x
         py = y1 + i * step_y
         inp.click_xy(int(px), int(py))
-        time.sleep(delay + random.uniform(-0.1, 0.1))
+        inp.wait(delay + random.uniform(-0.1, 0.1))
 
     # 階段四: 點擊最後一個格子獲得大獎
     px = x1 + prize_index * step_x
@@ -96,7 +95,7 @@ def bingo(delay):
 def auto_click(num):
     for _ in range(num):
         inp.click("battle_block0")
-        time.sleep(0.23 + random.uniform(-0.05, 0.05))
+        inp.wait(0.23 + random.uniform(-0.05, 0.05))
 
 
 def get_revive_ring(num, delay_check_ring):
@@ -105,32 +104,32 @@ def get_revive_ring(num, delay_check_ring):
     for _ in range(num):
         if vision.see("is_ring_first_block_blue"):
             inp.click("RingOption3_Convert")
-            time.sleep(delay + random.uniform(-0.05, 0.05))
+            inp.wait(delay + random.uniform(-0.05, 0.05))
 
         while retry == True:
             while not vision.see("is_ring_option_retry_green"):
                 inp.click("RingOption_Convert_ok")
-                time.sleep(delay + random.uniform(-0.05, 0.05))
+                inp.wait(delay + random.uniform(-0.05, 0.05))
 
                 if (vision.see("is_ring_option_retry_finish") and
                 not vision.see("is_ring_option_retry_green")):
                     retry = False
                     break
 
-            # time.sleep(delay_check_ring + random.uniform(-0.05, 0.05))
+            # inp.wait(delay_check_ring + random.uniform(-0.05, 0.05))
             input()
             inp.click("RingOption_Convert_Retry")
-            time.sleep(delay + random.uniform(-0.05, 0.05))
+            inp.wait(delay + random.uniform(-0.05, 0.05))
 
         inp.click("RingOption_Convert_Retry_End")
-        time.sleep(delay + random.uniform(-0.05, 0.05))
+        inp.wait(delay + random.uniform(-0.05, 0.05))
         retry = True
 
         if vision.see("is_ring_initailize_blue"):
             inp.click("RingOption_Convert_Initailze")
-            time.sleep(delay + random.uniform(-0.05, 0.05))
+            inp.wait(delay + random.uniform(-0.05, 0.05))
             while not vision.see("is_ring_initailize_ok_blue"):
                 inp.click("RingOption_Convert_ok")
-                time.sleep(delay + random.uniform(-0.05, 0.05))
+                inp.wait(delay + random.uniform(-0.05, 0.05))
             inp.click("RingOption_Convert_Initailze_ok")
-            time.sleep(delay + random.uniform(-0.05, 0.05))
+            inp.wait(delay + random.uniform(-0.05, 0.05))

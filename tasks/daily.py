@@ -1,9 +1,7 @@
 """Daily flows, converted from flows.json. Waits are seconds after each click."""
 import random
-import time
 
 from core import input as inp
-from core import overlay
 from tasks import battle
 from tasks.misc import choose_fruit
 
@@ -12,11 +10,7 @@ WAIT_JITTER = 0.3
 
 def tap(name, wait=1.0):
     inp.click(name)
-    wait += random.uniform(-WAIT_JITTER, WAIT_JITTER)
-    if "show" in inp.modes:
-        overlay.countdown(wait)
-    else:
-        time.sleep(wait)
+    inp.wait(wait + random.uniform(-WAIT_JITTER, WAIT_JITTER))
 
 
 def collect_friends_reward():
@@ -58,7 +52,7 @@ def orchard_harvest():
     tap("orchard_growing0")
     tap("orchard_growing_chooseFruit")
     choose_fruit()
-    time.sleep(1.0)
+    inp.wait(1.0)
     tap("chooseFruit_choose")
     tap("orchard_growing_heros")
     tap("orchard_growing_growing", 2.0)
@@ -69,7 +63,7 @@ def orchard_harvest():
         tap("orchard_growing_growing", 2.0)
     # Scroll the slot list up to reveal the last slot
     inp.drag(766, 358, 766, 188, 0.5)
-    time.sleep(1.0)
+    inp.wait(1.0)
     tap("orchard_growing3")
     tap("orchard_growing3")
     tap("orchard_growing_heros")
@@ -86,7 +80,7 @@ def play_soul_fortress():
     tap("soulFortress_easymode_darkMarch")
     tap("adventure_soulFortress_ready", 3.0)
     battle.play_soul_fortress()
-    time.sleep(10.0)
+    inp.wait(10.0)
 
 
 def play_primal_flames():
@@ -96,7 +90,7 @@ def play_primal_flames():
     tap("adventure_primal_flames_stage1")
     tap("adventure_primal_flames_ready", 3.0)
     battle.play_primal_flames()
-    time.sleep(10.0)
+    inp.wait(10.0)
 
 
 def play_JJC():
@@ -105,7 +99,7 @@ def play_JJC():
     tap("adventure_fighting")
     tap("adventure_fighting_JJC", 2.0)
     battle.play_JJC()
-    time.sleep(10.0)
+    inp.wait(10.0)
 
 
 def play_MaximumAttack():
@@ -118,4 +112,4 @@ def play_MaximumAttack():
     tap("MaximumAttack_SupportArmy_Return", 5.0)
     tap("MaximumAttack_Start", 5.0)
     battle.play_MaximumAttack()
-    time.sleep(10.0)
+    inp.wait(10.0)

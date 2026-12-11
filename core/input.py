@@ -16,7 +16,6 @@ COORDS_PATH = Path("data/coords.json")
 RUNS_DIR = Path("runs")
 JITTER = 5  # px of random offset per click
 DRAG_STEPS = 50
-PREVIEW_SECONDS = 1  # show mode: ring stays this long before the click
 MARK_STYLE = [((0, 0, 0), 5), ((255, 0, 255), 2)]  # black outline, then magenta: visible on any button color
 
 modes = set()  # subset of {"record", "step", "show"}; set by main.py from CLI flags
@@ -40,6 +39,14 @@ def _jitter(v):
     return v + random.uniform(-JITTER, JITTER)
 
 
+def wait(seconds):
+    """Sleep seconds; show mode counts down on Vysor (sub-second waits stay silent)."""
+    if "show" in modes and seconds >= 1:
+        overlay.countdown(seconds)
+    else:
+        time.sleep(seconds)
+
+
 def _checkpoint(label, *xys):
     """Before a click: record/step save a marked screenshot, show rings the spot, step waits for Enter/s/q."""
     global _run_dir, _count
@@ -56,11 +63,9 @@ def _checkpoint(label, *xys):
             cv2.drawMarker(frame, (int(x), int(y)), color, cv2.MARKER_CROSS, 24, thickness)
         cv2.imwrite(str(_run_dir / f"{_count:03d}_{label}.png"), frame)
     if "show" in modes:
-        overlay.mark(xys)  # stays up through the step prompt
-        if "step" not in modes:
-            time.sleep(PREVIEW_SECONDS)
+        overlay.mark(xys)  # no delay: the ring stays up through the step prompt or the next countdown
     answer = input(f"[{_count:03d} {label}] Enter=send  s=skip  q=quit: ").strip().lower() if "step" in modes else ""
-    if "show" in modes:
+    if "show" in modes and "step" in modes:
         overlay.clear()
     if answer == "q":
         raise SystemExit(f"quit at step {_count:03d} {label}")

@@ -32,8 +32,6 @@
 
 ## 架構
 
-- [架構] `--show` 倒數只在 `daily.tap`；battle/misc/fishing 的 `time.sleep` 沒有，需要時抽 `inp.wait` 共用 — `tasks/daily.py:tap` — 2026-12-11
-
 ## Coding
 
 - [coding] 相似度公式對深色寬鬆，暗色背景易假命中（`is_JJC_start`、`is_lord_ready` 在主畫面皆命中）— `core/vision.py:similarity` — 2026-12-11

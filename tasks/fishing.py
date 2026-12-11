@@ -1,5 +1,4 @@
 import random
-import time
 
 from core import input as inp
 from core import vision
@@ -14,27 +13,27 @@ def start_fishing():
     if vision.see("is_waiting_fishing"):
         print("開始釣魚")
         inp.click("fishing_rod")
-        time.sleep(0.8)
+        inp.wait(0.8)
 
 
 def detect_cast_rod():
     while not vision.find_template(vision.grab(), "cast_rod"):
-        time.sleep(0.1)
+        inp.wait(0.1)
     print("下鉤")
     inp.click("fishing_rod")
 
 
 def detect_exclamation_mark():
     while not vision.see("is_exclamation_mark"):
-        time.sleep(0.1)
+        inp.wait(0.1)
     print("起鉤")
     inp.click("fishing_rod")
-    time.sleep(1.5)
+    inp.wait(1.5)
 
 
 def pull_rod2left():
     inp.drag(ROD_POS[0], ROD_POS[1], ROD_DRAG_END[0], ROD_DRAG_END[1], 0.5)
-    time.sleep(1.5)
+    inp.wait(1.5)
 
 
 def pull_the_fish():
@@ -55,7 +54,7 @@ def pull_the_fish():
             time_error = random.uniform(-0.02, 0.02)
             print("mouseUp  ", end='\r')
             inp.release(*ROD_POS)
-            time.sleep(0.1+time_error)
+            inp.wait(0.1+time_error)
 
         if needed_pull_rod2left:
             pull_rod2left()
@@ -63,16 +62,16 @@ def pull_the_fish():
         if fishing_QTE:
             for _ in range(5):
                 inp.click("fishing_rod")
-                time.sleep(0.1)
+                inp.wait(0.1)
 
-    time.sleep(3.0)
+    inp.wait(3.0)
 
 
 def get_fish():
     if vision.see("is_get_fish"):
         print("釣魚結算")
         inp.click("fishing_rod")
-    time.sleep(2.0)
+    inp.wait(2.0)
 
 
 def fishing(fishing_times):
@@ -80,7 +79,7 @@ def fishing(fishing_times):
         start_fishing()
 
         while detected_question():
-            time.sleep(3.0)
+            inp.wait(3.0)
 
         detect_cast_rod()
 

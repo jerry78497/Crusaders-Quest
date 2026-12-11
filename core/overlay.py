@@ -41,14 +41,17 @@ def _run():
     def poll():
         while not _commands.empty():
             command, xys = _commands.get()
-            canvas.delete("all")
             if command == "mark":
+                canvas.delete("mark")
                 for (x, y), (color, thickness) in itertools.product(xys, RING_STYLE):
-                    canvas.create_oval(x - RADIUS, y - RADIUS, x + RADIUS, y + RADIUS, outline=color, width=thickness)
+                    canvas.create_oval(x - RADIUS, y - RADIUS, x + RADIUS, y + RADIUS, outline=color, width=thickness,
+                                       tags="mark")
             elif command == "text":
+                canvas.delete("countdown")  # countdown ticks must not erase the rings
                 canvas.create_text(width - COUNTDOWN_MARGIN, COUNTDOWN_MARGIN, text=xys, anchor="ne",
-                                   fill="yellow", font=("Arial", 28, "bold"))
+                                   fill="yellow", font=("Arial", 28, "bold"), tags="countdown")
             elif command == "clear":
+                canvas.delete("all")
                 canvas.update_idletasks()  # repaint now so the caller's next screen grab is clean
                 xys.set()
         root.after(POLL_MS, poll)
