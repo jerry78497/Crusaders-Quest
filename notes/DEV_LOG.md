@@ -1,0 +1,30 @@
+# Development Log (開發日誌與筆記體系)
+
+> 本文件是開發日誌的入口，同時也是筆記體系的操作手冊。
+> **紀律**：更新日誌只寫重點（一到兩句話），詳細的設計決策、Why/What/How 請寫在 `notes/<NNN>-*.md` 中。
+
+---
+
+## 📐 筆記體系運作模式
+
+### 三層分工
+
+| 檔案 | 角色 | 生命週期 |
+|---|---|---|
+| `notes/DEV_LOG.md` | 開發日誌 + 體系入口（本檔） | append-only |
+| `notes/<NNN>-<slug>.md` | 進行中的議題討論 (Why/What/How/Decisions) | 完成後歸檔 |
+| `notes/archive/` | 已完成的議題歸檔區 | 永久保存 |
+
+### 狀態標記
+
+每條日誌指向 notes 時用 emoji 標出狀態，一眼識別：
+- 🔥 **active** — `notes/NNN-xxx.md`，議題仍在演進，動相關功能前應打開。
+- 📦 **archived** — `notes/archive/NNN-xxx.md`，已完成歸檔，僅作歷史參考。
+
+### 協作動線
+
+1. 開新功能 → 先開 `notes/<topic>.md` 寫 Why/What/How。
+2. 動手中 → 將決策補回 Decisions 區。
+3. 完成 → notes 標 `Status: done` 並搬 `archive/` → 在本檔加一筆一兩句話的重點，帶狀態標記。
+
+---

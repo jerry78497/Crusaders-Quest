@@ -1,0 +1,407 @@
+{
+  "friend": {
+    "x": 1962,
+    "y": 231,
+    "comment": "主畫面-好友"
+  },
+  "friend_send_gift": {
+    "x": 2444,
+    "y": 504,
+    "comment": "好友-交換"
+  },
+  "friend_close": {
+    "x": 2737,
+    "y": 84,
+    "comment": "好友-關閉"
+  },
+  "shop": {
+    "x": 2072,
+    "y": 459,
+    "comment": "主畫面-商店"
+  },
+  "shop_free": {
+    "x": 2106,
+    "y": 141,
+    "comment": "商店-免費"
+  },
+  "shop_free_gift": {
+    "x": 2282,
+    "y": 370,
+    "comment": "商店-免費-禮物"
+  },
+  "gacha_skip": {
+    "x": 2895,
+    "y": 58,
+    "comment": "抽角色-skip"
+  },
+  "gacha_skip_confirm": {
+    "x": 2518,
+    "y": 403,
+    "comment": "抽角色-skip-確認"
+  },
+  "gacha_skip_cancel": {
+    "x": 2366,
+    "y": 403,
+    "comment": "抽角色-skip-取消"
+  },
+  "gacha_confirm": {
+    "x": 2439,
+    "y": 468,
+    "comment": "抽角色-確認"
+  },
+  "get_item": {
+    "x": 2444,
+    "y": 426,
+    "comment": "獲得物品"
+  },
+  "shop_free_equipment": {
+    "x": 2351,
+    "y": 129,
+    "comment": "商店-免費-裝備"
+  },
+  "shop_free_items": {
+    "x": 2446,
+    "y": 129,
+    "comment": "商店-免費-道具"
+  },
+  "shop_close": {
+    "x": 2925,
+    "y": 66,
+    "comment": "商店-關閉"
+  },
+  "adventure": {
+    "x": 2779,
+    "y": 460,
+    "comment": "開始冒險"
+  },
+  "hometown": {
+    "x": 2103,
+    "y": 460,
+    "comment": "城鎮"
+  },
+  "adventure_fishing": {
+    "x": 2670,
+    "y": 460,
+    "comment": "開始冒險-釣魚"
+  },
+  "adventure_orchard": {
+    "x": 2790,
+    "y": 460,
+    "comment": "開始冒險-果樹園"
+  },
+  "orchard_harvestAll": {
+    "x": 2750,
+    "y": 485,
+    "comment": "果樹園-全部收成"
+  },
+  "orchard_harvestAll_ok": {
+    "x": 2444,
+    "y": 486,
+    "comment": "果樹園-全部收成-確認"
+  },
+  "orchard_growing0": {
+    "x": 2750,
+    "y": 230,
+    "comment": "果樹園-栽培0"
+  },
+  "orchard_growing1": {
+    "x": 2750,
+    "y": 315,
+    "comment": "果樹園-栽培1"
+  },
+  "orchard_growing2": {
+    "x": 2750,
+    "y": 385,
+    "comment": "果樹園-栽培2"
+  },
+  "orchard_growing3": {
+    "x": 2750,
+    "y": 420,
+    "comment": "果樹園-栽培3"
+  },
+  "orchard_fruit0": {
+    "x": 2240,
+    "y": 211,
+    "comment": "果樹園-栽培-體力果實"
+  },
+  "orchard_fruit1": {
+    "x": 2450,
+    "y": 211,
+    "comment": "果樹園-栽培-攻擊果實"
+  },
+  "orchard_fruit2": {
+    "x": 2240,
+    "y": 287,
+    "comment": "果樹園-栽培-物防果實"
+  },
+  "orchard_fruit3": {
+    "x": 2450,
+    "y": 287,
+    "comment": "果樹園-栽培-魔防果實"
+  },
+  "orchard_fruit4": {
+    "x": 2240,
+    "y": 357,
+    "comment": "果樹園-栽培-暴擊果實"
+  },
+  "orchard_fruit5": {
+    "x": 2450,
+    "y": 357,
+    "comment": "果樹園-栽培-暴傷果實"
+  },
+  "orchard_fruit6": {
+    "x": 2240,
+    "y": 420,
+    "comment": "果樹園-栽培-命中果實"
+  },
+  "orchard_fruit7": {
+    "x": 2450,
+    "y": 420,
+    "comment": "果樹園-栽培-迴避果實"
+  },
+  "orchard_growing_chooseFruit": {
+    "x": 2280,
+    "y": 165,
+    "comment": "果樹園-栽培-選擇果實"
+  },
+  "chooseFruit_choose": {
+    "x": 2655,
+    "y": 441,
+    "comment": "果樹園-栽培-選擇果實-選擇"
+  },
+  "orchard_growing_heros": {
+    "x": 2642,
+    "y": 470,
+    "comment": "果樹園-栽培-推薦英雄"
+  },
+  "orchard_growing_growing": {
+    "x": 2776,
+    "y": 470,
+    "comment": "果樹園-栽培-栽培"
+  },
+  "orchard_close": {
+    "x": 2834,
+    "y": 68,
+    "comment": "果樹園-關閉"
+  },
+  "battle_start": {
+    "x": 2713,
+    "y": 467,
+    "comment": "點擊開始戰鬥"
+  },
+  "battle_block0": {
+    "x": 2782,
+    "y": 475,
+    "comment": "戰鬥-方塊0"
+  },
+  "battle_block1": {
+    "x": 2695,
+    "y": 475,
+    "comment": "戰鬥-方塊1"
+  },
+  "battle_block2": {
+    "x": 2612,
+    "y": 475,
+    "comment": "戰鬥-方塊2"
+  },
+  "battle_goddess": {
+    "x": 2783,
+    "y": 413,
+    "comment": "戰鬥-女神"
+  },
+  "battle_lord": {
+    "x": 2568,
+    "y": 412,
+    "comment": "戰鬥-領主"
+  },
+  "delegated_battle_ok": {
+    "x": 2442,
+    "y": 460,
+    "comment": "戰鬥-委託戰鬥結果-確認"
+  },
+  "battle_restart": {
+    "x": 2377,
+    "y": 458,
+    "comment": "戰鬥-stage_clear-重新"
+  },
+  "battle_next_stage": {
+    "x": 2564,
+    "y": 458,
+    "comment": "戰鬥-stage_clear-下一個地區"
+  },
+  "battle_return": {
+    "x": 2712,
+    "y": 458,
+    "comment": "戰鬥-stage_clear-返回城鎮"
+  },
+  "adventure_soulFortress": {
+    "x": 2273,
+    "y": 460,
+    "comment": "開始冒險-靈魂要塞"
+  },
+  "adventure_soulFortress_easymode": {
+    "x": 2162,
+    "y": 129,
+    "comment": "開始冒險-靈魂要塞-簡單"
+  },
+  "soulFortress_easymode_darkMarch": {
+    "x": 2277,
+    "y": 193,
+    "comment": "開始冒險-靈魂要塞-簡單-黑暗行軍"
+  },
+  "adventure_soulFortress_ready": {
+    "x": 2673,
+    "y": 442,
+    "comment": "開始冒險-靈魂要塞-準備"
+  },
+  "adventure_primal_flames": {
+    "x": 2399,
+    "y": 460,
+    "comment": "開始冒險-紅蓮之力"
+  },
+  "adventure_primal_flames_stage1": {
+    "x": 2271,
+    "y": 200,
+    "comment": "開始冒險-紅蓮之力-紅蓮之路1"
+  },
+  "adventure_primal_flames_ready": {
+    "x": 2673,
+    "y": 442,
+    "comment": "開始冒險-紅蓮之力-準備"
+  },
+  "weapon_modification_newWeapon": {
+    "x": 2525,
+    "y": 280,
+    "comment": "武器改造-選擇改造選項-改造後(的武器)"
+  },
+  "weapon_modification_ok": {
+    "x": 2536,
+    "y": 473,
+    "comment": "武器改造-選擇改造選項-確認"
+  },
+  "fishing_rod": {
+    "x": 2786,
+    "y": 446,
+    "comment": "點擊釣竿"
+  },
+  "adventure_fighting": {
+    "x": 2284,
+    "y": 331,
+    "comment": "開始冒險-戰鬥"
+  },
+  "adventure_fighting_JJC": {
+    "x": 2200,
+    "y": 300,
+    "comment": "開始冒險-戰鬥-競技場"
+  },
+  "JJC_enter_fight": {
+    "x": 2644,
+    "y": 451,
+    "comment": "開始冒險-戰鬥-競技場-進入戰鬥"
+  },
+  "JJC_add_block": {
+    "x": 2260,
+    "y": 316,
+    "comment": "Buff-增加方塊"
+  },
+  "JJC_block_create_speedup": {
+    "x": 2322,
+    "y": 316,
+    "comment": "Buff-加速方塊"
+  },
+  "JJC_SP_recover": {
+    "x": 2382,
+    "y": 318,
+    "comment": "Buff-SP恢復"
+  },
+  "JJC_prepare_fight": {
+    "x": 2531,
+    "y": 440,
+    "comment": "競技場結算-準備戰鬥"
+  },
+  "JJC_close": {
+    "x": 2725,
+    "y": 99,
+    "comment": "競技場-結束"
+  },
+  "JJC_return": {
+    "x": 2345,
+    "y": 438,
+    "comment": "競技場-返回城鎮"
+  },
+  "adventure_MaximumAttack": {
+    "x": 2741,
+    "y": 326,
+    "comment": "總力戰"
+  },
+  "MaximumAttack_SupportArmy": {
+    "x": 2231,
+    "y": 469,
+    "comment": "總力戰-選擇支援軍"
+  },
+  "MaximumAttack_SupportArmy_cancel": {
+    "x": 2147,
+    "y": 449,
+    "comment": "總力戰-選擇支援軍-全部取消"
+  },
+  "MaximumAttack_SupportArmy_AutoChoose": {
+    "x": 2268,
+    "y": 449,
+    "comment": "總力戰-選擇支援軍-自動部屬"
+  },
+  "MaximumAttack_SupportArmy_Return": {
+    "x": 2793,
+    "y": 81,
+    "comment": "總力戰-選擇支援軍-返回"
+  },
+  "MaximumAttack_Start": {
+    "x": 2781,
+    "y": 477,
+    "comment": "總力戰-入場"
+  },
+  "MaximumAttack_UseArmy": {
+    "x": 2439,
+    "y": 451,
+    "comment": "總力戰內使用支援軍"
+  },
+  "MaximumAttack_Return": {
+    "x": 2612,
+    "y": 459,
+    "comment": "總力戰結算-返回城鎮"
+  },
+  "RingOption1_Convert": {
+    "x": 2581,
+    "y": 299,
+    "comment": "戒指轉換-第一格的轉換"
+  },
+  "RingOption3_Convert": {
+    "x": 2581,
+    "y": 428,
+    "comment": "戒指轉換-第一格的轉換"
+  },
+  "RingOption_Convert_ok": {
+    "x": 2521,
+    "y": 430,
+    "comment": "戒指轉換-確認"
+  },
+  "RingOption_Convert_Retry": {
+    "x": 2750,
+    "y": 418,
+    "comment": "戒指轉換-選項轉換-重新嘗試"
+  },
+  "RingOption_Convert_Retry_End": {
+    "x": 2748,
+    "y": 472,
+    "comment": "戒指轉換-選項轉換-重新嘗試-次數結束"
+  },
+  "RingOption_Convert_Initailze": {
+    "x": 2788,
+    "y": 429,
+    "comment": "戒指轉換-轉換初始化"
+  },
+  "RingOption_Convert_Initailze_ok": {
+    "x": 2751,
+    "y": 468,
+    "comment": "戒指轉換-轉換初始化-確認"
+  }
+}

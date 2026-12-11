@@ -1,0 +1,141 @@
+{
+    "collect_friends_reward": {
+        "steps": [
+            {"action": "click", "target": "friend", "wait": 5.0},
+            {"action": "click", "target": "friend_send_gift", "wait": 5.0},
+            {"action": "click", "target": "friend_close", "wait": 1.0}
+        ],
+        "comment": "每日領好友獎勵"
+    },
+    "collect_shop_reward": {
+        "steps": [
+            {"action": "click", "target": "shop", "wait": 5.0},
+            {"action": "click", "target": "shop_free", "wait": 1.0},
+            {"action": "click", "target": "shop_free_gift", "wait": 20.0},
+            {"action": "click", "target": "gacha_skip", "wait": 1.0},
+            {"action": "click", "target": "gacha_skip_confirm", "wait": 1.0},
+            {"action": "click", "target": "gacha_confirm", "wait": 1.0},
+            {"action": "click", "target": "shop_free_gift", "wait": 2.0},
+            {"action": "click", "target": "get_item", "wait": 1.0},
+            {"action": "click", "target": "shop_free_gift", "wait": 2.0},
+            {"action": "click", "target": "get_item", "wait": 1.0},
+            {"action": "click", "target": "shop_free_gift", "wait": 2.0},
+            {"action": "click", "target": "get_item", "wait": 1.0},
+            {"action": "click", "target": "shop_free_gift", "wait": 2.0},
+            {"action": "click", "target": "get_item", "wait": 1.0},
+            {"action": "click", "target": "shop_free_gift", "wait": 2.0},
+            {"action": "click", "target": "get_item", "wait": 1.0},
+            {"action": "click", "target": "shop_free_gift", "wait": 2.0},
+            {"action": "click", "target": "get_item", "wait": 1.0},
+            {"action": "click", "target": "shop_free_gift", "wait": 2.0},
+            {"action": "click", "target": "get_item", "wait": 1.0},
+            {"action": "click", "target": "shop_free_gift", "wait": 2.0},
+            {"action": "click", "target": "get_item", "wait": 1.0},
+            {"action": "click", "target": "shop_free_equipment", "wait": 1.0},
+            {"action": "click", "target": "shop_free_gift", "wait": 2.0},
+            {"action": "click", "target": "get_item", "wait": 1.0},
+            {"action": "click", "target": "shop_free_gift", "wait": 2.0},
+            {"action": "click", "target": "get_item", "wait": 1.0},
+            {"action": "click", "target": "shop_free_gift", "wait": 2.0},
+            {"action": "click", "target": "get_item", "wait": 1.0},
+            {"action": "click", "target": "shop_free_gift", "wait": 2.0},
+            {"action": "click", "target": "get_item", "wait": 1.0},
+            {"action": "click", "target": "shop_free_gift", "wait": 2.0},
+            {"action": "click", "target": "get_item", "wait": 1.0},
+            {"action": "click", "target": "shop_free_gift", "wait": 2.0},
+            {"action": "click", "target": "get_item", "wait": 1.0},
+            {"action": "click", "target": "shop_free_gift", "wait": 2.0},
+            {"action": "click", "target": "get_item", "wait": 1.0},
+            {"action": "click", "target": "shop_free_items", "wait": 1.0},
+            {"action": "click", "target": "shop_free_gift", "wait": 2.0},
+            {"action": "click", "target": "get_item", "wait": 1.0},
+            {"action": "click", "target": "shop_free_gift", "wait": 2.0},
+            {"action": "click", "target": "get_item", "wait": 1.0},
+            {"action": "click", "target": "shop_free_gift", "wait": 2.0},
+            {"action": "click", "target": "get_item", "wait": 1.0},
+            {"action": "click", "target": "shop_free_gift", "wait": 2.0},
+            {"action": "click", "target": "get_item", "wait": 1.0},
+            {"action": "click", "target": "shop_free_gift", "wait": 2.0},
+            {"action": "click", "target": "get_item", "wait": 1.0},
+            {"action": "click", "target": "shop_close", "wait": 1.0}
+        ],
+        "comment": "每日領商店獎勵"
+    },
+    "orchard_harvest": {
+        "steps": [
+            {"action": "click", "target": "adventure", "wait": 1.0},
+            {"action": "click", "target": "adventure_orchard", "wait": 3.0},
+            {"action": "click", "target": "orchard_harvestAll", "wait": 3.0},
+            {"action": "click", "target": "orchard_harvestAll_ok", "wait": 1.0},
+            {"action": "click", "target": "orchard_growing0", "wait": 1.0},
+            {"action": "click", "target": "orchard_growing_chooseFruit", "wait": 1.0},
+            {"action": "run_func", "func": "choose_fruit", "wait": 1.0},
+            {"action": "click", "target": "chooseFruit_choose", "wait": 1.0},
+            {"action": "click", "target": "orchard_growing_heros", "wait": 1.0},
+            {"action": "click", "target": "orchard_growing_growing", "wait": 2.0},
+            {"action": "click", "target": "orchard_growing1", "wait": 1.0},
+            {"action": "click", "target": "orchard_growing1", "wait": 1.0},
+            {"action": "click", "target": "orchard_growing_heros", "wait": 1.0},
+            {"action": "click", "target": "orchard_growing_growing", "wait": 2.0},
+            {"action": "click", "target": "orchard_growing2", "wait": 1.0},
+            {"action": "click", "target": "orchard_growing2", "wait": 1.0},
+            {"action": "click", "target": "orchard_growing_heros", "wait": 1.0},
+            {"action": "click", "target": "orchard_growing_growing", "wait": 2.0},
+            {"action": "click", "target": "orchard_growing3", "wait": 1.0},
+            {"action": "click", "target": "orchard_growing3", "wait": 1.0},
+            {"action": "click", "target": "orchard_growing_heros", "wait": 1.0},
+            {"action": "click", "target": "orchard_growing_growing", "wait": 2.0},
+            {"action": "drag", "coords": [2750, 385, 2750, 200], "duration": 0.5},
+            {"action": "click", "target": "orchard_growing3", "wait": 1.0},
+            {"action": "click", "target": "orchard_growing3", "wait": 1.0},
+            {"action": "click", "target": "orchard_growing_heros", "wait": 1.0},
+            {"action": "click", "target": "orchard_growing_growing", "wait": 2.0},
+            {"action": "click", "target": "orchard_close", "wait": 1.0},
+            {"action": "click", "target": "hometown", "wait": 1.0}
+        ],
+        "comment": "果樹園收成"
+    },
+    "play_soul_fortress": {
+        "steps": [
+            {"action": "click", "target": "adventure", "wait": 1.0},
+            {"action": "click", "target": "adventure_soulFortress", "wait": 3.0},
+            {"action": "click", "target": "adventure_soulFortress_easymode", "wait": 1.0},
+            {"action": "click", "target": "soulFortress_easymode_darkMarch", "wait": 1.0},
+            {"action": "click", "target": "adventure_soulFortress_ready", "wait": 3.0},
+            {"action": "run_func", "func": "play_soul_fortress", "wait": 10.0}
+        ],
+        "comment": "進行靈魂要塞"
+    },
+    "play_primal_flames": {
+        "steps": [
+            {"action": "click", "target": "adventure", "wait": 1.0},
+            {"action": "click", "target": "adventure_primal_flames", "wait": 3.0},
+            {"action": "click", "target": "adventure_primal_flames_stage1", "wait": 1.0},
+            {"action": "click", "target": "adventure_primal_flames_ready", "wait": 3.0},
+            {"action": "run_func", "func": "play_primal_flames", "wait": 10.0}
+        ],
+        "comment": "進行紅蓮之力"
+    },
+    "play_JJC": {
+        "steps": [
+            {"action": "click", "target": "adventure", "wait": 1.0},
+            {"action": "click", "target": "adventure_fighting", "wait": 1.0},
+            {"action": "click", "target": "adventure_fighting_JJC", "wait": 2.0},
+            {"action": "run_func", "func": "play_JJC", "wait": 10.0}
+        ],
+        "comment": "競技場刷票"
+    },
+    "play_MaximumAttack": {
+        "steps": [
+            {"action": "click", "target": "adventure", "wait": 1.0},
+            {"action": "click", "target": "adventure_MaximumAttack", "wait": 3.0},
+            {"action": "click", "target": "MaximumAttack_SupportArmy", "wait": 1.0},
+            {"action": "click", "target": "MaximumAttack_SupportArmy_cancel", "wait": 1.0},
+            {"action": "click", "target": "MaximumAttack_SupportArmy_AutoChoose", "wait": 1.0},
+            {"action": "click", "target": "MaximumAttack_SupportArmy_Return", "wait": 5.0},
+            {"action": "click", "target": "MaximumAttack_Start", "wait": 5.0},
+            {"action": "run_func", "func": "play_MaximumAttack", "wait": 10.0}
+        ],
+        "comment": "總力戰"
+    }
+}
