@@ -18,6 +18,8 @@ def collect_friends_reward():
     """每日領好友獎勵"""
     tap("friend", 5.0)
     tap("friend_send_gift", 5.0)
+    tap("friend_tab_received", 2.0)
+    tap("friend_accept_all", 2.0)
     tap("friend_close")
 
 

@@ -9,6 +9,16 @@
     "y": 468,
     "comment": "好友-交換"
   },
+  "friend_tab_received": {
+    "x": 525,
+    "y": 125,
+    "comment": "好友-收到的申請"
+  },
+  "friend_accept_all": {
+    "x": 547,
+    "y": 464,
+    "comment": "好友-收到的申請-全部接受"
+  },
   "friend_close": {
     "x": 754,
     "y": 80,
