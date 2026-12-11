@@ -36,4 +36,5 @@
 
 ## Coding
 
-（目前無）
+- [coding] 相似度公式對深色寬鬆，暗色背景易假命中（`is_JJC_start`、`is_lord_ready` 在主畫面皆命中）— `core/vision.py:similarity` — 2026-12-11
+- [coding] `exclamation_mark` region 舊格式與 `img_matching.rect_to_region` 不一致，寬度會變負數（目前未被呼叫）— `imgproc.py`, `img_matching.py` — 2026-12-11

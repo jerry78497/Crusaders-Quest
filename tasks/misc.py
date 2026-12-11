@@ -1,0 +1,136 @@
+import random
+import time
+
+import keyboard
+
+from core import input as inp
+from core import vision
+
+
+def choose_fruit():
+    idx = random.randint(0, 7)
+    fruit = "orchard_fruit" + str(idx)
+    inp.click(fruit)
+
+
+def detected_question():
+    if vision.see("is_questioning1", "is_questioning2", "is_questioning3",
+                  "is_questioning4", "is_questioning_again"):
+        print("隨機問答!!")
+        return True
+    return False
+
+
+def detected_pause():
+    if vision.see("is_pause0", "is_pause1", "is_pause2", "is_pause3"):
+        print("暫停")
+        return True
+    return False
+
+
+def click_until_weapon_modification_seccess():
+    while not vision.see("is_weapon_modification_seccess"):
+        if keyboard.is_pressed("esc"):
+            print("偵測到中斷指令，退出點擊循環！")
+            break
+        r_s = random.uniform(-0.1, 0.1)
+        inp.click("weapon_modification_newWeapon")
+        time.sleep(0.3+r_s)
+    time.sleep(1.0)
+    inp.click("weapon_modification_newWeapon")
+    time.sleep(1.0)
+    inp.click("weapon_modification_ok")
+
+
+def bingo(delay):
+    # Grid corners converted from old screen coords (2204,170) and (2481,450)
+    GRID_TOP_LEFT = (262, 160)
+    GRID_BOTTOM_RIGHT = (518, 418)
+    x1, y1 = GRID_TOP_LEFT
+    x2, y2 = GRID_BOTTOM_RIGHT
+    step_x = (x2 - x1) / 4.0
+    step_y = (y2 - y1) / 4.0
+
+    # 階段一: 點擊所有非對角線的格子 (共 20 個)
+    print("--- 階段一：開始點擊所有非對角線格子 ---")
+    off_diagonal_targets = []
+    for i in range(5):  # i 代表行 (row)
+        for j in range(5):  # j 代表列 (column)
+            if i == j: continue  # 跳過對角線
+            px = x1 + j * step_x
+            py = y1 + i * step_y
+            off_diagonal_targets.append([int(px), int(py)])
+
+    for i, pos in enumerate(off_diagonal_targets):
+        inp.click_xy(pos[0], pos[1])
+        time.sleep(delay + random.uniform(-0.1, 0.1))
+
+    # 階段二: 等待使用者輸入大獎所在的行號
+    prize_index = 0
+    while True:
+        try:
+            raw_input = input("\n請輸入大獎所在的行號 (0-4): ")
+            prize_index = int(raw_input)
+            if 0 <= prize_index <= 4:
+                break
+            else:
+                print("輸入錯誤，請輸入 0 到 4 之間的數字。")
+        except ValueError:
+            print("輸入無效，請確保您輸入的是一個數字。")
+
+    # 階段三: 點擊對角線上除了大獎以外的 4 個格子
+    print(f"\n--- 階段三：了解，大獎在 {prize_index}。現在開始點擊其餘對角線格子 ---")
+    for i in range(5):
+        if prize_index == i: continue # 跳過大獎格
+        px = x1 + i * step_x
+        py = y1 + i * step_y
+        inp.click_xy(int(px), int(py))
+        time.sleep(delay + random.uniform(-0.1, 0.1))
+
+    # 階段四: 點擊最後一個格子獲得大獎
+    px = x1 + prize_index * step_x
+    py = y1 + prize_index * step_y
+    inp.click_xy(int(px), int(py))
+
+
+def auto_click(num):
+    for _ in range(num):
+        inp.click("battle_block0")
+        time.sleep(0.23 + random.uniform(-0.05, 0.05))
+
+
+def get_revive_ring(num, delay_check_ring):
+    retry = True
+    delay = 0.5
+    for _ in range(num):
+        if vision.see("is_ring_first_block_blue"):
+            inp.click("RingOption3_Convert")
+            time.sleep(delay + random.uniform(-0.05, 0.05))
+
+        while retry == True:
+            while not vision.see("is_ring_option_retry_green"):
+                inp.click("RingOption_Convert_ok")
+                time.sleep(delay + random.uniform(-0.05, 0.05))
+
+                if (vision.see("is_ring_option_retry_finish") and
+                not vision.see("is_ring_option_retry_green")):
+                    retry = False
+                    break
+
+            # time.sleep(delay_check_ring + random.uniform(-0.05, 0.05))
+            input()
+            inp.click("RingOption_Convert_Retry")
+            time.sleep(delay + random.uniform(-0.05, 0.05))
+
+        inp.click("RingOption_Convert_Retry_End")
+        time.sleep(delay + random.uniform(-0.05, 0.05))
+        retry = True
+
+        if vision.see("is_ring_initailize_blue"):
+            inp.click("RingOption_Convert_Initailze")
+            time.sleep(delay + random.uniform(-0.05, 0.05))
+            while not vision.see("is_ring_initailize_ok_blue"):
+                inp.click("RingOption_Convert_ok")
+                time.sleep(delay + random.uniform(-0.05, 0.05))
+            inp.click("RingOption_Convert_Initailze_ok")
+            time.sleep(delay + random.uniform(-0.05, 0.05))

@@ -1,0 +1,618 @@
+{
+  "is_orange_leader": {
+    "x": 350,
+    "y": 116,
+    "target_rgb": [
+      189,
+      48,
+      74
+    ],
+    "tolerance": 0.95,
+    "comment": "戰鬥前判斷橘色位置是否為隊長"
+  },
+  "is_green_leader": {
+    "x": 284,
+    "y": 116,
+    "target_rgb": [
+      189,
+      48,
+      74
+    ],
+    "tolerance": 0.95,
+    "comment": "戰鬥前判斷綠色位置是否為隊長"
+  },
+  "is_blue_leader": {
+    "x": 218,
+    "y": 116,
+    "target_rgb": [
+      189,
+      48,
+      74
+    ],
+    "tolerance": 0.95,
+    "comment": "戰鬥前判斷藍色位置是否為隊長"
+  },
+  "is_blue_ready_btn": {
+    "x": 702,
+    "y": 431,
+    "target_rgb": [
+      72,
+      197,
+      227
+    ],
+    "tolerance": 0.95,
+    "comment": "判斷戰鬥準備介面右下角有沒有藍色開始按鈕"
+  },
+  "is_red_ready_btn": {
+    "x": 732,
+    "y": 434,
+    "target_rgb": [
+      255,
+      127,
+      75
+    ],
+    "tolerance": 0.95,
+    "comment": "判斷戰鬥準備介面右下角有沒有紅色開始按鈕"
+  },
+  "is_battle_start": {
+    "x": 848,
+    "y": 48,
+    "target_rgb": [
+      75,
+      194,
+      223
+    ],
+    "tolerance": 0.85,
+    "comment": "判斷戰鬥是否開始, 右上角是淺藍的暫停符號"
+  },
+  "is_battle_warning": {
+    "x": 848,
+    "y": 48,
+    "target_rgb": [
+      194,
+      36,
+      6
+    ],
+    "tolerance": 0.85,
+    "comment": "判斷is_battle_start有沒有被warning特效干擾"
+  },
+  "is_block0_orange": {
+    "x": 795,
+    "y": 408,
+    "target_rgb": [
+      177,
+      94,
+      38
+    ],
+    "tolerance": 0.95,
+    "comment": "方塊0上方邊緣是橘色"
+  },
+  "is_block0_green": {
+    "x": 795,
+    "y": 408,
+    "target_rgb": [
+      67,
+      131,
+      81
+    ],
+    "tolerance": 0.95,
+    "comment": "方塊0上方邊緣是綠色"
+  },
+  "is_block0_blue": {
+    "x": 795,
+    "y": 408,
+    "target_rgb": [
+      111,
+      109,
+      226
+    ],
+    "tolerance": 0.95,
+    "comment": "方塊0上方邊緣是藍色"
+  },
+  "is_block1_orange": {
+    "x": 715,
+    "y": 408,
+    "target_rgb": [
+      177,
+      94,
+      38
+    ],
+    "tolerance": 0.95,
+    "comment": "方塊1上方邊緣是橘色"
+  },
+  "is_block1_green": {
+    "x": 715,
+    "y": 408,
+    "target_rgb": [
+      67,
+      131,
+      81
+    ],
+    "tolerance": 0.95,
+    "comment": "方塊1上方邊緣是綠色"
+  },
+  "is_block1_blue": {
+    "x": 715,
+    "y": 408,
+    "target_rgb": [
+      111,
+      109,
+      226
+    ],
+    "tolerance": 0.95,
+    "comment": "方塊1上方邊緣是藍色"
+  },
+  "is_block2_orange": {
+    "x": 637,
+    "y": 408,
+    "target_rgb": [
+      177,
+      94,
+      38
+    ],
+    "tolerance": 0.95,
+    "comment": "方塊2上方邊緣是橘色"
+  },
+  "is_block2_green": {
+    "x": 637,
+    "y": 408,
+    "target_rgb": [
+      67,
+      131,
+      81
+    ],
+    "tolerance": 0.95,
+    "comment": "方塊2上方邊緣是綠色"
+  },
+  "is_block2_blue": {
+    "x": 637,
+    "y": 408,
+    "target_rgb": [
+      111,
+      109,
+      226
+    ],
+    "tolerance": 0.95,
+    "comment": "方塊2上方邊緣是藍色"
+  },
+  "is_goddess_ready": {
+    "x": 780,
+    "y": 379,
+    "target_rgb": [
+      162,
+      209,
+      210
+    ],
+    "tolerance": 0.8,
+    "comment": "可釋放女神"
+  },
+  "is_soul_fortress_goddess_ready": {
+    "x": 780,
+    "y": 379,
+    "target_rgb": [
+      152,
+      227,
+      227
+    ],
+    "tolerance": 0.8,
+    "comment": "可釋放女神"
+  },
+  "is_lord_ready": {
+    "x": 642,
+    "y": 380,
+    "target_rgb": [
+      239,
+      72,
+      29
+    ],
+    "tolerance": 0.6,
+    "comment": "可釋放領主"
+  },
+  "is_delegated_battle_ok": {
+    "x": 515,
+    "y": 427,
+    "target_rgb": [
+      73,
+      197,
+      223
+    ],
+    "tolerance": 0.95,
+    "comment": "委託戰鬥結果的藍色確認按鈕"
+  },
+  "is_battle_statistics_btu_appear": {
+    "x": 134,
+    "y": 62,
+    "target_rgb": [
+      248,
+      181,
+      79
+    ],
+    "tolerance": 0.95,
+    "comment": "戰鬥結束後左上角的黃色戰鬥統計按鈕"
+  },
+  "is_return_btu_appear": {
+    "x": 730,
+    "y": 415,
+    "target_rgb": [
+      157,
+      218,
+      80
+    ],
+    "tolerance": 0.95,
+    "comment": "戰鬥結束後左下角的綠色返回城鎮按鈕"
+  },
+  "is_blue_restart_btn": {
+    "x": 421,
+    "y": 411,
+    "target_rgb": [
+      75,
+      200,
+      228
+    ],
+    "tolerance": 0.95,
+    "comment": "戰鬥結束後下方的藍色按鈕 重新"
+  },
+  "is_blue_next_stage_btn": {
+    "x": 594,
+    "y": 440,
+    "target_rgb": [
+      73,
+      198,
+      227
+    ],
+    "tolerance": 0.95,
+    "comment": "戰鬥結束後下方的藍色按鈕 下一個地區"
+  },
+  "is_red_next_stage_btn": {
+    "x": 594,
+    "y": 440,
+    "target_rgb": [
+      255,
+      127,
+      79
+    ],
+    "tolerance": 0.95,
+    "comment": "戰鬥結束後下方的紅色按鈕 下一個地區"
+  },
+  "is_gray_next_stage_btn": {
+    "x": 594,
+    "y": 440,
+    "target_rgb": [
+      155,
+      150,
+      139
+    ],
+    "tolerance": 0.95,
+    "comment": "戰鬥結束後下方的灰色按鈕 下一個地區"
+  },
+  "is_weapon_modification_seccess": {
+    "x": 415,
+    "y": 426,
+    "target_rgb": [
+      72,
+      197,
+      227
+    ],
+    "tolerance": 0.95,
+    "comment": "選擇改造選項-重新嘗試的藍色按鈕"
+  },
+  "is_waiting_fishing": {
+    "x": 107,
+    "y": 174,
+    "target_rgb": [
+      112,
+      104,
+      83
+    ],
+    "tolerance": 0.95,
+    "comment": "正在等待釣魚-左邊裝備欄的棕色區塊"
+  },
+  "is_exclamation_mark": {
+    "x": 203,
+    "y": 251,
+    "target_rgb": [
+      86,
+      85,
+      102
+    ],
+    "tolerance": 0.95,
+    "comment": "魚上鉤了!"
+  },
+  "is_fishing_tightness_bar": {
+    "x": 735,
+    "y": 133,
+    "target_rgb": [
+      144,
+      141,
+      136
+    ],
+    "tolerance": 0.95,
+    "comment": "偵測魚線緊繃度進度條是否出現"
+  },
+  "is_rod_needed_pull": {
+    "x": 628,
+    "y": 126,
+    "target_rgb": [
+      53,
+      117,
+      85
+    ],
+    "tolerance": 0.95,
+    "comment": "魚線緊繃度 中間的暗綠色區域"
+  },
+  "is_fishing_QTE": {
+    "x": 855,
+    "y": 444,
+    "target_rgb": [
+      91,
+      63,
+      39
+    ],
+    "tolerance": 0.95,
+    "comment": "大魚跳出水面 出現QTE"
+  },
+  "is_need_pull_rod2left": {
+    "x": 713,
+    "y": 415,
+    "target_rgb": [
+      255,
+      255,
+      255
+    ],
+    "tolerance": 0.95,
+    "comment": "大魚跳出水面 出現向右箭頭"
+  },
+  "is_get_fish": {
+    "x": 789,
+    "y": 401,
+    "target_rgb": [
+      73,
+      198,
+      228
+    ],
+    "tolerance": 0.95,
+    "comment": "釣魚結果右下方的藍色按鈕-繼續"
+  },
+  "is_questioning1": {
+    "x": 258,
+    "y": 404,
+    "target_rgb": [
+      160,
+      217,
+      79
+    ],
+    "tolerance": 0.95,
+    "comment": "即興問答時間-第一名"
+  },
+  "is_questioning2": {
+    "x": 355,
+    "y": 404,
+    "target_rgb": [
+      160,
+      217,
+      79
+    ],
+    "tolerance": 0.95,
+    "comment": "即興問答時間-第二名"
+  },
+  "is_questioning3": {
+    "x": 452,
+    "y": 404,
+    "target_rgb": [
+      160,
+      217,
+      79
+    ],
+    "tolerance": 0.95,
+    "comment": "即興問答時間-第三名"
+  },
+  "is_questioning4": {
+    "x": 549,
+    "y": 404,
+    "target_rgb": [
+      160,
+      217,
+      79
+    ],
+    "tolerance": 0.95,
+    "comment": "即興問答時間-第四名"
+  },
+  "is_questioning_again": {
+    "x": 687,
+    "y": 404,
+    "target_rgb": [
+      74,
+      199,
+      231
+    ],
+    "tolerance": 0.95,
+    "comment": "即興問答時間-再看一次"
+  },
+  "is_pause0": {
+    "x": 546,
+    "y": 181,
+    "target_rgb": [
+      73,
+      199,
+      229
+    ],
+    "tolerance": 0.95,
+    "comment": "暫停-繼續(藍色按鈕)"
+  },
+  "is_pause1": {
+    "x": 546,
+    "y": 241,
+    "target_rgb": [
+      251,
+      182,
+      82
+    ],
+    "tolerance": 0.95,
+    "comment": "暫停-前往釣魚場(黃色按鈕)"
+  },
+  "is_pause2": {
+    "x": 546,
+    "y": 307,
+    "target_rgb": [
+      161,
+      218,
+      80
+    ],
+    "tolerance": 0.95,
+    "comment": "暫停-設定(綠色按鈕)"
+  },
+  "is_pause3": {
+    "x": 546,
+    "y": 370,
+    "target_rgb": [
+      254,
+      127,
+      77
+    ],
+    "tolerance": 0.95,
+    "comment": "暫停-離開(紅色按鈕)"
+  },
+  "having_JJC_ticket": {
+    "x": 670,
+    "y": 402,
+    "target_rgb": [
+      70,
+      196,
+      225
+    ],
+    "tolerance": 0.95,
+    "comment": "確認是否還有競技場票"
+  },
+  "is_JJC_start": {
+    "x": 402,
+    "y": 439,
+    "target_rgb": [
+      59,
+      38,
+      36
+    ],
+    "tolerance": 0.95,
+    "comment": "確認JJC戰鬥開始時的消塊邊框是否出現"
+  },
+  "is_JJC_stop_btn": {
+    "x": 493,
+    "y": 47,
+    "target_rgb": [
+      76,
+      193,
+      224
+    ],
+    "tolerance": 0.95,
+    "comment": "確認JJC戰鬥畫面上方的藍色按鈕-暫停"
+  },
+  "is_JJC_return": {
+    "x": 466,
+    "y": 409,
+    "target_rgb": [
+      160,
+      217,
+      80
+    ],
+    "tolerance": 0.95,
+    "comment": "確認JJC結算畫面的綠色按鈕-返回城鎮"
+  },
+  "is_JJC_prepare_fight": {
+    "x": 496,
+    "y": 409,
+    "target_rgb": [
+      74,
+      199,
+      228
+    ],
+    "tolerance": 0.95,
+    "comment": "確認JJC結算畫面的藍色按鈕-準備戰鬥"
+  },
+  "is_JJC_no_ticket": {
+    "x": 496,
+    "y": 409,
+    "target_rgb": [
+      156,
+      151,
+      138
+    ],
+    "tolerance": 0.95,
+    "comment": "確認JJC結算畫面的準備戰鬥按鈕為灰色"
+  },
+  "is_MaximumAttack_finished0": {
+    "x": 637,
+    "y": 411,
+    "target_rgb": [
+      160,
+      218,
+      80
+    ],
+    "tolerance": 0.95,
+    "comment": "確認總力戰結算畫面的綠色按鈕-返回城鎮"
+  },
+  "is_MaximumAttack_finished1": {
+    "x": 362,
+    "y": 411,
+    "target_rgb": [
+      161,
+      218,
+      80
+    ],
+    "tolerance": 0.95,
+    "comment": "確認總力戰結算畫面的綠色按鈕-總力戰大廳"
+  },
+  "is_ring_first_block_blue": {
+    "x": 609,
+    "y": 264,
+    "target_rgb": [
+      72,
+      197,
+      226
+    ],
+    "tolerance": 0.95,
+    "comment": "戒指轉換介面中的第一格為藍色"
+  },
+  "is_ring_option_retry_green": {
+    "x": 764,
+    "y": 374,
+    "target_rgb": [
+      162,
+      219,
+      81
+    ],
+    "tolerance": 0.95,
+    "comment": "選擇戒指轉換之後出現重新嘗試的綠色按鈕"
+  },
+  "is_ring_option_retry_finish": {
+    "x": 733,
+    "y": 446,
+    "target_rgb": [
+      70,
+      196,
+      225
+    ],
+    "tolerance": 0.95,
+    "comment": "戒指轉換次數用盡-藍色確認"
+  },
+  "is_ring_initailize_blue": {
+    "x": 798,
+    "y": 387,
+    "target_rgb": [
+      73,
+      197,
+      228
+    ],
+    "tolerance": 0.95,
+    "comment": "戒指轉換初始化為藍色"
+  },
+  "is_ring_initailize_ok_blue": {
+    "x": 764,
+    "y": 420,
+    "target_rgb": [
+      73,
+      198,
+      226
+    ],
+    "tolerance": 0.95,
+    "comment": "戒指轉換初始化-藍色確認"
+  }
+}

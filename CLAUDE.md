@@ -6,3 +6,4 @@
 @notes/COLLAB_EFFICIENCY.md
 @notes/DEV_WORKFLOW.md
 @notes/DEV_LOG.md
+@notes/BACKLOG.md

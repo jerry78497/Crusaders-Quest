@@ -28,3 +28,4 @@
 3. 完成 → notes 標 `Status: done` 並搬 `archive/` → 在本檔加一筆一兩句話的重點，帶狀態標記。
 
 ---
+- 📦 [001 架構重構](notes/archive/001-architecture-refactor.md)：座標改 Vysor 視窗相對、flow 改 Python、`main.py <name>` 統一入口，舊檔已刪。
