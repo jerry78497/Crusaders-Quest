@@ -35,3 +35,4 @@
 - 📦 `main.py` 新增 `SHOW` 開關；所有 task 的等待改走 `inp.wait`，show 模式下全面倒數，點擊不再延遲 1 秒（輕量改動，無 note）。
 - 📦 [004 play_dungeon 次數上限](notes/archive/004-dungeon-run-limit.md)：`play_dungeon(N)` 必填次數，打滿停在結算畫面；刪除 auto_click、fast_click、ran_shoot。
 - 📦 重構後逐一實跑驗證 main.py 所有 task；`fishing_rod` 改為 (789,401) 同時蓋到捲軸與「繼續」；取色與釣魚 QTE 問題記入 BACKLOG（輕量改動，無 note）。
+- 🔥 [005 釣魚稀有魚 QTE](notes/005-fishing-qte.md)：往左拉不穩、點方塊未實作；已收集樣本，大方向待對齊。
