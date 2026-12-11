@@ -29,3 +29,4 @@
 
 ---
 - 📦 [001 架構重構](notes/archive/001-architecture-refactor.md)：座標改 Vysor 視窗相對、flow 改 Python、`main.py <name>` 統一入口，舊檔已刪。
+- 📦 [002 逐步/錄影模式](notes/archive/002-step-debug-mode.md)：新增 `--record` / `--step`，每次點擊前存帶準星截圖，可逐步確認哪一步點歪。

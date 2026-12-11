@@ -1,4 +1,5 @@
-"""Press Run to execute RUN below; or: python main.py <name> [args...] | --list   (esc stops anytime)"""
+"""Press Run to execute RUN below; or: python main.py [<name> [args...]] [--record|--step] | --list   (esc stops anytime)
+--record saves a marked screenshot to runs/ before every click; --step also waits for Enter/s/q."""
 import ast
 import os
 import sys
@@ -6,8 +7,11 @@ from pathlib import Path
 
 import keyboard
 
+from core import input as inp
 from core import window
 from tasks import battle, daily, fishing, misc
+
+MODE_FLAGS = {"--record": "record", "--step": "step"}
 
 # Edit this list, then press Run. Comment out what you don't want; use lambda for arguments.
 RUN = [
@@ -50,16 +54,19 @@ def stop():
 if __name__ == "__main__":
     os.chdir(Path(__file__).parent)  # data/ paths are relative; the Run button may start elsewhere
 
-    if len(sys.argv) > 1 and sys.argv[1] not in TASKS:
+    args = [a for a in sys.argv[1:] if a not in MODE_FLAGS]
+    inp.mode = next((MODE_FLAGS[a] for a in sys.argv[1:] if a in MODE_FLAGS), None)
+
+    if args and args[0] not in TASKS:
         print(__doc__)
         for name, func in TASKS.items():
             print(f"  {name:22s} {(func.__doc__ or '').strip()}")
-        sys.exit(0 if sys.argv[1] == "--list" else 1)
+        sys.exit(0 if args[0] == "--list" else 1)
 
     keyboard.add_hotkey("esc", stop)
     window.attach()
-    if len(sys.argv) > 1:
-        TASKS[sys.argv[1]](*[ast.literal_eval(a) for a in sys.argv[2:]])
+    if args:
+        TASKS[args[0]](*[ast.literal_eval(a) for a in args[1:]])
     else:
         for task in RUN:
             task()

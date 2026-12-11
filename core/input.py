@@ -1,18 +1,26 @@
 import functools
+import itertools
 import json
 import random
 import time
 from pathlib import Path
 
+import cv2
 import win32api
 import win32con
 import win32gui
 
-from core import window
+from core import vision, window
 
 COORDS_PATH = Path("data/coords.json")
+RUNS_DIR = Path("runs")
 JITTER = 5  # px of random offset per click
 DRAG_STEPS = 50
+MARK_STYLE = [((0, 0, 0), 5), ((255, 0, 255), 2)]  # black outline, then magenta: visible on any button color
+
+mode = None  # None | "record" | "step"; set by main.py from CLI flags
+_run_dir = None
+_count = 0
 
 
 @functools.cache
@@ -31,9 +39,35 @@ def _jitter(v):
     return v + random.uniform(-JITTER, JITTER)
 
 
+def _checkpoint(label, *xys):
+    """Record/step mode: save a marked screenshot; in step mode wait for Enter (click), s (skip), q (quit)."""
+    global _run_dir, _count
+    if mode is None:
+        return True
+    if _run_dir is None:
+        _run_dir = RUNS_DIR / time.strftime("%Y%m%d-%H%M%S")
+        _run_dir.mkdir(parents=True)
+    _count += 1
+    frame = vision.grab()
+    for (x, y), (color, thickness) in itertools.product(xys, MARK_STYLE):
+        cv2.drawMarker(frame, (int(x), int(y)), color, cv2.MARKER_CROSS, 24, thickness)
+    cv2.imwrite(str(_run_dir / f"{_count:03d}_{label}.png"), frame)
+    if mode != "step":
+        return True
+    answer = input(f"[{_count:03d} {label}] Enter=send  s=skip  q=quit: ").strip().lower()
+    if answer == "q":
+        raise SystemExit(f"quit at step {_count:03d} {label}")
+    if answer == "s":
+        print(f"skipped {label}")
+        return False
+    return True
+
+
 def click(name):
     """Background-click the named coordinate from coords.json."""
     x, y = int(_jitter(coords()[name]["x"])), int(_jitter(coords()[name]["y"]))
+    if not _checkpoint(name, (x, y)):
+        return
     _send(win32con.WM_LBUTTONDOWN, win32con.MK_LBUTTON, x, y)
     _send(win32con.WM_LBUTTONUP, 0, x, y)
     print(f"click {name} at ({x}, {y})", end='\r')
@@ -42,6 +76,8 @@ def click(name):
 def click_xy(x, y):
     """Background-click a client coordinate with a short human-like press."""
     x, y = _jitter(x), _jitter(y)
+    if not _checkpoint(f"xy_{int(x)}_{int(y)}", (x, y)):
+        return
     _send(win32con.WM_LBUTTONDOWN, win32con.MK_LBUTTON, x, y)
     time.sleep(random.uniform(0.05, 0.1))
     _send(win32con.WM_LBUTTONUP, 0, x, y)
@@ -58,6 +94,8 @@ def release(x, y):
 
 def drag(x1, y1, x2, y2, duration):
     """Background-drag from (x1, y1) to (x2, y2) over duration seconds."""
+    if not _checkpoint("drag", (x1, y1), (x2, y2)):
+        return
     press(x1, y1)
     time.sleep(0.05)
     for i in range(DRAG_STEPS + 1):
