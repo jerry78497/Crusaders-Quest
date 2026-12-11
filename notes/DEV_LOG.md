@@ -31,6 +31,7 @@
 - 📦 [001 架構重構](notes/archive/001-architecture-refactor.md)：座標改 Vysor 視窗相對、flow 改 Python、`main.py <name>` 統一入口，舊檔已刪。
 - 📦 [002 逐步/錄影模式](notes/archive/002-step-debug-mode.md)：新增 `--record` / `--step`，每次點擊前存帶準星截圖，可逐步確認哪一步點歪。
 - 📦 好友獎勵流程加上「收到的申請 → 全部接受」（輕量改動，無 note）。
-- 📦 [004 play_dungeon 次數上限](notes/archive/004-dungeon-run-limit.md)：`play_dungeon(N)` 必填次數，打滿停在結算畫面；刪除 auto_click、fast_click、ran_shoot。
 - 📦 [003 點擊 overlay](notes/archive/003-click-overlay.md)：新增 `--show`（點擊前畫圈 + 等待倒數）與 `tools.show`（只標位置不點擊），三種模式可並用。
 - 📦 `main.py` 新增 `SHOW` 開關；所有 task 的等待改走 `inp.wait`，show 模式下全面倒數，點擊不再延遲 1 秒（輕量改動，無 note）。
+- 📦 [004 play_dungeon 次數上限](notes/archive/004-dungeon-run-limit.md)：`play_dungeon(N)` 必填次數，打滿停在結算畫面；刪除 auto_click、fast_click、ran_shoot。
+- 📦 重構後逐一實跑驗證 main.py 所有 task；`fishing_rod` 改為 (789,401) 同時蓋到捲軸與「繼續」；取色與釣魚 QTE 問題記入 BACKLOG（輕量改動，無 note）。
