@@ -100,24 +100,6 @@ def chain3_battle(leader_color, delay):
     print("三消戰鬥結束")
 
 
-def ran_shoot():
-    count = 0
-    while True:
-        count += 1
-        if vision.see("is_block0_orange"):
-            inp.click("battle_block0")
-            break
-        if vision.see("is_block1_orange"):
-            inp.click("battle_block1")
-            break
-        if vision.see("is_block2_orange"):
-            inp.click("battle_block2")
-            break
-        if count > 150:
-            break
-        inp.wait(0.1)
-
-
 def wait_until_battle_end():
     count = 0
     inp.wait(5.0)
@@ -257,16 +239,6 @@ def play_JJC():
         wait_until_JJC_end()
 
 
-def fast_click():
-    count = 500
-    for _ in range(count):
-        if vision.see("is_block0_orange"):
-            inp.click("battle_block0")
-        if keyboard.is_pressed("esc"):
-            print("偵測到中斷指令，退出點擊循環！")
-            break
-
-
 def play_MaximumAttack():
     while True:
         cond0 = vision.see("is_MaximumAttack_finished0")
@@ -279,12 +251,13 @@ def play_MaximumAttack():
     inp.click("MaximumAttack_Return")
 
 
-def play_dungeon():
+def play_dungeon(times):
+    """Replay the current dungeon `times` runs; stop on the result screen of the last run."""
     leader_color = get_leader_color()
     check_battle_ready()
-    while True:
+    for run in range(1, times + 1):
         wait_until_battle_start()
         chain3_battle(leader_color, 0.5)
         wait_until_battle_end()
-        if not restart_battle():
+        if run == times or not restart_battle():
             break

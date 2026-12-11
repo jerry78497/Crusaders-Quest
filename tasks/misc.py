@@ -92,12 +92,6 @@ def bingo(delay):
     inp.click_xy(int(px), int(py))
 
 
-def auto_click(num):
-    for _ in range(num):
-        inp.click("battle_block0")
-        inp.wait(0.23 + random.uniform(-0.05, 0.05))
-
-
 def get_revive_ring(num, delay_check_ring):
     retry = True
     delay = 0.5

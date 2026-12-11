@@ -35,4 +35,6 @@
 ## Coding
 
 - [coding] 相似度公式對深色寬鬆，暗色背景易假命中（`is_JJC_start`、`is_lord_ready` 在主畫面皆命中）— `core/vision.py:similarity` — 2026-12-11
+- [coding] 方塊顏色單點取色，primal_flames 戰鬥中 block0/1/2 有 20%/29%/40% 取樣判不出顏色（多在動畫/特效時），第 2 關多次點錯；圓形技能方塊（邊緣閃爍）幾乎無法判讀（該次 SHOW=True，但無點擊延遲、洋紅圈不蓋取色點；明天重測確認）— `tasks/battle.py:chain3_battle`, `data/points.json:is_block*` — 2026-12-11
+- [coding] primal_flames 隊長判成藍，實際是綠色中間位，chain3 全程累積錯色；判不出時還會靜默回傳 orange — `tasks/battle.py:get_leader_color` — 2026-12-11
 - [coding] `exclamation_mark` region 舊格式與 `img_matching.rect_to_region` 不一致，寬度會變負數（目前未被呼叫）— `imgproc.py`, `img_matching.py` — 2026-12-11

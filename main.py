@@ -26,10 +26,9 @@ RUN = [
     # daily.play_MaximumAttack,
     # lambda: fishing.fishing(50),
     # lambda: misc.bingo(1.5),
-    # lambda: misc.auto_click(1000),
     # lambda: misc.get_revive_ring(100, 2),
     # misc.click_until_weapon_modification_seccess,
-    # battle.play_dungeon,
+    # lambda: battle.play_dungeon(5),
 ]
 
 DAILY = [daily.collect_friends_reward, daily.collect_shop_reward, daily.orchard_harvest,
@@ -39,12 +38,9 @@ TASKS = {f.__name__: f for f in DAILY} | {
     "all": lambda: [f() for f in DAILY],
     "fishing": fishing.fishing,
     "bingo": misc.bingo,
-    "auto_click": misc.auto_click,
     "get_revive_ring": misc.get_revive_ring,
     "weapon_modification": misc.click_until_weapon_modification_seccess,
     "play_dungeon": battle.play_dungeon,
-    "fast_click": battle.fast_click,
-    "ran_shoot": battle.ran_shoot,
 }
 
 
