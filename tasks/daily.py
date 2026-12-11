@@ -3,6 +3,7 @@ import random
 import time
 
 from core import input as inp
+from core import overlay
 from tasks import battle
 from tasks.misc import choose_fruit
 
@@ -11,7 +12,11 @@ WAIT_JITTER = 0.3
 
 def tap(name, wait=1.0):
     inp.click(name)
-    time.sleep(wait + random.uniform(-WAIT_JITTER, WAIT_JITTER))
+    wait += random.uniform(-WAIT_JITTER, WAIT_JITTER)
+    if "show" in inp.modes:
+        overlay.countdown(wait)
+    else:
+        time.sleep(wait)
 
 
 def collect_friends_reward():

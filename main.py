@@ -1,5 +1,6 @@
-"""Press Run to execute RUN below; or: python main.py [<name> [args...]] [--record|--step] | --list   (esc stops anytime)
---record saves a marked screenshot to runs/ before every click; --step also waits for Enter/s/q."""
+"""Press Run to execute RUN below; or: python main.py [<name> [args...]] [--record] [--step] [--show] | --list   (esc stops anytime)
+--record saves a marked screenshot to runs/ before every click; --step also waits for Enter/s/q;
+--show rings each click on Vysor for 1 s before sending it."""
 import ast
 import os
 import sys
@@ -11,7 +12,7 @@ from core import input as inp
 from core import window
 from tasks import battle, daily, fishing, misc
 
-MODE_FLAGS = {"--record": "record", "--step": "step"}
+MODE_FLAGS = {"--record": "record", "--step": "step", "--show": "show"}
 
 # Edit this list, then press Run. Comment out what you don't want; use lambda for arguments.
 RUN = [
@@ -55,7 +56,7 @@ if __name__ == "__main__":
     os.chdir(Path(__file__).parent)  # data/ paths are relative; the Run button may start elsewhere
 
     args = [a for a in sys.argv[1:] if a not in MODE_FLAGS]
-    inp.mode = next((MODE_FLAGS[a] for a in sys.argv[1:] if a in MODE_FLAGS), None)
+    inp.modes = {MODE_FLAGS[a] for a in sys.argv[1:] if a in MODE_FLAGS}
 
     if args and args[0] not in TASKS:
         print(__doc__)

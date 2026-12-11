@@ -32,7 +32,7 @@
 
 ## 架構
 
-（目前無）
+- [架構] `--show` 倒數只在 `daily.tap`；battle/misc/fishing 的 `time.sleep` 沒有，需要時抽 `inp.wait` 共用 — `tasks/daily.py:tap` — 2026-12-11
 
 ## Coding
 
