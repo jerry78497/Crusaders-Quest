@@ -757,5 +757,16 @@
     ],
     "tolerance": 0.95,
     "comment": "結束鈕變灰 = 完成已達上限（推測，未實測）"
+  },
+  "is_quest_rank_tab_sel": {
+    "x": 547,
+    "y": 128,
+    "target_rgb": [
+      244,
+      238,
+      216
+    ],
+    "tolerance": 0.95,
+    "comment": "任務-排名分頁選中"
   }
 }
