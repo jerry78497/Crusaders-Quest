@@ -1,6 +1,9 @@
 import random
+import re
 import time
+from collections import Counter
 
+import cv2
 import keyboard
 import numpy as np
 
@@ -70,51 +73,81 @@ def chain1_battle(delay):
     print("單消戰鬥結束")
 
 
-BLOCK_ROW = (slice(395, 480), slice(560, 870))  # y, x crop the stability threshold was measured on
-STILL_DIFF = 4  # mean abs frame diff: still 0.1~2.5 (round blocks spin), sliding 10~65
+BORDER_BAND = (slice(406, 413), slice(130, 870))  # y, x: top border line of the whole block row
+BORDER_HUES = {"orange": (5, 22), "green": (40, 85), "blue": (100, 130), "purple": (135, 170)}  # OpenCV hue 0~180
+BLOCK_PITCH = 78.6  # px between block left edges
+BLOCK0_RIGHT = 826  # block0 border right edge when settled
+MIN_SEAM = 11  # blank columns between blocks are 13~15 px; gaps inside a border (icon overlap) are <= 10 px
+BLOCK_WIDTH = 64
+SQUARE_FILL = 0.85  # colored share of the top border: square >= 0.9, round special block's dashed ring 0.1~0.4
+CORNER_DX, CORNER_ROW = 28, 410 - 406  # top corners of a block, x from its center and row inside BORDER_BAND
+DARK_CORNER = 90  # V: a square border covers its corners (112~200), a round block shows the brown floor (50~58)
+CLICK_SETTLE = 0.3  # 0.1~0.3 s after a click the clicked block is a glowing orb that still reads as a block
+UNKNOWN_WAIT = 1.0  # unreadable (glowing) blocks count as not-leader after this
 
 
-def wait_until_blocks_stable():
-    """After a block click, wait until the block row stops sliding (one still frame pair), at most 1.5 s."""
-    inp.wait(0.2)  # the slide starts 0.1~0.2 s after the click
-    end = time.monotonic() + 1.3
-    prev = vision.grab()[BLOCK_ROW].astype(np.int16)
-    while time.monotonic() < end:
-        inp.wait(0.1)
-        frame = vision.grab()[BLOCK_ROW].astype(np.int16)
-        if np.abs(frame - prev).mean() < STILL_DIFF:
-            return
-        prev = frame
+def read_blocks(frame):
+    """Border colors of block0, block1, ... (right to left); 's' = round special block, '?' = unreadable, '.' = empty."""
+    hsv = cv2.cvtColor(frame[BORDER_BAND], cv2.COLOR_BGR2HSV).astype(int)
+    score = hsv[..., 1] * hsv[..., 2] * (hsv[..., 2] >= 120)  # skip the dark saturated shadow under the border
+    h, s, v = hsv[score.argmax(axis=0), np.arange(hsv.shape[1])].T
+    corner_v = hsv[CORNER_ROW, :, 2]
+    white = ((hsv[..., 1] < 60) & (hsv[..., 2] > 200)).any(axis=0)  # white dashes of round special blocks
+    columns = [next((c[0] for c, (lo, hi) in BORDER_HUES.items() if lo <= hh <= hi), ".") if ss >= 90 and vv >= 120
+               else "w" if ww else "." for hh, ss, vv, ww in zip(h, s, v, white)]
+    line = "".join(columns)
+    x0 = BORDER_BAND[1].start
+    blocks, right = [], BLOCK0_RIGHT - x0 + 1
+    for m in reversed(list(re.finditer(r"[^.]+(?:\.{1,%d}[^.]+)*" % (MIN_SEAM - 1), line))):
+        a, b = m.span()
+        n = round((b - a + 14) / BLOCK_PITCH)  # merged/glowing neighbours form one piece n blocks wide
+        if n == 0 or b - a < 12:  # particles
+            continue
+        # a whole blank slot: empty if nothing is right of it, else a white-glowing or vanished block
+        blocks += ["?" if blocks else "."] * round((right - b) / BLOCK_PITCH)
+        right = a
+        for k in reversed(range(n)):
+            pa, pb = a + (b - a) * k // n, a + (b - a) * (k + 1) // n
+            part = line[pa:pb].replace(".", "").replace("w", "")
+            if len(part) >= SQUARE_FILL * BLOCK_WIDTH:
+                blocks.append(Counter(part).most_common(1)[0][0])
+                continue
+            # dashed or glowing border: round special block if both top corners show the floor
+            cx = (pa + pb) // 2
+            corners = [corner_v[x] for x in (cx - CORNER_DX, cx + CORNER_DX) if 0 <= x < len(corner_v)]
+            blocks.append("s" if max(corners) < DARK_CORNER else "?")
+    return "".join(blocks)
 
 
 def chain3_battle(leader_color):
-    count, count_limit = 0, 60
-    target_block = 0
+    leader = leader_color[0]
+    unknown_deadline = 0
 
-    while (vision.see("is_battle_start") or
-           vision.see("is_battle_warning")) and count < count_limit:
-        count += 1
-        cond0 = vision.see("is_goddess_ready")
-        cond1 = vision.see("is_soul_fortress_goddess_ready")
-        if cond0 or cond1:
+    while True:
+        frame = vision.grab()
+        if not (vision.match(frame, "is_battle_start") or vision.match(frame, "is_battle_warning")):
+            break
+        blocks = (read_blocks(frame) + "...")[:3]
+        if "?" in blocks and time.monotonic() < unknown_deadline:
+            inp.wait(0.1)
+            continue
+        if vision.match(frame, "is_goddess_ready") or vision.match(frame, "is_soul_fortress_goddess_ready"):
             inp.click("battle_goddess")
 
-        if vision.see("is_lord_ready"):
+        if vision.match(frame, "is_lord_ready"):
             inp.click("battle_lord")
 
-        name = "is_block" + str(target_block) + "_" + leader_color
-        print(name)
-        while vision.see(name) and target_block < 2:
-            target_block += 1
-            name = "is_block" + str(target_block) + "_" + leader_color
-            print(name)
+        # first non-leader block; three leader blocks in a row fire the chain from block0
+        target_block = next((k for k, c in enumerate(blocks) if c != leader), 0)
 
-        if vision.see(name) and target_block == 2:
-            target_block = 0
-
+        # an empty slot: wait for the next block instead of a click that may land on it as it slides in
+        if blocks[target_block] == ".":
+            inp.wait(0.1)
+            continue
+        print(f"blocks {blocks} -> block{target_block}")
         inp.click("battle_block" + str(target_block))
-        wait_until_blocks_stable()
-        inp.wait(random.uniform(0, 0.1))
+        unknown_deadline = time.monotonic() + CLICK_SETTLE + UNKNOWN_WAIT
+        inp.wait(CLICK_SETTLE + random.uniform(0, 0.1))
     print("三消戰鬥結束")
 
 

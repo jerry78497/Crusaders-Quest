@@ -34,6 +34,5 @@
 
 ## Coding
 
-- ⚠ [coding] 相似度公式對深色寬鬆，暗色背景易假命中（`is_JJC_start`、`is_lord_ready` 在主畫面皆命中；008 改用色相後方塊判定不再依賴它）— `core/vision.py:similarity` — 2026-12-11
-- [coding] 有 Auto 按鈕的關卡方塊整排右移約 27 px，`is_block*` 取色點與 `battle_block*` 點擊點都對不上 — `data/points.json`, `data/coords.json`, `tasks/battle.py:play_dungeon` — 2026-12-12
+- [coding] 相似度公式對深色寬鬆，暗色背景易假命中（`is_JJC_start` 在主畫面命中；方塊已改色相不受影響，`is_lord_ready` 移到 009）— `core/vision.py:similarity` — 2026-12-12
 - [coding] `exclamation_mark` region 舊格式與 `img_matching.rect_to_region` 不一致，寬度會變負數（目前未被呼叫）— `imgproc.py`, `img_matching.py` — 2026-12-11

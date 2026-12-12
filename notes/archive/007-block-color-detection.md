@@ -1,6 +1,6 @@
 # 方塊顏色單點取色不穩，chain3 常點錯
 
-Status: done（2026-12-12；穩定辨色的後續改由 [008](../008-block-queue-reading.md) 處理，primal_flames 實跑移到 008 當最終測試）
+Status: done（2026-12-12；穩定辨色的後續改由 [008](008-block-queue-reading.md) 處理，primal_flames 實跑移到 008 當最終測試）
 
 ## Changelog：chain3 點完方塊改為等方塊列停下再判色，取代固定 0.5±0.3 秒延遲
 ### Changed
