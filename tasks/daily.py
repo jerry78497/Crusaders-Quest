@@ -1,6 +1,5 @@
 """Daily flows, converted from flows.json. Waits are seconds after each click."""
 import random
-import time
 
 from core import input as inp
 from core import vision
@@ -8,28 +7,6 @@ from tasks import battle
 from tasks.misc import choose_fruit
 
 WAIT_JITTER = 0.3
-LOADING_BOX = (slice(225, 295), slice(445, 515))  # y, x: center spinner box
-LOADING_MIN_GREEN = 200  # spinner frames have ~520 green px, other screens 0
-READY_TIMEOUT = 60  # claiming many rewards shows one popup each
-MIN_CLICK_GAP = 1.0  # non-battle screens may ignore a click sent too soon after the last
-
-
-def is_loading(frame):
-    """True if the green loading spinner shows at screen center."""
-    b, g, r = (frame[LOADING_BOX][..., i].astype(int) for i in range(3))
-    return int(((g > r + 60) & (g > b + 20)).sum()) > LOADING_MIN_GREEN
-
-
-def wait_ready(*names):
-    """Wait MIN_CLICK_GAP, then poll until every named point hits and no spinner shows; return that frame."""
-    inp.wait(MIN_CLICK_GAP)
-    deadline = time.time() + READY_TIMEOUT
-    while time.time() < deadline:
-        frame = vision.grab()
-        if vision.match(frame, *names) and not is_loading(frame):
-            return frame
-        time.sleep(0.1)
-    raise TimeoutError(f"wait_ready: {names} not ready after {READY_TIMEOUT}s")
 
 
 def tap(name, wait=1.0):
@@ -143,14 +120,14 @@ def collect_quest_reward():
     """任務欄領每日、週獎勵"""
     def claim(tab, tab_selected):
         inp.click(tab)
-        if vision.match(wait_ready(tab_selected), "is_quest_all_grey"):
+        if vision.match(vision.wait_ready(tab_selected), "is_quest_all_grey"):
             return  # nothing left to claim on this tab
         inp.click("quest_all_complete")
-        wait_ready(tab_selected, "is_quest_all_grey", "is_quest_no_popup")
+        vision.wait_ready(tab_selected, "is_quest_all_grey", "is_quest_no_popup")
 
     inp.click("quest_home")
-    wait_ready("is_quest_panel")
+    vision.wait_ready("is_quest_panel")
     claim("quest_daily_tab", "is_quest_daily_tab_sel")
     claim("quest_week_tab", "is_quest_week_tab_sel")
     inp.click("quest_close")
-    wait_ready("is_quest_home")
+    vision.wait_ready("is_quest_home")

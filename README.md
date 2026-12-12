@@ -153,7 +153,7 @@ main.py        入口：python main.py <任務> [參數]；esc 隨時中斷
 config.py      Vysor 視窗標題關鍵字、參考尺寸 960×529
 core/          與遊戲無關的底層
   window.py      找 Vysor 視窗、調回固定尺寸
-  vision.py      截圖、取色比對、模板比對（可吃即時畫面或存檔截圖）
+  vision.py      截圖、取色比對、模板比對、等畫面就緒（wait_ready/wait_any，含 loading 判斷）
   input.py       背景點擊、拖曳、等待；--record / --step / --show 模式也在這裡
   overlay.py     畫在 Vysor 上的標記圈與倒數（--show 用）
 tasks/         遊戲流程
@@ -161,6 +161,7 @@ tasks/         遊戲流程
   daily.py       每日流程：領獎、果樹園、各模式的進場步驟
   fishing.py     釣魚
   misc.py        其他小任務（bingo、復活戒指、武器改造）
+  rank_quest.py  排名任務：完成已完成任務、放棄無框任務
 data/          座標與取色資料（座標皆為 Vysor client area 相對座標）
   coords.json    點擊位置
   points.json    取色判斷點：位置、目標 RGB、門檻

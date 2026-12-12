@@ -438,5 +438,40 @@
     "x": 932,
     "y": 64,
     "comment": "任務-X"
+  },
+  "rank_first_row": {
+    "x": 640,
+    "y": 210,
+    "comment": "任務-排名清單第一條（點擊完成或接取）"
+  },
+  "rank_sort": {
+    "x": 821,
+    "y": 157,
+    "comment": "任務-排名 ▼ 倒序"
+  },
+  "rank_claim": {
+    "x": 756,
+    "y": 440,
+    "comment": "完成任務對話框-結束"
+  },
+  "rank_accept": {
+    "x": 756,
+    "y": 440,
+    "comment": "接取對話框-接受"
+  },
+  "rank_reject": {
+    "x": 756,
+    "y": 388,
+    "comment": "接取/詳情-拒絕"
+  },
+  "rank_up_confirm": {
+    "x": 480,
+    "y": 403,
+    "comment": "任務排名UP!-確認"
+  },
+  "rank_reject_confirm": {
+    "x": 551,
+    "y": 377,
+    "comment": "拒絕任務確認視窗-確認"
   }
 }

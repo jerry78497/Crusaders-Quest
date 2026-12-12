@@ -1,5 +1,6 @@
 import functools
 import json
+import time
 from pathlib import Path
 
 import cv2
@@ -13,6 +14,10 @@ REGIONS_PATH = Path("data/regions.json")
 TEMPLATES_DIR = Path("data/img")
 SCREENS_DIR = Path("data/screens")
 TEMPLATE_THRESHOLD = 0.01  # TM_SQDIFF_NORMED: lower is better
+LOADING_BOX = (slice(225, 295), slice(445, 515))  # y, x: center spinner box
+LOADING_MIN_GREEN = 200  # spinner frames have ~520 green px, other screens 0
+READY_TIMEOUT = 60  # claiming many rewards shows one popup each
+MIN_CLICK_GAP = 1.0  # non-battle screens may ignore a click sent too soon after the last
 
 
 @functools.cache
@@ -71,6 +76,36 @@ def match(frame, *names):
 def see(*names):
     """Grab the live screen once and check that every named point hits."""
     return match(grab(), *names)
+
+
+def is_loading(frame):
+    """True if the green loading spinner shows at screen center."""
+    b, g, r = (frame[LOADING_BOX][..., i].astype(int) for i in range(3))
+    return int(((g > r + 60) & (g > b + 20)).sum()) > LOADING_MIN_GREEN
+
+
+def _poll(check, label):
+    """Wait MIN_CLICK_GAP, then poll until check(frame) is truthy with no spinner showing; return (result, frame)."""
+    from core import input as inp  # local import: core.input imports this module
+    inp.wait(MIN_CLICK_GAP)
+    deadline = time.time() + READY_TIMEOUT
+    while time.time() < deadline:
+        frame = grab()
+        result = not is_loading(frame) and check(frame)
+        if result:
+            return result, frame
+        time.sleep(0.1)
+    raise TimeoutError(f"{label} not ready after {READY_TIMEOUT}s")
+
+
+def wait_ready(*names):
+    """Wait until every named point hits with no spinner showing; return that frame."""
+    return _poll(lambda frame: match(frame, *names), f"wait_ready {names}")[1]
+
+
+def wait_any(*names):
+    """Wait until any named point hits with no spinner showing; return the first name that hits."""
+    return _poll(lambda frame: next((n for n in names if match(frame, n)), None), f"wait_any {names}")[0]
 
 
 def find_template(frame, name):

@@ -636,5 +636,126 @@
     ],
     "tolerance": 0.95,
     "comment": "任務-領獎小窗已消失（X 下方）"
+  },
+  "is_rank_reversed": {
+    "x": 818,
+    "y": 158,
+    "target_rgb": [
+      229,
+      193,
+      58
+    ],
+    "tolerance": 0.95,
+    "comment": "排名 ▼ 已倒序（▲）"
+  },
+  "is_rank_normal": {
+    "x": 818,
+    "y": 158,
+    "target_rgb": [
+      105,
+      77,
+      6
+    ],
+    "tolerance": 0.95,
+    "comment": "排名 ▼ 預設順序（▼）"
+  },
+  "is_rank_claim_dialog": {
+    "x": 770,
+    "y": 432,
+    "target_rgb": [
+      66,
+      150,
+      168
+    ],
+    "tolerance": 0.95,
+    "comment": "完成任務對話框（結束鈕）"
+  },
+  "is_rank_accept_dialog": {
+    "x": 770,
+    "y": 432,
+    "target_rgb": [
+      97,
+      177,
+      190
+    ],
+    "tolerance": 0.95,
+    "comment": "接取對話框（接受鈕）"
+  },
+  "is_rank_first_done": {
+    "x": 755,
+    "y": 210,
+    "target_rgb": [
+      43,
+      35,
+      28
+    ],
+    "tolerance": 0.95,
+    "comment": "排名清單第一列底色變暗 = 已完成"
+  },
+  "is_rank_up_popup": {
+    "x": 470,
+    "y": 117,
+    "target_rgb": [
+      206,
+      176,
+      68
+    ],
+    "tolerance": 0.95,
+    "comment": "任務排名UP! 視窗（標題金字）"
+  },
+  "is_rank_first_plain": {
+    "x": 436,
+    "y": 210,
+    "target_rgb": [
+      74,
+      63,
+      48
+    ],
+    "tolerance": 0.95,
+    "comment": "排名清單第一列無框（普通，未完成）"
+  },
+  "is_rank_reject_dialog": {
+    "x": 770,
+    "y": 380,
+    "target_rgb": [
+      255,
+      128,
+      78
+    ],
+    "tolerance": 0.95,
+    "comment": "接取對話框或詳情框（拒絕鈕）"
+  },
+  "is_rank_reject_confirm": {
+    "x": 530,
+    "y": 368,
+    "target_rgb": [
+      59,
+      198,
+      228
+    ],
+    "tolerance": 0.95,
+    "comment": "拒絕任務確認視窗（確認鈕）"
+  },
+  "is_rank_reject_grey": {
+    "x": 770,
+    "y": 380,
+    "target_rgb": [
+      156,
+      151,
+      140
+    ],
+    "tolerance": 0.95,
+    "comment": "拒絕鈕變灰 = 放棄已達上限"
+  },
+  "is_rank_claim_grey": {
+    "x": 770,
+    "y": 432,
+    "target_rgb": [
+      156,
+      151,
+      140
+    ],
+    "tolerance": 0.95,
+    "comment": "結束鈕變灰 = 完成已達上限（推測，未實測）"
   }
 }
