@@ -36,4 +36,5 @@
 ## Coding
 
 
+- [coding] 點女神後等 `0.1±0.1` 秒，間隔可能接近 0，違反「連續點擊要留間隔」— `tasks/battle.py:JJC_battle` — 2026-12-12
 - [coding] `exclamation_mark` region 舊格式與 `img_matching.rect_to_region` 不一致，寬度會變負數（目前未被呼叫）— `imgproc.py`, `img_matching.py` — 2026-12-11

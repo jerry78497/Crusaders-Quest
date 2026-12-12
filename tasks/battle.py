@@ -86,6 +86,7 @@ CLICK_SETTLE = 0.3  # 0.1~0.3 s after a click the clicked block is a glowing orb
 UNKNOWN_WAIT = 1.0  # unreadable (glowing) blocks count as not-leader after this
 LORD_GAUGE_END = (slice(377, 383), slice(635, 659))  # y, x: right end of the lord gauge, yellow while charging, red when full
 GODDESS_TOUCH = (slice(375, 393), slice(820, 831))  # y, x: "!!" of the TOUCH sign shown when the goddess gauge is full
+SKILL_TAP_GAP = 0.1  # s after a goddess/lord tap before the next tap
 
 
 def read_gauges(frame):
@@ -143,10 +144,13 @@ def chain3_battle(leader_color):
             inp.wait(0.1)
             continue
         goddess_ready, lord_ready = read_gauges(frame)
+        # a tap followed at once by another is dropped by Vysor; gap each one
         if goddess_ready:
             inp.click("battle_goddess")
+            inp.wait(SKILL_TAP_GAP)
         if lord_ready:
             inp.click("battle_lord")
+            inp.wait(SKILL_TAP_GAP)
 
         # first non-leader block; three leader blocks in a row fire the chain from block0
         target_block = next((k for k, c in enumerate(blocks) if c != leader), 0)
