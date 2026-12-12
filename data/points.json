@@ -570,5 +570,71 @@
     ],
     "tolerance": 0.95,
     "comment": "戒指轉換初始化-藍色確認"
+  },
+  "is_quest_home": {
+    "x": 918,
+    "y": 162,
+    "target_rgb": [
+      213,
+      200,
+      160
+    ],
+    "tolerance": 0.95,
+    "comment": "主畫面-任務icon（未開任務欄）"
+  },
+  "is_quest_panel": {
+    "x": 55,
+    "y": 64,
+    "target_rgb": [
+      71,
+      61,
+      45
+    ],
+    "tolerance": 0.95,
+    "comment": "任務欄開啟（標題區）"
+  },
+  "is_quest_daily_tab_sel": {
+    "x": 632,
+    "y": 128,
+    "target_rgb": [
+      244,
+      238,
+      218
+    ],
+    "tolerance": 0.95,
+    "comment": "任務-每日分頁選中"
+  },
+  "is_quest_week_tab_sel": {
+    "x": 715,
+    "y": 128,
+    "target_rgb": [
+      233,
+      229,
+      205
+    ],
+    "tolerance": 0.95,
+    "comment": "任務-週分頁選中"
+  },
+  "is_quest_all_grey": {
+    "x": 760,
+    "y": 165,
+    "target_rgb": [
+      155,
+      151,
+      138
+    ],
+    "tolerance": 0.95,
+    "comment": "任務-全部完成已灰（全領完）"
+  },
+  "is_quest_no_popup": {
+    "x": 850,
+    "y": 240,
+    "target_rgb": [
+      86,
+      70,
+      56
+    ],
+    "tolerance": 0.95,
+    "comment": "任務-領獎小窗已消失（X 下方）"
   }
 }

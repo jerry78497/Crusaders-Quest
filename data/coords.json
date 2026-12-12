@@ -413,5 +413,30 @@
     "x": 767,
     "y": 435,
     "comment": "戒指轉換-轉換初始化-確認"
+  },
+  "quest_home": {
+    "x": 918,
+    "y": 162,
+    "comment": "主畫面-任務icon"
+  },
+  "quest_daily_tab": {
+    "x": 632,
+    "y": 122,
+    "comment": "任務-每日"
+  },
+  "quest_week_tab": {
+    "x": 715,
+    "y": 122,
+    "comment": "任務-週"
+  },
+  "quest_all_complete": {
+    "x": 789,
+    "y": 157,
+    "comment": "任務-全部完成（每日/週）"
+  },
+  "quest_close": {
+    "x": 932,
+    "y": 64,
+    "comment": "任務-X"
   }
 }

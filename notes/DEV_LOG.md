@@ -43,3 +43,4 @@
 - 📦 [009 女神/領主能量條](notes/archive/009-goddess-lord-gauge.md)：女神、領主改讀能量條色相，領主條紅、女神 TOUCH 才點；舊單點判定（領主每幀都成立）已刪。
 - 📦 [010 JJC 等開戰](notes/archive/010-jjc-battle-start.md)：`JJC_battle` 改看暫停鈕等開戰（每 0.1 秒查），取代寫死 6 秒；結束條件改為返回鈕出現且暫停鈕消失；刪除無效的 `is_JJC_start`。
 - 📦 [011 女神/領主點擊間隔](notes/archive/011-goddess-lord-tap-gap.md)：女神、領主點擊後各等 0.1 秒，修好 TOUCH 亮著放不出去與隊長方塊被誤消；README 補「連續點擊要留間隔」。
+- 📦 [012 任務欄領獎](notes/archive/012-quest-reward.md)：新增 `collect_quest_reward`（排 `DAILY` 最後），每步用 `wait_ready` 等取色點命中且無 loading 轉圈再點，點擊後至少隔 1 秒。
