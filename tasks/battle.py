@@ -62,11 +62,11 @@ def chain1_battle(delay):
         time_error = random.uniform(-0.09, 0.09)
         count += 1
         inp.click("battle_goddess")
-        inp.wait(abs(0.1+time_error))
+        inp.wait(SKILL_TAP_GAP)
 
         # if vision.see("is_lord_ready"):
         inp.click("battle_lord")
-        inp.wait(abs(0.1+time_error))
+        inp.wait(SKILL_TAP_GAP)
 
         inp.click("battle_block0")
         inp.wait(delay+time_error)
@@ -281,7 +281,7 @@ def JJC_battle(delay):
             break
 
         inp.click("battle_goddess")
-        inp.wait(0.1+time_error)
+        inp.wait(SKILL_TAP_GAP)
 
         inp.click("battle_block0")
         inp.wait(delay+time_error)
