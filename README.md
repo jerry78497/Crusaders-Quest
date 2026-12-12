@@ -52,6 +52,7 @@ python -m tools.snap <名稱>                  存目前畫面到 data/screens/<
 python -m tools.probe [<截圖名>] [--hit]     列出各取色點是否命中（不給截圖名 = 即時畫面）
 python -m tools.probe <截圖名> --xy 120,45   查某座標的 RGB
 python -m tools.show <點名|x,y> ...          在 Vysor 上標出位置，不點擊
+python -m tools.trace                       手動玩時每次點擊存截圖（乾淨 + 準星）與座標/間隔到 runs/trace-*/，Ctrl+C 結束
 ```
 
 ---
@@ -168,7 +169,7 @@ data/          座標與取色資料（座標皆為 Vysor client area 相對座�
   regions.json   模板比對的搜尋範圍
   img/           模板圖
   screens/       離線驗證用的存檔截圖
-tools/         開發工具：snap（存截圖）、probe（列出命中的點）、show（標位置不點擊）
+tools/         開發工具：snap（存截圖）、probe（列出命中的點）、show（標位置不點擊）、trace（錄手動點擊）
 notes/         開發筆記，入口是 DEV_LOG.md
 runs/          錄影與實跑輸出（git 忽略）
 ```

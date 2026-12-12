@@ -47,6 +47,12 @@ def wait(seconds):
         time.sleep(seconds)
 
 
+def mark_frame(frame, xys):
+    """Draw a crosshair at each (x, y) on frame in place."""
+    for (x, y), (color, thickness) in itertools.product(xys, MARK_STYLE):
+        cv2.drawMarker(frame, (int(x), int(y)), color, cv2.MARKER_CROSS, 24, thickness)
+
+
 def _checkpoint(label, *xys):
     """Before a click: record/step save a marked screenshot, show rings the spot, step waits for Enter/s/q."""
     global _run_dir, _count
@@ -59,8 +65,7 @@ def _checkpoint(label, *xys):
             _run_dir = RUNS_DIR / time.strftime("%Y%m%d-%H%M%S")
             _run_dir.mkdir(parents=True)
         frame = vision.grab()
-        for (x, y), (color, thickness) in itertools.product(xys, MARK_STYLE):
-            cv2.drawMarker(frame, (int(x), int(y)), color, cv2.MARKER_CROSS, 24, thickness)
+        mark_frame(frame, xys)
         cv2.imwrite(str(_run_dir / f"{_count:03d}_{label}.png"), frame)
     if "show" in modes:
         overlay.mark(xys)  # no delay: the ring stays up through the step prompt or the next countdown

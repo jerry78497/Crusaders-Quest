@@ -46,3 +46,4 @@
 - 📦 [012 任務欄領獎](notes/archive/012-quest-reward.md)：新增 `collect_quest_reward`（排 `DAILY` 最後），每步用 `wait_ready` 等取色點命中且無 loading 轉圈再點，點擊後至少隔 1 秒。
 - 🔥 [013 排名任務自動化（總覽）](notes/013-rank-quest-automation.md)：分 4 階段；階段 1 完成，下一步階段 2 任務辨識。
 - 📦 [014 排名任務清單整理](notes/archive/014-rank-list-cleanup.md)：新增 `manage_rank_quests`，放棄無框 → 完成已完成 → 再放棄；已完成看區塊底色、上限看按鈕變灰；`vision` 新增 `wait_any`。
+- 📦 [016 tools.trace](notes/archive/016-click-trace.md)：新增 `tools.trace`，手動玩時每次點擊存乾淨圖、準星圖，並記座標與間隔秒數；`inp.mark_frame` 抽出共用。
