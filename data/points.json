@@ -450,17 +450,6 @@
     "tolerance": 0.95,
     "comment": "確認是否還有競技場票"
   },
-  "is_JJC_start": {
-    "x": 402,
-    "y": 439,
-    "target_rgb": [
-      59,
-      38,
-      36
-    ],
-    "tolerance": 0.95,
-    "comment": "確認JJC戰鬥開始時的消塊邊框是否出現"
-  },
   "is_JJC_stop_btn": {
     "x": 493,
     "y": 47,

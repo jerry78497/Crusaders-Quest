@@ -254,15 +254,16 @@ def check_JJC_tickets():
 
 
 def wait_JJC_start():
+    # poll fast: blocks appear with the stop button and must be clicked right away
     count = 0
-    while not vision.see("is_JJC_start") and count < 20:
-        print(count, "秒", end='\n')
-        inp.wait(1.0)
+    while not vision.see("is_JJC_stop_btn") and count < 300:
+        print("等待JJC開戰:", count // 10, "秒", end='\r')
+        inp.wait(0.1)
         count += 1
 
 
 def JJC_battle(delay):
-    inp.wait(6.0)
+    wait_JJC_start()
     print("JJC_start")
     while True:
         time_error = random.uniform(-0.1, 0.1)
@@ -270,7 +271,9 @@ def JJC_battle(delay):
             print("偵測到中斷指令，退出點擊循環！")
             break
 
-        if vision.see("is_JJC_return"):
+        # need both: is_JJC_return sits on the block row border (a green block may hit it), and a notification can hide the stop button
+        frame = vision.grab()
+        if vision.match(frame, "is_JJC_return") and not vision.match(frame, "is_JJC_stop_btn"):
             break
 
         inp.click("battle_goddess")
