@@ -38,3 +38,4 @@
 - 🔥 [005 釣魚稀有魚 QTE](notes/005-fishing-qte.md)：往左拉不穩、點方塊未實作；已收集樣本，大方向待對齊。
 - 📦 primal_flames 隊長誤判：三格隊長靜態截圖偵測皆正確，實跑也判對，誤判不再重現；原因判為判斷時機，未改碼（輕量驗證，無 note）。
 - 📦 [006 隊長判不出改拋錯](notes/archive/006-leader-color-fail-fast.md)：`get_leader_color` 全不命中時 raise，不再靜默回傳 orange。
+- 🔥 [007 方塊顏色取色不穩](notes/007-block-color-detection.md)：單點取色在特效時判不出，大方向待對齊（候選：多點取樣／多幀投票／區域主色）。
