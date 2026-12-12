@@ -17,8 +17,7 @@ def get_leader_color():
     elif vision.see("is_green_leader"):
         print("隊長為綠色位")
         return "green"
-    print("無法判斷隊長位")
-    return "orange"
+    raise RuntimeError("無法判斷隊長位：is_orange_leader / is_blue_leader / is_green_leader 皆未命中")
 
 
 def check_battle_ready():
