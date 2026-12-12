@@ -40,4 +40,4 @@
 - 📦 [006 隊長判不出改拋錯](notes/archive/006-leader-color-fail-fast.md)：`get_leader_color` 全不命中時 raise，不再靜默回傳 orange。
 - 📦 [007 方塊顏色取色不穩](notes/archive/007-block-color-detection.md)：chain3 點完方塊改為等方塊列停下再判色，取代固定 0.5±0.3 秒延遲；判錯主因是動畫中判色。
 - 📦 [008 方塊順序判讀](notes/archive/008-block-queue-reading.md)：chain3 改用色相讀整排方塊順序，點擊後只等 0.3 秒，圓形特殊方塊用角落判定直接點掉；點擊間隔 0.79 → 0.47 秒，7 場實跑 0 次點掉隊長。
-- 🔥 [009 女神/領主能量條](notes/009-goddess-lord-gauge.md)：判定兩頭錯（滿了沒點、沒滿一直點），改用色相判能量條；大方向待對齊。
+- 📦 [009 女神/領主能量條](notes/archive/009-goddess-lord-gauge.md)：女神、領主改讀能量條色相，領主條紅、女神 TOUCH 才點；舊單點判定（領主每幀都成立）已刪。

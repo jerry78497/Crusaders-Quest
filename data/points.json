@@ -175,39 +175,6 @@
     "tolerance": 0.95,
     "comment": "方塊2上方邊緣是藍色"
   },
-  "is_goddess_ready": {
-    "x": 780,
-    "y": 379,
-    "target_rgb": [
-      162,
-      209,
-      210
-    ],
-    "tolerance": 0.8,
-    "comment": "可釋放女神"
-  },
-  "is_soul_fortress_goddess_ready": {
-    "x": 780,
-    "y": 379,
-    "target_rgb": [
-      152,
-      227,
-      227
-    ],
-    "tolerance": 0.8,
-    "comment": "可釋放女神"
-  },
-  "is_lord_ready": {
-    "x": 642,
-    "y": 380,
-    "target_rgb": [
-      239,
-      72,
-      29
-    ],
-    "tolerance": 0.6,
-    "comment": "可釋放領主"
-  },
   "is_delegated_battle_ok": {
     "x": 515,
     "y": 427,

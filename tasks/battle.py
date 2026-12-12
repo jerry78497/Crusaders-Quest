@@ -84,6 +84,17 @@ CORNER_DX, CORNER_ROW = 28, 410 - 406  # top corners of a block, x from its cent
 DARK_CORNER = 90  # V: a square border covers its corners (112~200), a round block shows the brown floor (50~58)
 CLICK_SETTLE = 0.3  # 0.1~0.3 s after a click the clicked block is a glowing orb that still reads as a block
 UNKNOWN_WAIT = 1.0  # unreadable (glowing) blocks count as not-leader after this
+LORD_GAUGE_END = (slice(377, 383), slice(635, 659))  # y, x: right end of the lord gauge, yellow while charging, red when full
+GODDESS_TOUCH = (slice(375, 393), slice(820, 831))  # y, x: "!!" of the TOUCH sign shown when the goddess gauge is full
+
+
+def read_gauges(frame):
+    """(goddess ready, lord ready) from the gauge colors."""
+    lord = cv2.cvtColor(frame[LORD_GAUGE_END], cv2.COLOR_BGR2HSV)
+    touch = cv2.cvtColor(frame[GODDESS_TOUCH], cv2.COLOR_BGR2HSV)
+    lord_red = (lord[..., 0] <= 12) & (lord[..., 1] > 150) & (lord[..., 2] > 150)
+    touch_blue = (touch[..., 0] >= 80) & (touch[..., 0] <= 125) & (touch[..., 1] > 100)
+    return touch_blue.mean() > 0.2, lord_red.mean() > 0.5
 
 
 def read_blocks(frame):
@@ -131,10 +142,10 @@ def chain3_battle(leader_color):
         if "?" in blocks and time.monotonic() < unknown_deadline:
             inp.wait(0.1)
             continue
-        if vision.match(frame, "is_goddess_ready") or vision.match(frame, "is_soul_fortress_goddess_ready"):
+        goddess_ready, lord_ready = read_gauges(frame)
+        if goddess_ready:
             inp.click("battle_goddess")
-
-        if vision.match(frame, "is_lord_ready"):
+        if lord_ready:
             inp.click("battle_lord")
 
         # first non-leader block; three leader blocks in a row fire the chain from block0

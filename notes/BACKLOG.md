@@ -32,9 +32,11 @@
 
 ## 架構
 
-- [架構] 沒有 README：缺架構地圖、使用方式、遊戲機制說明（DEV_WORKFLOW 收尾步驟會引用架構地圖）— 專案根目錄 — 2026-12-12
+- [架構] README 缺架構地圖與使用方式（已有遊戲機制段，見 README 的 [過渡] 標記）— `README.md` — 2026-12-12
 
 ## Coding
+
+- [coding] STAGE CLEAR 字樣出現後仍會點方塊，直到 `is_battle_start` 消失才離開 `chain3_battle`（多點幾次無效點擊）— `tasks/battle.py:chain3_battle` — 2026-12-12
 
 - [coding] 相似度公式對深色寬鬆，暗色背景易假命中（`is_JJC_start` 在主畫面命中；方塊已改色相不受影響，`is_lord_ready` 移到 009）— `core/vision.py:similarity` — 2026-12-12
 - [coding] `exclamation_mark` region 舊格式與 `img_matching.rect_to_region` 不一致，寬度會變負數（目前未被呼叫）— `imgproc.py`, `img_matching.py` — 2026-12-11
