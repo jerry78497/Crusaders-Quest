@@ -2,7 +2,57 @@
 
 透過 Vysor 投放手機畫面，用截圖判斷畫面、模擬點擊來跑日常、地城與釣魚。
 
-> [過渡] 使用方式待補。
+---
+
+## 使用方式
+
+### 環境
+
+- Windows，Python 3，套件：`opencv-python`、`numpy`、`mss`、`keyboard`、`pywin32`（無 requirements 檔）。
+- 手機用 Vysor 投放，視窗標題要含 `config.py` 的 `WINDOW_KEYWORD`（預設 `XQ`）。啟動時會把視窗調回 960×529，調不動就報錯。
+- 執行時 Vysor 必須可見、不能被其他視窗遮住（截圖用螢幕擷取）。
+
+### 執行任務
+
+**方式 A（日常用）**：編輯 `main.py` 的 `RUN` 清單，取消註解要跑的項目（要帶參數就寫 `lambda`），直接按 Run 或 `python main.py`。清單內的項目依序執行。
+
+```python
+RUN = [
+    # daily.collect_friends_reward,
+    lambda: battle.play_dungeon(4),   # 一般地城連打 4 場，停在最後一場的結算畫面
+]
+```
+
+**方式 B**：命令列指定單一任務。
+
+```
+python main.py --list                 列出所有任務
+python main.py <任務> [參數...]        例：python main.py fishing 50
+python main.py all                    依序跑所有每日流程
+```
+
+- 參數用 Python literal 解析，所以數字、字串、`True` 都能直接寫。
+- 按 `esc` 隨時立刻結束。
+- 起始畫面：`play_dungeon` 要先停在戰鬥準備畫面；每日流程（含 `play_primal_flames`）從主畫面開始，自己會點進關卡。
+
+### 除錯旗標
+
+| 旗標 | 效果 |
+|---|---|
+| `--record` | 每次點擊前存一張標出點擊位置的截圖到 `runs/` |
+| `--step` | 同 `--record`，每次點擊前停下：Enter = 送出、`s` = 略過這次點擊、`q` = 結束 |
+| `--show` | 點擊前在 Vysor 上畫圈，等待時顯示倒數，不延遲點擊 |
+
+旗標可並用，例：`python main.py play_dungeon 2 --record --show`。`main.py` 的 `SHOW = True` 等同永遠加 `--show`。
+
+### 開發工具
+
+```
+python -m tools.snap <名稱>                  存目前畫面到 data/screens/<名稱>.png
+python -m tools.probe [<截圖名>] [--hit]     列出各取色點是否命中（不給截圖名 = 即時畫面）
+python -m tools.probe <截圖名> --xy 120,45   查某座標的 RGB
+python -m tools.show <點名|x,y> ...          在 Vysor 上標出位置，不點擊
+```
 
 ---
 
