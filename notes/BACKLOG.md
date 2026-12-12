@@ -32,6 +32,8 @@
 
 ## 架構
 
+- [架構] 沒有 README：缺架構地圖、使用方式、遊戲機制說明（DEV_WORKFLOW 收尾步驟會引用架構地圖）— 專案根目錄 — 2026-12-12
+
 ## Coding
 
 - [coding] 相似度公式對深色寬鬆，暗色背景易假命中（`is_JJC_start` 在主畫面命中；方塊已改色相不受影響，`is_lord_ready` 移到 009）— `core/vision.py:similarity` — 2026-12-12
