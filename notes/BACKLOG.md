@@ -13,6 +13,7 @@
 - **刪除時機**：
   - 已解決 → 直接刪，變更紀錄由 `DEV_LOG.md` 承擔。
   - 要正式處理 → 開 note 並把內容搬過去，這裡刪掉。
+  - 部分移進 note → 只刪掉搬走的部分，不留「移到 NNN」指標（指標會隨 note 歸檔過時）。
 - **收尾檢視**（`DEV_WORKFLOW.md` 步驟 6）：逐條看過，刪掉已處理的，受本次改動影響的加 `⚠` 標記並回報使用者。
 
 ### 條目格式
@@ -37,5 +38,5 @@
 ## Coding
 
 
-- [coding] 相似度公式對深色寬鬆，暗色背景易假命中（`is_JJC_start` 在主畫面命中；方塊已改色相不受影響，`is_lord_ready` 移到 009）— `core/vision.py:similarity` — 2026-12-12
+- [coding] 相似度公式對深色寬鬆，暗色背景易假命中（`is_JJC_start` 在主畫面命中）— `core/vision.py:similarity` — 2026-12-12
 - [coding] `exclamation_mark` region 舊格式與 `img_matching.rect_to_region` 不一致，寬度會變負數（目前未被呼叫）— `imgproc.py`, `img_matching.py` — 2026-12-11
