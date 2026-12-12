@@ -2,7 +2,7 @@
 
 透過 Vysor 投放手機畫面，用截圖判斷畫面、模擬點擊來跑日常、地城與釣魚。
 
-> [過渡] 架構地圖、使用方式待補。
+> [過渡] 使用方式待補。
 
 ---
 
@@ -83,3 +83,35 @@
 ### 畫面
 
 - 主畫面背景會隨活動、季節換主題，按鈕與 UI 位置不變。取色點不可選在背景上。
+
+---
+
+## 架構地圖
+
+三層：`main.py` 選任務 → `tasks/` 寫流程 → `core/` 提供「看」與「點」。座標與取色點全放 `data/`。
+
+```
+main.py        入口：python main.py <任務> [參數]；esc 隨時中斷
+config.py      Vysor 視窗標題關鍵字、參考尺寸 960×529
+core/          與遊戲無關的底層
+  window.py      找 Vysor 視窗、調回固定尺寸
+  vision.py      截圖、取色比對、模板比對（可吃即時畫面或存檔截圖）
+  input.py       背景點擊、拖曳、等待；--record / --step / --show 模式也在這裡
+  overlay.py     畫在 Vysor 上的標記圈與倒數（--show 用）
+tasks/         遊戲流程
+  battle.py      戰鬥：方塊判讀、三消/單消、女神/領主、各戰鬥模式
+  daily.py       每日流程：領獎、果樹園、各模式的進場步驟
+  fishing.py     釣魚
+  misc.py        其他小任務（bingo、復活戒指、武器改造）
+data/          座標與取色資料（座標皆為 Vysor client area 相對座標）
+  coords.json    點擊位置
+  points.json    取色判斷點：位置、目標 RGB、門檻
+  regions.json   模板比對的搜尋範圍
+  img/           模板圖
+  screens/       離線驗證用的存檔截圖
+tools/         開發工具：snap（存截圖）、probe（列出命中的點）、show（標位置不點擊）
+notes/         開發筆記，入口是 DEV_LOG.md
+runs/          錄影與實跑輸出（git 忽略）
+```
+
+資料流：`tasks/` 呼叫 `vision.see(點名)` 判斷畫面，再用 `inp.click(座標名)` 點擊。新增畫面判斷的做法是「`tools.snap` 存截圖 → 標點寫進 `data/points.json` → `tools.probe` 離線驗證」。
