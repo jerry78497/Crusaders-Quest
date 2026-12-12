@@ -6,6 +6,7 @@ from pathlib import Path
 import cv2
 import mss
 import numpy as np
+import pytesseract
 
 from core import window
 
@@ -13,11 +14,15 @@ POINTS_PATH = Path("data/points.json")
 REGIONS_PATH = Path("data/regions.json")
 TEMPLATES_DIR = Path("data/img")
 SCREENS_DIR = Path("data/screens")
+TESSERACT_PATH = r"C:/Program Files/Tesseract-OCR/tesseract.exe"
+OCR_SCALE = 3  # upscale the pixel font before OCR
 TEMPLATE_THRESHOLD = 0.01  # TM_SQDIFF_NORMED: lower is better
 LOADING_BOX = (slice(225, 295), slice(445, 515))  # y, x: center spinner box
 LOADING_MIN_GREEN = 200  # spinner frames have ~520 green px, other screens 0
 READY_TIMEOUT = 60  # claiming many rewards shows one popup each
 MIN_CLICK_GAP = 1.0  # non-battle screens may ignore a click sent too soon after the last
+
+pytesseract.pytesseract.tesseract_cmd = TESSERACT_PATH
 
 
 @functools.cache
@@ -27,12 +32,16 @@ def points():
 
 
 @functools.cache
+def regions():
+    with open(REGIONS_PATH, encoding="utf-8") as f:
+        return json.load(f)
+
+
+@functools.cache
 def template(name):
     """Return (bgr, alpha_mask, region) for a template in data/img."""
     img = cv2.imread(str(TEMPLATES_DIR / f"{name}.png"), cv2.IMREAD_UNCHANGED)
-    with open(REGIONS_PATH, encoding="utf-8") as f:
-        region = json.load(f)[name]
-    return cv2.cvtColor(img, cv2.COLOR_BGRA2BGR), cv2.extractChannel(img, 3), region
+    return cv2.cvtColor(img, cv2.COLOR_BGRA2BGR), cv2.extractChannel(img, 3), regions()[name]
 
 
 def grab():
@@ -118,3 +127,11 @@ def find_template(frame, name):
         print(f"found {name} score={min_val:.4f} at ({min_loc[0] + r['x']}, {min_loc[1] + r['y']})")
         return True
     return False
+
+
+def read_text(frame, region_name, lang="chi_tra", config="--psm 6"):
+    """OCR the named region from regions.json; return its text with all whitespace removed."""
+    r = regions()[region_name]
+    roi = frame[r["y"]:r["y"] + r["h"], r["x"]:r["x"] + r["w"]]
+    roi = cv2.resize(roi, None, fx=OCR_SCALE, fy=OCR_SCALE, interpolation=cv2.INTER_CUBIC)
+    return "".join(pytesseract.image_to_string(roi, lang=lang, config=config).split())

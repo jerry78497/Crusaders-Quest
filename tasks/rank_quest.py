@@ -1,6 +1,19 @@
-"""Rank quests (排名 tab of the quest panel): complete finished ones, reject plain ones."""
+"""Rank quests (排名 tab of the quest panel): complete finished ones, reject plain ones, read quest dialogs."""
+import csv
+import functools
+import re
+import time
+from difflib import SequenceMatcher
+from pathlib import Path
+
+import cv2
+
 from core import input as inp
 from core import vision
+
+QUESTS_PATH = Path("data/rank_quests.csv")
+GOAL_MIN_RATIO = 0.6  # OCR misreads ~1 char per goal (ratio >= 0.8); an unknown goal scores far lower
+DIGITS_CONFIG = "--psm 7 -c tessedit_char_whitelist=0123456789"
 
 
 def sort_list(reverse):
@@ -59,6 +72,40 @@ def reject_plain():
             print("daily reject cap reached")
             return True
     return False
+
+
+@functools.cache
+def quest_table():
+    with open(QUESTS_PATH, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def title_number(title):
+    """Trailing number of a quest title, "" if none."""
+    return re.search(r"\d*$", title).group()
+
+
+def read_title_number(frame):
+    """Trailing number of the dialog title; a wrapped title puts it alone on line 2."""
+    return title_number(vision.read_text(frame, "quest_title")) or vision.read_text(frame, "quest_title_line2", "eng", DIGITS_CONFIG)
+
+
+def read_quest_detail(frame):
+    """Return the rank_quests.csv row of the quest dialog on frame; None (screenshot saved to runs/) if unknown."""
+    goal = vision.read_text(frame, "quest_goal")
+    score, best = max((SequenceMatcher(None, goal, row["goal"]).ratio(), row["goal"]) for row in quest_table())
+    rows = [row for row in quest_table() if row["goal"] == best] if score >= GOAL_MIN_RATIO else []
+    # same goal, different count (團長嗎1 = 5, 團長嗎4 = 25): only the title number tells them apart
+    if len(rows) > 1:
+        number = read_title_number(frame)
+        rows = [row for row in rows if title_number(row["title"]) == number]
+    if len(rows) == 1:
+        return rows[0]
+    path = inp.RUNS_DIR / time.strftime("unknown_quest-%Y%m%d-%H%M%S.png")
+    path.parent.mkdir(exist_ok=True)
+    cv2.imwrite(str(path), frame)
+    print(f"unknown quest: goal={goal!r} best={best!r} ({score:.2f}), saved {path}")
+    return None
 
 
 def manage_rank_quests():

@@ -44,6 +44,7 @@
 - 📦 [010 JJC 等開戰](notes/archive/010-jjc-battle-start.md)：`JJC_battle` 改看暫停鈕等開戰（每 0.1 秒查），取代寫死 6 秒；結束條件改為返回鈕出現且暫停鈕消失；刪除無效的 `is_JJC_start`。
 - 📦 [011 女神/領主點擊間隔](notes/archive/011-goddess-lord-tap-gap.md)：女神、領主點擊後各等 0.1 秒，修好 TOUCH 亮著放不出去與隊長方塊被誤消；README 補「連續點擊要留間隔」。
 - 📦 [012 任務欄領獎](notes/archive/012-quest-reward.md)：新增 `collect_quest_reward`（排 `DAILY` 最後），每步用 `wait_ready` 等取色點命中且無 loading 轉圈再點，點擊後至少隔 1 秒。
-- 🔥 [013 排名任務自動化（總覽）](notes/013-rank-quest-automation.md)：分 4 階段；階段 1 完成，下一步階段 2 任務辨識。
+- 🔥 [013 排名任務自動化（總覽）](notes/013-rank-quest-automation.md)：分 4 階段；階段 1、2 完成，下一步階段 3 接取與執行（開 017）。
 - 📦 [014 排名任務清單整理](notes/archive/014-rank-list-cleanup.md)：新增 `manage_rank_quests`，放棄無框 → 完成已完成 → 再放棄；已完成看區塊底色、上限看按鈕變灰；`vision` 新增 `wait_any`。
 - 📦 [016 tools.trace](notes/archive/016-click-trace.md)：新增 `tools.trace`，手動玩時每次點擊存乾淨圖、準星圖，並記座標與間隔秒數；`inp.mark_frame` 抽出共用。
+- 📦 [015 排名任務辨識](notes/archive/015-rank-quest-recognition.md)：新增 `read_quest_detail`，OCR 讀對話框目標文字查 `data/rank_quests.csv` 得到次數，同目標再比標題數字；10 張樣本與實機 3 條全對。

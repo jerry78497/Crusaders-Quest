@@ -8,7 +8,8 @@
 
 ### 環境
 
-- Windows，Python 3，套件：`opencv-python`、`numpy`、`mss`、`keyboard`、`pywin32`（無 requirements 檔）。
+- Windows，Python 3，套件：`opencv-python`、`numpy`、`mss`、`keyboard`、`pywin32`、`pytesseract`（無 requirements 檔）。
+- OCR 需安裝 Tesseract（含 `chi_tra` 語言檔）到 `C:/Program Files/Tesseract-OCR`，路徑在 `core/vision.py` 的 `TESSERACT_PATH`。
 - 手機用 Vysor 投放，視窗標題要含 `config.py` 的 `WINDOW_KEYWORD`（預設 `XQ`）。啟動時會把視窗調回 960×529，調不動就報錯。
 - 執行時 Vysor 必須可見、不能被其他視窗遮住（截圖用螢幕擷取）。
 
@@ -154,7 +155,7 @@ main.py        入口：python main.py <任務> [參數]；esc 隨時中斷
 config.py      Vysor 視窗標題關鍵字、參考尺寸 960×529
 core/          與遊戲無關的底層
   window.py      找 Vysor 視窗、調回固定尺寸
-  vision.py      截圖、取色比對、模板比對、等畫面就緒（wait_ready/wait_any，含 loading 判斷）
+  vision.py      截圖、取色比對、模板比對、OCR 讀字、等畫面就緒（wait_ready/wait_any，含 loading 判斷）
   input.py       背景點擊、拖曳、等待；--record / --step / --show 模式也在這裡
   overlay.py     畫在 Vysor 上的標記圈與倒數（--show 用）
 tasks/         遊戲流程
@@ -162,11 +163,12 @@ tasks/         遊戲流程
   daily.py       每日流程：領獎、果樹園、各模式的進場步驟
   fishing.py     釣魚
   misc.py        其他小任務（bingo、復活戒指、武器改造）
-  rank_quest.py  排名任務：完成已完成任務、放棄無框任務
+  rank_quest.py  排名任務：完成已完成任務、放棄無框任務、OCR 讀任務對話框查表
 data/          座標與取色資料（座標皆為 Vysor client area 相對座標）
   coords.json    點擊位置
   points.json    取色判斷點：位置、目標 RGB、門檻
-  regions.json   模板比對的搜尋範圍
+  regions.json   模板比對的搜尋範圍、OCR 裁切範圍
+  rank_quests.csv 排名任務表：標題、目標文字、次數（繁中，未知任務錄製後補）
   img/           模板圖
   screens/       離線驗證用的存檔截圖
 tools/         開發工具：snap（存截圖）、probe（列出命中的點）、show（標位置不點擊）、trace（錄手動點擊）
