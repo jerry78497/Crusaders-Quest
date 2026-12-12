@@ -1,6 +1,8 @@
 import random
+import time
 
 import keyboard
+import numpy as np
 
 from core import input as inp
 from core import vision
@@ -68,13 +70,29 @@ def chain1_battle(delay):
     print("單消戰鬥結束")
 
 
-def chain3_battle(leader_color, delay):
+BLOCK_ROW = (slice(395, 480), slice(560, 870))  # y, x crop the stability threshold was measured on
+STILL_DIFF = 4  # mean abs frame diff: still 0.1~2.5 (round blocks spin), sliding 10~65
+
+
+def wait_until_blocks_stable():
+    """After a block click, wait until the block row stops sliding (one still frame pair), at most 1.5 s."""
+    inp.wait(0.2)  # the slide starts 0.1~0.2 s after the click
+    end = time.monotonic() + 1.3
+    prev = vision.grab()[BLOCK_ROW].astype(np.int16)
+    while time.monotonic() < end:
+        inp.wait(0.1)
+        frame = vision.grab()[BLOCK_ROW].astype(np.int16)
+        if np.abs(frame - prev).mean() < STILL_DIFF:
+            return
+        prev = frame
+
+
+def chain3_battle(leader_color):
     count, count_limit = 0, 60
     target_block = 0
 
     while (vision.see("is_battle_start") or
            vision.see("is_battle_warning")) and count < count_limit:
-        time_error = random.uniform(-0.3, 0.3)
         count += 1
         cond0 = vision.see("is_goddess_ready")
         cond1 = vision.see("is_soul_fortress_goddess_ready")
@@ -95,7 +113,8 @@ def chain3_battle(leader_color, delay):
             target_block = 0
 
         inp.click("battle_block" + str(target_block))
-        inp.wait(delay+time_error)
+        wait_until_blocks_stable()
+        inp.wait(random.uniform(0, 0.1))
     print("三消戰鬥結束")
 
 
@@ -173,7 +192,7 @@ def play_primal_flames():
     while True:
         check_battle_ready()
         wait_until_battle_start()
-        chain3_battle(leader_color, 0.5)
+        chain3_battle(leader_color)
         wait_until_battle_end()
         if not goto_next_stage():
             break
@@ -256,7 +275,7 @@ def play_dungeon(times):
     check_battle_ready()
     for run in range(1, times + 1):
         wait_until_battle_start()
-        chain3_battle(leader_color, 0.5)
+        chain3_battle(leader_color)
         wait_until_battle_end()
         if run == times or not restart_battle():
             break
