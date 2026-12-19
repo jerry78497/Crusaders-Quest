@@ -2,6 +2,7 @@ import random
 import re
 import time
 from collections import Counter
+from itertools import product
 
 import cv2
 import keyboard
@@ -139,6 +140,20 @@ def read_blocks(frame, block0_right=BLOCK0_RIGHT):
     return "".join(blocks)
 
 
+def pick_target(blocks, leader):
+    """Block index to click, or None when an unreadable '?' decides the answer."""
+    # all three white = a freshly merged chain flashing; any block of it fires the whole chain
+    if blocks == "???":
+        return 0
+    # try each '?' as leader and as non-leader; a leader trio (no target) fires from any block
+    targets = {next((k for k, c in enumerate(combo) if c != leader), None)
+               for combo in product(*[(leader, "x") if c == "?" else c for c in blocks])}
+    targets.discard(None)
+    if not targets:
+        return 0
+    return targets.pop() if len(targets) == 1 else None
+
+
 def goddess_used():
     """After a goddess tap: True once TOUCH goes off (the tap worked), False if it stays on (the tap was dropped)."""
     deadline = time.monotonic() + GODDESS_USED_TIMEOUT
@@ -162,9 +177,13 @@ def chain3_battle(leader_color, goddess_target=0, block_dx=0):
         if not (vision.match(frame, "is_battle_start") or vision.match(frame, "is_battle_warning")):
             break
         blocks = (read_blocks(frame, BLOCK0_RIGHT + block_dx) + "...")[:3]
-        if "?" in blocks and time.monotonic() < unknown_deadline:
-            inp.wait(0.1)
-            continue
+        target_block = pick_target(blocks, leader)
+        if target_block is None:
+            if time.monotonic() < unknown_deadline:
+                inp.wait(0.1)
+                continue
+            # waited long enough: unreadable blocks count as not-leader
+            target_block = next(k for k, c in enumerate(blocks) if c != leader)
         goddess_ready, lord_ready = read_gauges(frame)
         # a tap followed at once by another is dropped by Vysor; gap each one
         if goddess_ready:
@@ -179,9 +198,6 @@ def chain3_battle(leader_color, goddess_target=0, block_dx=0):
         if lord_ready and goddess_count >= goddess_target:
             inp.click("battle_lord")
             inp.wait(SKILL_TAP_GAP)
-
-        # first non-leader block; three leader blocks in a row fire the chain from block0
-        target_block = next((k for k, c in enumerate(blocks) if c != leader), 0)
 
         # an empty slot: wait for the next block instead of a click that may land on it as it slides in
         if blocks[target_block] == ".":
