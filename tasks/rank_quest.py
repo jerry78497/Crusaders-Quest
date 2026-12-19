@@ -10,8 +10,16 @@ import cv2
 
 from core import input as inp
 from core import vision
+from tasks import battle
 
 QUESTS_PATH = Path("data/rank_quests.csv")
+# todo: fixed margin for an unexplained overcount (席魯尼絲 counted 10, quest got 9) → find what drops TOUCH without a use
+GODDESS_EXTRA_USES = 3
+GODDESS_TEMPLATES = {  # 任務目標 → data/img/goddess_<name>.png
+    "使用女神亞努特": "anut",
+    "使用女神席魯尼絲": "sylunis",
+    "使用女神克羅諾絲": "chronos",
+}
 GOAL_MIN_RATIO = 0.6  # OCR misreads ~1 char per goal (ratio >= 0.8); an unknown goal scores far lower
 DIGITS_CONFIG = "--psm 7 -c tessedit_char_whitelist=0123456789"
 ROW_PITCH = 62  # px between rank list rows
@@ -119,9 +127,7 @@ def read_quest_detail(frame):
         rows = [row for row in rows if title_number(row["title"]) == number]
     if len(rows) == 1:
         return rows[0]
-    path = inp.RUNS_DIR / time.strftime("unknown_quest-%Y%m%d-%H%M%S.png")
-    path.parent.mkdir(exist_ok=True)
-    cv2.imwrite(str(path), frame)
+    path = inp.save_frame("unknown_quest", frame)
     print(f"unknown quest: goal={goal!r} best={best!r} ({score:.2f}), saved {path}")
     return None
 
@@ -196,3 +202,23 @@ def manage_rank_quests():
         reject_plain()
     inp.click("quest_close")
     vision.wait_ready("is_quest_home")
+
+
+def run_goddess_quest(goal):
+    """Rank quest 使用女神○○: use the goddess enough times at 古代訓練場-4, then let the lord clear the stage."""
+    rows = [row for row in quest_table() if row["goal"] == goal]
+    if len(rows) != 1:
+        raise ValueError(f"rank_quests.csv 找不到唯一的任務目標 {goal!r}（{len(rows)} 列）")
+    count, goddess = int(rows[0]["count"]), GODDESS_TEMPLATES[goal]
+    battle.goto_ancient_training_4()
+    battle.change_team_to_goddess()
+    battle.select_goddess(goddess)
+    battle.check_battle_ready()
+    battle.wait_until_battle_start()
+    battle.disable_auto()
+    used = battle.chain3_battle("green", count + GODDESS_EXTRA_USES, battle.AUTO_LAYOUT_DX)  # leader 九尾狐 is green
+    battle.wait_until_battle_end()
+    if used < count:
+        raise RuntimeError(f"戰鬥結束但女神只用 {used}/{count} 次，任務未達標")
+    inp.click("battle_return")
+    inp.wait(10.0)

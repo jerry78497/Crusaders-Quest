@@ -53,6 +53,14 @@ def mark_frame(frame, xys):
         cv2.drawMarker(frame, (int(x), int(y)), color, cv2.MARKER_CROSS, 24, thickness)
 
 
+def save_frame(prefix, frame):
+    """Save frame to runs/<prefix>-<time>.png for later debugging; return the path."""
+    path = RUNS_DIR / time.strftime(f"{prefix}-%Y%m%d-%H%M%S.png")
+    path.parent.mkdir(exist_ok=True)
+    cv2.imwrite(str(path), frame)
+    return path
+
+
 def _checkpoint(label, *xys):
     """Before a click: record/step save a marked screenshot, show rings the spot, step waits for Enter/s/q."""
     global _run_dir, _count
@@ -80,9 +88,9 @@ def _checkpoint(label, *xys):
     return True
 
 
-def click(name):
-    """Background-click the named coordinate from coords.json."""
-    x, y = int(_jitter(coords()[name]["x"])), int(_jitter(coords()[name]["y"]))
+def click(name, dx=0):
+    """Background-click the named coordinate from coords.json, shifted dx px right."""
+    x, y = int(_jitter(coords()[name]["x"] + dx)), int(_jitter(coords()[name]["y"]))
     if not _checkpoint(name, (x, y)):
         return
     _send(win32con.WM_LBUTTONDOWN, win32con.MK_LBUTTON, x, y)

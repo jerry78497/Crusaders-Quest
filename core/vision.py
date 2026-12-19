@@ -117,16 +117,26 @@ def wait_any(*names):
     return _poll(lambda frame: next((n for n in names if match(frame, n)), None), f"wait_any {names}")[0]
 
 
-def find_template(frame, name):
-    """True if the template appears inside its region on frame."""
+def locate_template(frame, name, blur=False):
+    """Return the (x, y) center of the template inside its region on frame, or None if it is not there.
+
+    blur=True compares 3x3-blurred images: scaled pixel text shifts by half a pixel between screen positions."""
     tmpl, mask, r = template(name)
     roi = frame[r["y"]:r["y"] + r["h"], r["x"]:r["x"] + r["w"]]
+    if blur:
+        roi, tmpl = cv2.GaussianBlur(roi, (3, 3), 0), cv2.GaussianBlur(tmpl, (3, 3), 0)
     result = cv2.matchTemplate(roi, tmpl, cv2.TM_SQDIFF_NORMED, mask=mask)
     min_val, _, min_loc, _ = cv2.minMaxLoc(result)
-    if min_val < TEMPLATE_THRESHOLD:
-        print(f"found {name} score={min_val:.4f} at ({min_loc[0] + r['x']}, {min_loc[1] + r['y']})")
-        return True
-    return False
+    if min_val >= TEMPLATE_THRESHOLD:
+        return None
+    x, y = min_loc[0] + r["x"], min_loc[1] + r["y"]
+    print(f"found {name} score={min_val:.4f} at ({x}, {y})")
+    return x + tmpl.shape[1] // 2, y + tmpl.shape[0] // 2
+
+
+def find_template(frame, name):
+    """True if the template appears inside its region on frame."""
+    return locate_template(frame, name) is not None
 
 
 def read_text(frame, region_name, lang="chi_tra", config="--psm 6"):

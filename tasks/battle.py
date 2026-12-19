@@ -87,6 +87,14 @@ UNKNOWN_WAIT = 1.0  # unreadable (glowing) blocks count as not-leader after this
 LORD_GAUGE_END = (slice(377, 383), slice(635, 659))  # y, x: right end of the lord gauge, yellow while charging, red when full
 GODDESS_TOUCH = (slice(375, 393), slice(820, 831))  # y, x: "!!" of the TOUCH sign shown when the goddess gauge is full
 SKILL_TAP_GAP = 0.1  # s after a goddess/lord tap before the next tap
+AUTO_LAYOUT_DX = 28  # stages with an Auto button (古代訓練場) shift the block row right: block0 right edge 854
+GODDESS_USED_TIMEOUT = 1.0  # a used goddess drops TOUCH within ~0.5 s; late game it refills ~0.5 s later
+AUTO_SHOW_TIMEOUT = 5.0  # the skill bar may still be sliding in when the pause button shows
+AUTO_TOGGLE_TIMEOUT = 3.0  # Auto turns brown well within this after a tap
+GODDESS_LIST_X = 240  # x of the drag that scrolls the 女神之屋 list (inside the left column; 288 is the gap between columns)
+GODDESS_SCROLL = (270, 450)  # y of a 180 px drag; the list scrolls at most 165 px
+GODDESS_SCROLL_HOLD = 0.4  # hold before release so the list stops where the finger stops
+GODDESS_CELL_DY = -22  # click the portrait above the name label
 
 
 def read_gauges(frame):
@@ -98,7 +106,7 @@ def read_gauges(frame):
     return touch_blue.mean() > 0.2, lord_red.mean() > 0.5
 
 
-def read_blocks(frame):
+def read_blocks(frame, block0_right=BLOCK0_RIGHT):
     """Border colors of block0, block1, ... (right to left); 's' = round special block, '?' = unreadable, '.' = empty."""
     hsv = cv2.cvtColor(frame[BORDER_BAND], cv2.COLOR_BGR2HSV).astype(int)
     score = hsv[..., 1] * hsv[..., 2] * (hsv[..., 2] >= 120)  # skip the dark saturated shadow under the border
@@ -109,7 +117,7 @@ def read_blocks(frame):
                else "w" if ww else "." for hh, ss, vv, ww in zip(h, s, v, white)]
     line = "".join(columns)
     x0 = BORDER_BAND[1].start
-    blocks, right = [], BLOCK0_RIGHT - x0 + 1
+    blocks, right = [], block0_right - x0 + 1
     for m in reversed(list(re.finditer(r"[^.]+(?:\.{1,%d}[^.]+)*" % (MIN_SEAM - 1), line))):
         a, b = m.span()
         n = round((b - a + 14) / BLOCK_PITCH)  # merged/glowing neighbours form one piece n blocks wide
@@ -131,15 +139,29 @@ def read_blocks(frame):
     return "".join(blocks)
 
 
-def chain3_battle(leader_color):
+def goddess_used():
+    """After a goddess tap: True once TOUCH goes off (the tap worked), False if it stays on (the tap was dropped)."""
+    deadline = time.monotonic() + GODDESS_USED_TIMEOUT
+    while time.monotonic() < deadline:
+        if not read_gauges(vision.grab())[0]:
+            return True
+        inp.wait(0.05)
+    return False
+
+
+def chain3_battle(leader_color, goddess_target=0, block_dx=0):
+    """Chain-3 blocks until the battle ends; return goddess uses counted.
+
+    goddess_target: hold the lord until the goddess has been used this many times (rank quest 使用女神); 0 = no hold."""
     leader = leader_color[0]
     unknown_deadline = 0
+    goddess_count = 0
 
     while True:
         frame = vision.grab()
         if not (vision.match(frame, "is_battle_start") or vision.match(frame, "is_battle_warning")):
             break
-        blocks = (read_blocks(frame) + "...")[:3]
+        blocks = (read_blocks(frame, BLOCK0_RIGHT + block_dx) + "...")[:3]
         if "?" in blocks and time.monotonic() < unknown_deadline:
             inp.wait(0.1)
             continue
@@ -148,7 +170,13 @@ def chain3_battle(leader_color):
         if goddess_ready:
             inp.click("battle_goddess")
             inp.wait(SKILL_TAP_GAP)
-        if lord_ready:
+            if goddess_target:
+                # count only taps that took: 3 of 13 taps were dropped in the 018 recording
+                if goddess_used():
+                    goddess_count += 1
+                    print(f"女神 {goddess_count}/{goddess_target}")
+                continue  # the poll takes up to 1 s: re-read the blocks before clicking one
+        if lord_ready and goddess_count >= goddess_target:
             inp.click("battle_lord")
             inp.wait(SKILL_TAP_GAP)
 
@@ -160,10 +188,11 @@ def chain3_battle(leader_color):
             inp.wait(0.1)
             continue
         print(f"blocks {blocks} -> block{target_block}")
-        inp.click("battle_block" + str(target_block))
+        inp.click("battle_block" + str(target_block), block_dx)
         unknown_deadline = time.monotonic() + CLICK_SETTLE + UNKNOWN_WAIT
         inp.wait(CLICK_SETTLE + random.uniform(0, 0.1))
     print("三消戰鬥結束")
+    return goddess_count
 
 
 def wait_until_battle_end():
@@ -318,6 +347,78 @@ def play_MaximumAttack():
         inp.click("MaximumAttack_UseArmy")
         inp.wait(1.0)
     inp.click("MaximumAttack_Return")
+
+
+def disable_auto():
+    """Call once the battle starts: if Auto is on (green), tap it off and confirm it turns brown."""
+    deadline = time.monotonic() + AUTO_SHOW_TIMEOUT
+    last = None
+    while True:
+        frame = vision.grab()
+        state = next((n for n in ("is_auto_off", "is_auto_on") if vision.match(frame, n)), None)
+        # the skill bar may still be sliding in: trust a state only when two reads in a row agree
+        if state and state == last:
+            break
+        last = state
+        if time.monotonic() > deadline:
+            path = inp.save_frame("auto_unknown", frame)
+            raise RuntimeError(f"{AUTO_SHOW_TIMEOUT} 秒內看不到 Auto 開或關，畫面存到 {path}")
+        inp.wait(0.2)
+    if state == "is_auto_off":
+        print("Auto 已關閉")
+        return
+    inp.click("battle_auto")
+    deadline = time.monotonic() + AUTO_TOGGLE_TIMEOUT
+    while time.monotonic() < deadline:
+        inp.wait(0.3)
+        if vision.see("is_auto_off"):
+            print("Auto 已關閉")
+            return
+    raise RuntimeError(f"點了 Auto 但 {AUTO_TOGGLE_TIMEOUT} 秒內沒變成棕色（關閉）")
+
+
+def goto_ancient_training_4():
+    """Home screen -> battle prepare of 古代訓練場-4 (path recorded in 018)."""
+    for name in ["adventure", "adventure_dungeon", "dungeon_resource", "dungeon_ancient", "ancient_stage4"]:
+        inp.click(name)
+        inp.wait(2.0)
+    inp.click("ancient_battle_prepare")
+    inp.wait(2.0)
+
+
+def change_team_to_goddess():
+    """Battle prepare screen: switch to the 女神 team (tab 1, first slot)."""
+    inp.click("battle_prepare_team")
+    inp.wait(2.0)
+    inp.click("team_goddess_group")
+    inp.wait(1.0)
+    inp.click("team_confirm")
+    inp.wait(2.0)
+
+
+def select_goddess(name):
+    """Battle prepare screen: invite goddess name (template data/img/goddess_<name>.png) in the goddess house."""
+    inp.click("battle_prepare_goddess")
+    inp.wait(2.0)
+
+    # the list always opens at the top; only scroll down (finger up) when the top does not show the goddess
+    low, high = GODDESS_SCROLL
+    for scroll in (False, True):
+        if scroll:
+            inp.drag(GODDESS_LIST_X, high, GODDESS_LIST_X, low, 0.6, GODDESS_SCROLL_HOLD)
+            inp.wait(0.5)
+        label = vision.locate_template(vision.grab(), f"goddess_{name}", blur=True)
+        if label:
+            break
+    else:
+        raise RuntimeError(f"女神之屋找不到 {name}：模板 goddess_{name} 在列表頂端與底端都沒命中")
+
+    inp.click_xy(label[0], label[1] + GODDESS_CELL_DY)
+    inp.wait(1.0)
+    inp.click("goddess_invite")
+    inp.wait(1.0)
+    inp.click("goddess_house_close")
+    inp.wait(2.0)
 
 
 def play_dungeon(times):

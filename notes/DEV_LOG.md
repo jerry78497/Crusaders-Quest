@@ -49,3 +49,4 @@
 - 📦 [016 tools.trace](notes/archive/016-click-trace.md)：新增 `tools.trace`，手動玩時每次點擊存乾淨圖、準星圖，並記座標與間隔秒數；`inp.mark_frame` 抽出共用。
 - 📦 [015 排名任務辨識](notes/archive/015-rank-quest-recognition.md)：新增 `read_quest_detail`，OCR 讀對話框目標文字查 `data/rank_quests.csv` 得到次數，同目標再比標題數字；10 張樣本與實機 3 條全對。
 - 🔥 [017 排名任務接取](notes/017-rank-quest-accept.md)：任務表加 `handling`（`done_by_daily`/`done_by_script`/`too_hard_to_script`）並補到 21 列；新增 `scan_rank_quests`、`accept_daily_quests`（DAILY 開頭接順帶任務），實際接取待驗證。
+- 📦 [018 女神任務執行器](notes/archive/018-goddess-quest-runner.md)：新增 `run_goddess_quest`，古代訓練場-4 換女神隊、選女神、關 Auto，女神計數達標（+3 緩衝）才放領主；席魯尼絲實機跑通。

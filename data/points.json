@@ -768,5 +768,7 @@
     ],
     "tolerance": 0.95,
     "comment": "任務-排名分頁選中"
-  }
+  },
+  "is_auto_on": {"x": 118, "y": 431, "target_rgb": [42, 97, 66], "tolerance": 0.95, "comment": "戰鬥中 Auto 亮綠色（開著）"},
+  "is_auto_off": {"x": 118, "y": 431, "target_rgb": [123, 79, 48], "tolerance": 0.95, "comment": "戰鬥中 Auto 棕色（關著）"}
 }
