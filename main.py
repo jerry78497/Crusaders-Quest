@@ -17,21 +17,25 @@ SHOW = True  # True: magenta ring on each click + countdown on each wait, on Vys
 
 # Edit this list, then press Run. Comment out what you don't want; use lambda for arguments.
 RUN = [
+    rank_quest.accept_daily_quests,
     daily.collect_friends_reward,
-    # daily.collect_shop_reward,
-    # daily.orchard_harvest,
-    # daily.play_soul_fortress,
-    # daily.play_primal_flames,
-    # daily.play_JJC,
-    # daily.play_MaximumAttack,
+    daily.collect_shop_reward,
+    daily.orchard_harvest,
+    daily.play_soul_fortress,
+    daily.play_primal_flames,
+    daily.play_JJC,
+    daily.play_MaximumAttack,
+    daily.collect_quest_reward,
     # lambda: fishing.fishing(50),
     # lambda: misc.bingo(1.5),
     # lambda: misc.get_revive_ring(100, 2),
     # misc.click_until_weapon_modification_seccess,
-    # lambda: battle.play_dungeon(5),
+    # lambda: battle.play_dungeon(6),
+    rank_quest.manage_rank_quests,
+    rank_quest.scan_rank_quests,
 ]
 
-DAILY = [daily.collect_friends_reward, daily.collect_shop_reward, daily.orchard_harvest,
+DAILY = [rank_quest.accept_daily_quests, daily.collect_friends_reward, daily.collect_shop_reward, daily.orchard_harvest,
          daily.play_soul_fortress, daily.play_primal_flames, daily.play_JJC, daily.play_MaximumAttack,
          daily.collect_quest_reward]
 
@@ -43,6 +47,7 @@ TASKS = {f.__name__: f for f in DAILY} | {
     "weapon_modification": misc.click_until_weapon_modification_seccess,
     "play_dungeon": battle.play_dungeon,
     "manage_rank_quests": rank_quest.manage_rank_quests,
+    "scan_rank_quests": rank_quest.scan_rank_quests,
 }
 
 

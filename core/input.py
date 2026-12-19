@@ -109,8 +109,8 @@ def release(x, y):
     _send(win32con.WM_LBUTTONUP, 0, x, y)
 
 
-def drag(x1, y1, x2, y2, duration):
-    """Background-drag from (x1, y1) to (x2, y2) over duration seconds."""
+def drag(x1, y1, x2, y2, duration, hold=0.0):
+    """Background-drag from (x1, y1) to (x2, y2) over duration seconds, then hold hold seconds before release (kills list inertia)."""
     if not _checkpoint("drag", (x1, y1), (x2, y2)):
         return
     press(x1, y1)
@@ -120,5 +120,6 @@ def drag(x1, y1, x2, y2, duration):
         yi = y1 + (y2 - y1) * i / DRAG_STEPS
         _send(win32con.WM_MOUSEMOVE, win32con.MK_LBUTTON, xi, yi)
         time.sleep(duration / DRAG_STEPS)
+    time.sleep(hold)
     release(x2, y2)
     print(f"drag ({x1},{y1}) -> ({x2},{y2})")

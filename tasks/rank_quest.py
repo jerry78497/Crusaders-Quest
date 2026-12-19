@@ -14,6 +14,13 @@ from core import vision
 QUESTS_PATH = Path("data/rank_quests.csv")
 GOAL_MIN_RATIO = 0.6  # OCR misreads ~1 char per goal (ratio >= 0.8); an unknown goal scores far lower
 DIGITS_CONFIG = "--psm 7 -c tessedit_char_whitelist=0123456789"
+ROW_PITCH = 62  # px between rank list rows
+ROW_Y = [210 + i * ROW_PITCH for i in range(4)]  # click y of the 4 visible rows; the 5th is clipped
+SCROLL_X = 640
+SCROLL_HOLD = 0.4  # hold before release so the list stops where the finger stops
+LIST_AREA = (slice(170, 460), slice(420, 850))  # rows, cols of the list on the frame
+PIXEL_CHANGED = 40  # per-pixel diff that counts as changed
+MOVED_RATIO = 0.2  # a scroll changes most of the list; animated icons and the show overlay change only a few %
 
 
 def sort_list(reverse):
@@ -21,6 +28,17 @@ def sort_list(reverse):
     want = "is_rank_reversed" if reverse else "is_rank_normal"
     if vision.wait_any("is_rank_reversed", "is_rank_normal") != want:
         inp.click("rank_sort")
+
+
+def scroll_list(rows):
+    """Scroll the rank list by about rows rows (negative = up, at most 3); return False if it did not move (top/bottom).
+
+    Measured ~10% short and uneven, so never index by it."""
+    before = vision.grab()[LIST_AREA]
+    start_y = ROW_Y[3] if rows > 0 else ROW_Y[0]
+    inp.drag(SCROLL_X, start_y, SCROLL_X, start_y - rows * ROW_PITCH, 0.6, SCROLL_HOLD)
+    inp.wait(0.5)
+    return (cv2.absdiff(before, vision.grab()[LIST_AREA]).max(axis=2) > PIXEL_CHANGED).mean() >= MOVED_RATIO
 
 
 def claim_first():
@@ -108,12 +126,69 @@ def read_quest_detail(frame):
     return None
 
 
-def manage_rank_quests():
-    """排名任務：放棄無框 → 完成已完成 → 再放棄無框（完成時升級會重置放棄數）"""
+def open_rank_tab():
     inp.click("quest_home")
     vision.wait_ready("is_quest_panel")
     inp.click("quest_rank_tab")  # the panel reopens on whichever tab was last used
     vision.wait_ready("is_quest_rank_tab_sel")
+
+
+def open_row(y):
+    """Open the quest dialog at row y; return (dialog point name, table row or None)."""
+    inp.click_xy(SCROLL_X, y)
+    # accept first: the accept dialog also shows 拒絕, so the reject points hit on it too
+    dialog = vision.wait_any("is_rank_accept_dialog", "is_rank_claim_dialog", "is_rank_claim_grey",
+                             "is_rank_reject_dialog", "is_rank_reject_grey")
+    return dialog, read_quest_detail(vision.grab())
+
+
+def close_dialog():
+    inp.click("quest_close")  # the dialog X sits where the panel X is
+    vision.wait_ready("is_quest_panel")
+
+
+def scan_rank_quests():
+    """Read every rank quest dialog from top to bottom and print its table row; press nothing but close."""
+    open_rank_tab()
+    while scroll_list(-3):
+        pass
+    while True:
+        for y in ROW_Y:
+            _, row = open_row(y)
+            print(row["title"] if row else "unknown quest")
+            close_dialog()
+        # pages overlap by ~2 rows, so re-reading a quest is expected and harmless
+        if not scroll_list(2):
+            break
+    inp.click("quest_close")
+    vision.wait_ready("is_quest_home")
+
+
+def accept_daily_quests():
+    """接取 DAILY 會順手完成的排名任務（done_by_daily）"""
+    open_rank_tab()
+    while scroll_list(-3):
+        pass
+    while True:
+        i = 0
+        while i < len(ROW_Y):
+            dialog, row = open_row(ROW_Y[i])
+            if dialog == "is_rank_accept_dialog" and row and row["handling"] == "done_by_daily":
+                inp.click("rank_accept")
+                vision.wait_ready("is_quest_panel")
+                print(f"accepted {row['title']}")
+                continue  # the list re-sorts, so re-check the same row
+            close_dialog()
+            i += 1
+        if not scroll_list(2):
+            break
+    inp.click("quest_close")
+    vision.wait_ready("is_quest_home")
+
+
+def manage_rank_quests():
+    """排名任務：放棄無框 → 完成已完成 → 再放棄無框（完成時升級會重置放棄數）"""
+    open_rank_tab()
     capped = reject_plain()
     ranked_up = complete_all()
     # a second pass helps only if rejects are left, or a rank up reset the reject count
