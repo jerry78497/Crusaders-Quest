@@ -46,7 +46,7 @@ TASKS = {f.__name__: f for f in DAILY} | {
     "get_revive_ring": misc.get_revive_ring,
     "weapon_modification": misc.click_until_weapon_modification_seccess,
     "play_dungeon": battle.play_dungeon,
-    "run_goddess_quest": rank_quest.run_goddess_quest,
+    "run_goddess_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_goddess_quest),
     "manage_rank_quests": rank_quest.manage_rank_quests,
     "scan_rank_quests": rank_quest.scan_rank_quests,
 }

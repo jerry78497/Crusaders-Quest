@@ -31,11 +31,21 @@
 
 ---
 
+## 未實作的排名任務框架（已討論、未寫成函式）
+
+> 來源：013 大框架、017 處理矩陣與 Decisions。使用者要求暫記於此，019 完成後再逐條開 note。
+
+- 領取依稀有度：加倍日全領，平日只領藍；目前 `complete_all` 全領（加倍日判定需 EVENT 截圖）— `rank_quest.py:complete_all` — 2026-12-20
+- 放棄照處理矩陣擴大：`too_hard_to_script` 藍、無框放棄，紫金留著；目前 `reject_plain` 只看無框 — `rank_quest.py:reject_plain` — 2026-12-20
+- 接取 `done_by_script`：價值高的先接，一次接一個，執行完才接下一個；無框的等放棄次數用完才執行；任務欄至少留 1 格 — `rank_quest.py` — 2026-12-20
+- 每完成一條任務後，檢查並放棄新出現的無框任務 — `rank_quest.py` — 2026-12-20
+- 其他 `done_by_script` 執行器（領主技能、1 連鎖方塊、章節、火山、捕魚等），逐條用 `tools.trace` 錄製 — `rank_quest.py` — 2026-12-20
+- 無人值守復原：任何一步卡住都要能回主畫面，目前 `wait_ready`/`wait_any` 只會逾時 raise；例：019 跑席魯尼絲途中跳出「即興問答時間」，盲點擊答了題，選女神時找不到模板而 raise — `core/vision.py` — 2026-12-20
+- 隨機彈出「即興問答時間」：題目要看角色動態跑動作答，script 幾乎無解，可能要接 AI 判讀；至少要能偵測視窗並停下或關掉，不再盲點 — 全專案 — 2026-12-20
+
 ## 架構
 
 ## Coding
 
-
-- [架構] 執行器跑完沒人確認任務真的完成：計數達標但遊戲少算時，任務停在已接受、不會重跑（018 席魯尼絲計 10 只算 9）。需「回任務欄確認 → 未完成重跑，上限 N 次」，所有 `done_by_script` 共用 — `rank_quest.py:run_goddess_quest` — 2026-12-20
 - [coding] 三消停頓：有 `?` 就等到 `UNKNOWN_WAIT`，但 `gg?`、`og?` 這類不管 `?` 是什麼都該點同一格；018 錄製 49 張有 `?` 的畫面中只佔 4 張，主因是 `???`（合體發光，19 張），要另想判法 — `battle.py:chain3_battle` — 2026-12-20 (我補充，合體發光不就代表這是個三消，可以點掉嗎?)
 - [coding] `exclamation_mark` region 舊格式與 `img_matching.rect_to_region` 不一致，寬度會變負數（目前未被呼叫）— `imgproc.py`, `img_matching.py` — 2026-12-11

@@ -15,6 +15,7 @@ from tasks import battle
 QUESTS_PATH = Path("data/rank_quests.csv")
 # todo: fixed margin for an unexplained overcount (席魯尼絲 counted 10, quest got 9) → find what drops TOUCH without a use
 GODDESS_EXTRA_USES = 3
+RUN_TRIES = 2  # first run + one rerun when the game counted fewer uses than the runner
 GODDESS_TEMPLATES = {  # 任務目標 → data/img/goddess_<name>.png
     "使用女神亞努特": "anut",
     "使用女神席魯尼絲": "sylunis",
@@ -153,16 +154,16 @@ def close_dialog():
     vision.wait_ready("is_quest_panel")
 
 
-def scan_rank_quests():
-    """Read every rank quest dialog from top to bottom and print its table row; press nothing but close."""
+def walk_rank_rows():
+    """Open the rank tab in default order and yield the click y of every row, top to bottom; closes the panel when the walk ends.
+
+    A caller that stops early closes the panel itself."""
     open_rank_tab()
+    sort_list(reverse=False)  # finished quests on top, so is_quest_done can stop at the first unfinished one
     while scroll_list(-3):
         pass
     while True:
-        for y in ROW_Y:
-            _, row = open_row(y)
-            print(row["title"] if row else "unknown quest")
-            close_dialog()
+        yield from ROW_Y
         # pages overlap by ~2 rows, so re-reading a quest is expected and harmless
         if not scroll_list(2):
             break
@@ -170,26 +171,40 @@ def scan_rank_quests():
     vision.wait_ready("is_quest_home")
 
 
+def scan_rank_quests():
+    """Read every rank quest dialog from top to bottom and print its table row; press nothing but close."""
+    for y in walk_rank_rows():
+        _, row = open_row(y)
+        print(row["title"] if row else "unknown quest")
+        close_dialog()
+
+
 def accept_daily_quests():
     """接取 DAILY 會順手完成的排名任務（done_by_daily）"""
-    open_rank_tab()
-    while scroll_list(-3):
-        pass
-    while True:
-        i = 0
-        while i < len(ROW_Y):
-            dialog, row = open_row(ROW_Y[i])
-            if dialog == "is_rank_accept_dialog" and row and row["handling"] == "done_by_daily":
-                inp.click("rank_accept")
-                vision.wait_ready("is_quest_panel")
-                print(f"accepted {row['title']}")
-                continue  # the list re-sorts, so re-check the same row
-            close_dialog()
-            i += 1
-        if not scroll_list(2):
+    for y in walk_rank_rows():
+        while True:
+            dialog, row = open_row(y)
+            if dialog != "is_rank_accept_dialog" or not row or row["handling"] != "done_by_daily":
+                break
+            inp.click("rank_accept")
+            vision.wait_ready("is_quest_panel")
+            print(f"accepted {row['title']}")  # the list re-sorts, so re-check the same row
+        close_dialog()
+
+
+def is_quest_done(goal):
+    """Return True if a finished rank quest (top group of the list) has this goal; claims nothing."""
+    for y in walk_rank_rows():
+        dialog, row = open_row(y)
+        close_dialog()
+        finished = dialog in ("is_rank_claim_dialog", "is_rank_claim_grey")  # grey 結束 = RANK daily cap, still finished
+        if not finished or (row and row["goal"] == goal):
             break
+    else:
+        return False  # every quest finished, none matched; the walk closed the panel
     inp.click("quest_close")
     vision.wait_ready("is_quest_home")
+    return finished
 
 
 def manage_rank_quests():
@@ -222,3 +237,13 @@ def run_goddess_quest(goal):
         raise RuntimeError(f"戰鬥結束但女神只用 {used}/{count} 次，任務未達標")
     inp.click("battle_return")
     inp.wait(10.0)
+
+
+def run_until_done(goal, runner):
+    """Run runner(goal) until the rank quest with this goal is finished, at most RUN_TRIES times."""
+    for _ in range(RUN_TRIES):
+        runner(goal)
+        if is_quest_done(goal):
+            print(f"{goal} 已完成")
+            return
+    raise RuntimeError(f"{goal} 跑了 {RUN_TRIES} 次仍未完成")
