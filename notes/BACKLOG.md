@@ -36,5 +36,6 @@
 ## Coding
 
 
+- [架構] 執行器跑完沒人確認任務真的完成：計數達標但遊戲少算時，任務停在已接受、不會重跑（018 席魯尼絲計 10 只算 9）。需「回任務欄確認 → 未完成重跑，上限 N 次」，所有 `done_by_script` 共用 — `rank_quest.py:run_goddess_quest` — 2026-12-20
 - [coding] 三消停頓：有 `?` 就等到 `UNKNOWN_WAIT`，但 `gg?`、`og?` 這類不管 `?` 是什麼都該點同一格；018 錄製 49 張有 `?` 的畫面中只佔 4 張，主因是 `???`（合體發光，19 張），要另想判法 — `battle.py:chain3_battle` — 2026-12-20 (我補充，合體發光不就代表這是個三消，可以點掉嗎?)
 - [coding] `exclamation_mark` region 舊格式與 `img_matching.rect_to_region` 不一致，寬度會變負數（目前未被呼叫）— `imgproc.py`, `img_matching.py` — 2026-12-11
