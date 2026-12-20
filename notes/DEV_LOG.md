@@ -64,3 +64,4 @@
 - 📦 [029 二消執行器](notes/archive/029-chain2-quest.md)：新增 `chain2_battle`（三消邏輯縮成 2 格，留 1 個隊長方塊）與 `run_chain2_quest`，目標 = 次數 × 2；`change_team` 改等 VS（隊伍鈕換隊後變紫）；任務表「1連鎖」改正為「2連鎖」。實機一場計數 31，任務完成。
 - 📦 [030 領取額度用完的鑽石框](notes/archive/030-claim-cap-diamond-dialog.md)：每日完成數用完時「結束」仍是藍的，按下跳「用鑽石完成？」框；`claim_first` 認這個框按取消回傳 cap，不再卡住。實機 `manage_rank_quests` 印 cap 並回主畫面。
 - 📦 [031 確認時 unknown 列停下](notes/archive/031-quest-done-unknown-row.md)：`is_quest_done` 在已完成組讀到 unknown 時重讀一次，仍讀不出就 raise，不再當成未完成讓 `run_until_done` 重跑。離線四情境通過；實機回 True／False 正確，raise 分支待遇到。
+- 📦 [032 換行標題第二行區域](notes/archive/032-title-line2-region.md)：`quest_title_line2` 上緣切掉 5 的頂槓，y 98 → 94；離線 55 張只有團長嗎5 由 unknown 變認得，實機 `scan_rank_quests` 認得團長嗎5。
