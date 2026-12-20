@@ -713,5 +713,45 @@
     "x": 659,
     "y": 96,
     "comment": "戒指轉換-X"
+  },
+  "facility_btn": {
+    "x": 361,
+    "y": 427,
+    "comment": "主畫面-設施"
+  },
+  "alchemy_btn": {
+    "x": 422,
+    "y": 311,
+    "comment": "設施選單-煉金術工房"
+  },
+  "alchemy_fruit_tab": {
+    "x": 209,
+    "y": 118,
+    "comment": "煉金術工房-果實分頁"
+  },
+  "alchemy_last_item": {
+    "x": 214,
+    "y": 430,
+    "comment": "煉金術工房-果實清單捲到底的最後一格（成功的果實）"
+  },
+  "alchemy_plus": {
+    "x": 817,
+    "y": 389,
+    "comment": "煉金術工房-數量 +"
+  },
+  "alchemy_craft": {
+    "x": 785,
+    "y": 433,
+    "comment": "煉金術工房-合成"
+  },
+  "alchemy_confirm": {
+    "x": 562,
+    "y": 386,
+    "comment": "合成確認-確認"
+  },
+  "alchemy_result_ok": {
+    "x": 482,
+    "y": 393,
+    "comment": "成功獲得-確認"
   }
 }

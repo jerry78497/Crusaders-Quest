@@ -5,6 +5,10 @@ import keyboard
 from core import input as inp
 from core import vision
 
+LIFE_WATER_PER_FRUIT = 10  # one 成功的果實 takes 10 生命淨水
+ALCHEMY_SCROLL_TRIES = 8  # the fruit list bottoms out after ~3 drags
+ALCHEMY_DRAG = (320, 420, 320, 180)  # x1, y1, x2, y2 over the recipe list
+
 
 def choose_fruit():
     idx = random.randint(0, 7)
@@ -174,4 +178,34 @@ def convert_ring_option():
     inp.click("ring_convert_close")
     vision.wait_ready("is_ring_list")
     inp.click("quest_close")  # the 裝備 X sits where the quest panel X is
+    vision.wait_ready("is_quest_home")
+
+
+def craft_success_fruit(count):
+    """Craft count 成功的果實 (10 生命淨水 each) in 煉金術工房 from town, then return to town."""
+    inp.click_until("facility_btn", "is_facility_menu")
+    inp.click("alchemy_btn")
+    vision.wait_ready("is_alchemy")
+    inp.click("alchemy_fruit_tab")
+    vision.wait_ready("is_alchemy_fruit_tab")
+    # 成功的果實 is the last recipe of the fruit tab
+    for _ in range(ALCHEMY_SCROLL_TRIES):
+        inp.drag(*ALCHEMY_DRAG, 0.6, 0.4)
+        if vision.match(vision.wait_ready("is_alchemy"), "is_alchemy_list_bottom"):
+            break
+    else:
+        raise RuntimeError(f"煉金術工房果實清單拖了 {ALCHEMY_SCROLL_TRIES} 次還沒到底")
+    inp.click("alchemy_last_item")
+    vision.wait_ready("is_success_fruit_sel")
+    for _ in range(count - 1):  # the amount starts at 1
+        inp.wait(vision.MIN_CLICK_GAP)
+        inp.click("alchemy_plus")
+    inp.wait(vision.MIN_CLICK_GAP)
+    inp.click("alchemy_craft")
+    vision.wait_ready("is_alchemy_confirm")
+    inp.click("alchemy_confirm")
+    vision.wait_ready("is_alchemy_result")
+    inp.click("alchemy_result_ok")
+    vision.wait_ready("is_success_fruit_sel")
+    inp.click("quest_close")  # the 煉金術工房 X sits where the quest panel X is
     vision.wait_ready("is_quest_home")

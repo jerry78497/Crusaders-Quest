@@ -1,6 +1,7 @@
 """Rank quests (排名 tab of the quest panel): complete finished ones, reject plain ones, read quest dialogs."""
 import csv
 import functools
+import math
 import re
 import time
 from difflib import SequenceMatcher
@@ -284,6 +285,13 @@ def run_ring_quest(goal):
     """Rank quest 轉換戒指選項: the goal arrow opens 裝備's ring tab; convert one ring option."""
     row = accept_quest(goal)
     misc.convert_ring_option()
+    return row
+
+
+def run_life_water_quest(goal):
+    """Rank quest 使用生命淨水: craft enough 成功的果實 from town; the goal arrow is not needed."""
+    row = accept_quest(goal, goto=False)
+    misc.craft_success_fruit(math.ceil(int(row["count"]) / misc.LIFE_WATER_PER_FRUIT))
     return row
 
 

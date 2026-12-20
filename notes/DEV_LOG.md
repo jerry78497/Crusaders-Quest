@@ -59,3 +59,4 @@
 - 📦 [024 等待機制強化](notes/archive/024-wait-hardening.md)：wait 加 `timeout`；即興問答跳視窗暫停；回城固定等 10 秒改成 `click_until` 點到有反應為止（實測回城到開任務欄 2.3～3 秒）；換隊合併、委託次數 OCR 回讀。發現城鎮「開始冒險」開的是冒險入口畫面，與目標箭頭的冒險畫面不同。
 - 📦 [025 神奇火爐執行器](notes/archive/025-magic-oven-quest.md)：新增 `bake_magic_oven`、`run_oven_quest`，接取後不按箭頭（目的地未知）改從城鎮進烘焙坊；FREE 用完 raise，不花鑽石。實機烤一次 2/5 → 3/5，全流程待下次任務。
 - 📦 [026 戒指轉換執行器](notes/archive/026-ring-option-quest.md)：新增 `convert_ring_option`、`run_ring_quest`，綠色箭頭直接進裝備戒指頁，篩選未裝備 5★ 轉選項 1；轉滿時「轉換初始化」變藍才初始化（3 普勾斯點數），確認前檢查是選項轉換不是品質轉換。實機從戒指頁跑通。
+- 📦 [027 生命淨水執行器](notes/archive/027-life-water-quest.md)：新增 `craft_success_fruit`、`run_life_water_quest`，從城鎮進煉金術工房，果實分頁拖到底選成功的果實，合成 ⌈次數÷10⌉ 個；實機接取到確認完成一次跑通。

@@ -805,5 +805,12 @@
   "is_ring_mode_dialog": {"x": 420, "y": 415, "target_rgb": [251, 241, 236], "tolerance": 0.95, "comment": "選擇轉換方式（取消 橘鈕）"},
   "is_ring_mode_option_sel": {"x": 360, "y": 260, "target_rgb": [78, 183, 191], "tolerance": 0.95, "comment": "選擇轉換方式-選項轉換已選（藍卡）"},
   "is_ring_option_confirm": {"x": 500, "y": 380, "target_rgb": [198, 223, 224], "tolerance": 0.95, "comment": "選項轉換／初始化確認框-確認鈕（藍）"},
-  "is_ring_reset_confirm": {"x": 500, "y": 380, "target_rgb": [191, 206, 207], "tolerance": 0.95, "comment": "初始化戒指可轉換次數-確認鈕（藍，比選項轉換的暗）"}
+  "is_ring_reset_confirm": {"x": 500, "y": 380, "target_rgb": [191, 206, 207], "tolerance": 0.95, "comment": "初始化戒指可轉換次數-確認鈕（藍，比選項轉換的暗）"},
+  "is_facility_menu": {"x": 400, "y": 355, "target_rgb": [187, 185, 181], "tolerance": 0.95, "comment": "設施選單（技能研究所 白字）"},
+  "is_alchemy": {"x": 90, "y": 64, "target_rgb": [239, 233, 215], "tolerance": 0.95, "comment": "煉金術工房畫面（標題白字）"},
+  "is_alchemy_fruit_tab": {"x": 211, "y": 110, "target_rgb": [162, 154, 134], "tolerance": 0.95, "comment": "煉金術工房-果實分頁已選"},
+  "is_alchemy_list_bottom": {"x": 538, "y": 445, "target_rgb": [248, 211, 80], "tolerance": 0.95, "comment": "煉金術工房-清單捲到底（捲軸黃條在底）"},
+  "is_success_fruit_sel": {"x": 708, "y": 270, "target_rgb": [39, 142, 34], "tolerance": 0.95, "comment": "煉金術工房-已選成功的果實（材料 生命淨水 綠圖示）"},
+  "is_alchemy_confirm": {"x": 590, "y": 370, "target_rgb": [60, 198, 227], "tolerance": 0.95, "comment": "合成確認-確認鈕（藍）"},
+  "is_alchemy_result": {"x": 510, "y": 400, "target_rgb": [56, 198, 227], "tolerance": 0.95, "comment": "成功獲得-確認鈕（藍）"}
 }
