@@ -122,8 +122,9 @@ def read_quest_detail(frame):
     goal = vision.read_text(frame, "quest_goal")
     score, best = max((SequenceMatcher(None, goal, row["goal"]).ratio(), row["goal"]) for row in quest_table())
     rows = [row for row in quest_table() if row["goal"] == best] if score >= GOAL_MIN_RATIO else []
-    # same goal, different count (團長嗎1 = 5, 團長嗎4 = 25): only the title number tells them apart
-    if len(rows) > 1:
+    # same goal, different count (團長嗎1 = 5, 團長嗎4 = 25): the title number picks the tier,
+    # checked even for a single row so an unregistered tier (章節完成1 vs 5) comes out unknown
+    if rows:
         number = read_title_number(frame)
         rows = [row for row in rows if title_number(row["title"]) == number]
     if len(rows) == 1:
