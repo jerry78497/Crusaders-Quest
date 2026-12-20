@@ -5,8 +5,7 @@ Status: done（2026-12-20）
 ## Changelog
 ### 新增捕魚執行器，並修正釣魚流程三處點擊被吃掉
 - Added: `fishing.fish_from_town(count)`、`rank_quest.run_fishing_quest(goal)`、`main.py` 任務 `run_fishing_quest`、`fish_from_town`；進出釣魚場的 coords 與 points（`is_fishing_map`、`is_fishing_spot`、`is_fishing_leave_confirm`）。
-- Changed: `vision._poll` 命中後再等 `MIN_CLICK_GAP` 才回傳（`wait_ready`／`wait_any` 全套用），規則寫進 `.claude/rules/click-timing.md`。
-- Fixed: `pull_the_fish` 結束時放開觸控；`get_fish` 改等結算或回到等待，「繼續」用 `click_until`；`detect_cast_rod` 3 秒沒下竿就重點。
+- Fixed: 進釣魚場後多等 1 秒再開始釣魚；`pull_the_fish` 結束時放開觸控；`get_fish` 改等結算或回到等待，「繼續」用 `click_until`；`detect_cast_rod` 3 秒沒下竿就重點。
 
 > 總覽見 [013](../013-rank-quest-automation.md)，同類執行器見 [027](027-life-water-quest.md)，稀有魚 QTE 見 [005](../005-fishing-qte.md)。
 
@@ -25,10 +24,11 @@ Status: done（2026-12-20）
 
 ## 實機中點擊被吃掉的三處
 1. 結算「繼續」：`pull_the_fish` 可能在 `inp.press` 後 break，觸控沒放開。放開後第一下就點到。
-2. 進釣魚場第一下「開始釣魚」：畫面剛畫出來 UI 未就緒（使用者判斷）。改成命中後再等 1 秒，最後一次實機不用重點。
+2. 進釣魚場第一下「開始釣魚」：畫面剛畫出來 UI 未就緒（使用者判斷）。進場後多等 `MIN_CLICK_GAP` 再開始釣魚（使用者決定只在釣魚加，不改 `wait_ready` 全域）。
 3. 暫停選單「離開」：其實沒點，卡在 `wait_ready('is_pause3')`（見上方 spinner 誤判）。
 
 ## Rejected alternatives
+- `vision._poll` 命中後一律再等 1 秒：全域變慢；只有釣魚場需要，改在 `fish_from_town` 局部等。
 - 確認離開也用 `click_until`：城鎮載入超過 3 秒，重點會點到城鎮。
 
 ## 驗證紀錄

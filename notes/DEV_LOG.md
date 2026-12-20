@@ -66,4 +66,4 @@
 - 📦 [031 確認時 unknown 列停下](notes/archive/031-quest-done-unknown-row.md)：`is_quest_done` 在已完成組讀到 unknown 時重讀一次，仍讀不出就 raise，不再當成未完成讓 `run_until_done` 重跑。離線四情境通過；實機回 True／False 正確，raise 分支待遇到。
 - 📦 [032 換行標題第二行區域](notes/archive/032-title-line2-region.md)：`quest_title_line2` 上緣切掉 5 的頂槓，y 98 → 94；離線 55 張只有團長嗎5 由 unknown 變認得，實機 `scan_rank_quests` 認得團長嗎5。
 - 📦 單行標題不再讀第二行：新增 `quest_title_top`（y 77–82），`read_quest_detail` 只在這條橫帶有字（換行標題，單行標題置中從 y 85 起）時讀 `quest_title_line2`。離線 40 張結果不變；模擬登錄皇宮2 時「完成第2季皇宮」不再誤認成皇宮2。
-- 📦 [033 捕魚執行器](notes/archive/033-fishing-quest.md)：新增 `run_fishing_quest`／`fish_from_town`，修正釣魚流程三處點擊被吃掉（觸控沒放開、進場 UI 未就緒、暫停選單被當成 spinner）；`wait_ready`／`wait_any` 命中後再等 1 秒。實機捕魚4 已完成，最終版 `fish_from_town(2)` 一次跑完。
+- 📦 [033 捕魚執行器](notes/archive/033-fishing-quest.md)：新增 `run_fishing_quest`／`fish_from_town`，修正釣魚流程三處點擊被吃掉（觸控沒放開、進場 UI 未就緒、暫停選單被當成 spinner）。實機捕魚4 已完成，最終版 `fish_from_town(2)` 一次跑完。

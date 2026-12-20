@@ -108,6 +108,7 @@ def fish_from_town(count):
     vision.wait_ready("is_fishing_map")
     inp.click("fishing_enter")
     vision.wait_ready("is_waiting_fishing", "is_fishing_spot")
+    inp.wait(vision.MIN_CLICK_GAP)  # the spot ignores 開始釣魚 until its UI settles, a moment after it draws
     fishing(count)
     vision.wait_ready("is_waiting_fishing", "is_fishing_spot")
     inp.click("fishing_pause")

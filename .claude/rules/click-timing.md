@@ -5,7 +5,6 @@
 | 情境 | 規則 | 常數 |
 |---|---|---|
 | 非戰鬥畫面連續兩次點擊 | 至少隔 1 秒 | `vision.MIN_CLICK_GAP`（`wait_ready`／`wait_any` 開始等之前已含） |
-| 非戰鬥畫面辨識到目標後 | 至少再等 1 秒才點（畫面剛畫出來時 UI 還沒就緒，點擊會被吃掉） | `vision.MIN_CLICK_GAP`（`wait_ready`／`wait_any` 命中後已含） |
 | 剛回到主畫面 | 約 10 秒內點擊會被忽略；第一下用 `inp.click_until`，沒反應就重點 | `input.RETRY_AFTER`、`RETRY_TRIES` |
 | 戰鬥中點女神、點領主 | 各等 0.1 秒再點下一下 | `battle.SKILL_TAP_GAP` |
 
