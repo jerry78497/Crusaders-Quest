@@ -10,7 +10,7 @@ import cv2
 
 from core import input as inp
 from core import vision
-from tasks import battle
+from tasks import battle, misc
 
 QUESTS_PATH = Path("data/rank_quests.csv")
 # todo: fixed margin for an unexplained overcount (席魯尼絲 counted 10, quest got 9) → find what drops TOUCH without a use
@@ -204,8 +204,8 @@ def accept_daily_quests():
         close_dialog()
 
 
-def accept_quest(goal):
-    """Accept the rank quest with this goal if needed, press its goal arrow, and return its table row."""
+def accept_quest(goal, goto=True):
+    """Accept the rank quest with this goal if needed, press its goal arrow (goto) or go back to town, and return its table row."""
     for _ in range(2):  # accepting re-sorts the quest into rows already walked, so walk once more
         for y in walk_rank_rows():
             dialog, row = open_row(y)
@@ -217,7 +217,13 @@ def accept_quest(goal):
                 inp.click("rank_accept")
                 vision.wait_ready("is_quest_panel")
                 close_quest_panel()
+                if not goto:
+                    return row
                 break
+            if not goto:
+                close_dialog()
+                close_quest_panel()
+                return row
             inp.click("rank_goto")
             return row  # count comes from this row: 完成章節關卡 has two rows (3 and 9)
         else:
@@ -264,6 +270,13 @@ def run_chapter_quest(goal):
     row = accept_quest(goal)
     battle.goto_cheapest_chapter_stage()
     battle.delegate_battle(int(row["count"]))
+    return row
+
+
+def run_oven_quest(goal):
+    """Rank quest 使用神奇火爐: the goal arrow's target is untested, so go to the bakery from town."""
+    row = accept_quest(goal, goto=False)
+    misc.bake_magic_oven()
     return row
 
 

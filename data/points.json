@@ -792,5 +792,8 @@
   "is_adventure_menu": {"x": 89, "y": 71, "target_rgb": [189, 186, 174], "tolerance": 0.95, "comment": "冒險畫面（標題「冒險」白字）"},
   "is_chapter_list": {"x": 57, "y": 55, "target_rgb": [222, 227, 217], "tolerance": 0.95, "comment": "章節清單畫面（標題「章節」白字）"},
   "is_chapter_list_top": {"x": 706, "y": 107, "target_rgb": [164, 171, 140], "tolerance": 0.95, "comment": "章節清單捲到頂（靈魂石大紀事 標題花紋）"},
-  "is_forest_tab_sel": {"x": 195, "y": 109, "target_rgb": [245, 239, 216], "tolerance": 0.95, "comment": "使徒的復活-森林分頁選中"}
+  "is_forest_tab_sel": {"x": 195, "y": 109, "target_rgb": [245, 239, 216], "tolerance": 0.95, "comment": "使徒的復活-森林分頁選中"},
+  "is_bakery_free": {"x": 490, "y": 279, "target_rgb": [233, 188, 78], "tolerance": 0.95, "comment": "烘焙坊-神奇火爐 FREE 黃字（用完變灰）"},
+  "is_bakery": {"x": 560, "y": 318, "target_rgb": [240, 235, 217], "tolerance": 0.95, "comment": "烘焙坊畫面（超大型火爐 白字）"},
+  "is_bake_result": {"x": 735, "y": 440, "target_rgb": [60, 198, 229], "tolerance": 0.95, "comment": "烤麵包成功-確認鈕（藍）"}
 }

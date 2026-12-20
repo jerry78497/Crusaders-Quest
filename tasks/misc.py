@@ -126,3 +126,15 @@ def get_revive_ring(num, delay_check_ring):
                 inp.wait(delay + random.uniform(-0.05, 0.05))
             inp.click("RingOption_Convert_Initailze_ok")
             inp.wait(delay + random.uniform(-0.05, 0.05))
+
+
+def bake_magic_oven():
+    """Bake once in the free 神奇火爐 from town, then return to town; raises if FREE is used up."""
+    if not vision.match(inp.click_until("bakery_btn", "is_bakery"), "is_bakery_free"):
+        raise RuntimeError("神奇火爐 FREE 次數已用完")
+    inp.click("magic_oven")
+    vision.wait_ready("is_bake_result")
+    inp.click("bake_confirm")
+    vision.wait_ready("is_bakery")
+    inp.click("quest_close")  # the bakery X sits where the quest panel X is
+    vision.wait_ready("is_quest_home")

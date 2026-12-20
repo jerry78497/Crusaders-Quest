@@ -57,3 +57,4 @@
 - 📦 `walk_rank_rows` 不再重讀重疊列：`scroll_list` 改回傳實測位移（拖 124 px 實際只動 113～128 px，起點停頓長短無影響），只點新出現的列；掃描 16 次讀取降為 10 次，兩次實跑序列與舊版一致（輕量改動，無 note）。
 - 📦 [023 排名任務辨識修正](notes/archive/023-quest-recognition-fix.md)：`is_quest_done` 改比標題（章節完成1／5 不再互認）；無尾數目標也檢查 OCR 標題無尾數；「章節完成5」讀空的原因是 Tesseract 二值化把標題陰影併進筆畫，標題改先用門檻 140 二值化，30 張樣本尾數全對。
 - 📦 [024 等待機制強化](notes/archive/024-wait-hardening.md)：wait 加 `timeout`；即興問答跳視窗暫停；回城固定等 10 秒改成 `click_until` 點到有反應為止（實測回城到開任務欄 2.3～3 秒）；換隊合併、委託次數 OCR 回讀。發現城鎮「開始冒險」開的是冒險入口畫面，與目標箭頭的冒險畫面不同。
+- 📦 [025 神奇火爐執行器](notes/archive/025-magic-oven-quest.md)：新增 `bake_magic_oven`、`run_oven_quest`，接取後不按箭頭（目的地未知）改從城鎮進烘焙坊；FREE 用完 raise，不花鑽石。實機烤一次 2/5 → 3/5，全流程待下次任務。
