@@ -47,6 +47,5 @@
 
 ## Coding
 
-- [coding] 三消仍有 `g?o`、`?go` 這類 `?` 要等最多 1 秒（實機 60 秒內 18 次）；方塊圖示依英雄固定，可改讀圖示補 `?` — `battle.py:pick_target` — 2026-12-20
 
 - [coding] `exclamation_mark` region 舊格式與 `img_matching.rect_to_region` 不一致，寬度會變負數（目前未被呼叫）— `imgproc.py`, `img_matching.py` — 2026-12-11
