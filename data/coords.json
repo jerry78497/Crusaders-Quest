@@ -818,5 +818,25 @@
     "x": 765,
     "y": 436,
     "comment": "武器超凡化結果-確認"
+  },
+  "fishing_enter": {
+    "x": 868,
+    "y": 445,
+    "comment": "釣魚地圖-入場（沿用上次選的釣魚場）"
+  },
+  "fishing_pause": {
+    "x": 853,
+    "y": 61,
+    "comment": "釣魚中-暫停鈕"
+  },
+  "fishing_leave": {
+    "x": 480,
+    "y": 365,
+    "comment": "暫停-離開"
+  },
+  "fishing_leave_confirm": {
+    "x": 557,
+    "y": 373,
+    "comment": "離開釣魚場-確認"
   }
 }

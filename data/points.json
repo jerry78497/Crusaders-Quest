@@ -835,5 +835,8 @@
   "is_ascend_choice": {"x": 600, "y": 438, "target_rgb": [113, 108, 96], "tolerance": 0.95, "comment": "超凡化完成-選武器（確認鈕灰）"},
   "is_ascend_choice_sel": {"x": 600, "y": 438, "target_rgb": [174, 96, 65], "tolerance": 0.95, "comment": "超凡化完成-已選武器（確認鈕橘）"},
   "is_ascend_claimed": {"x": 510, "y": 400, "target_rgb": [60, 198, 229], "tolerance": 0.95, "comment": "領取完成-確認鈕（藍）"},
-  "is_ascend_result": {"x": 740, "y": 440, "target_rgb": [58, 199, 227], "tolerance": 0.95, "comment": "武器超凡化結果-確認鈕（藍）"}
+  "is_ascend_result": {"x": 740, "y": 440, "target_rgb": [58, 199, 227], "tolerance": 0.95, "comment": "武器超凡化結果-確認鈕（藍）"},
+  "is_fishing_map": {"x": 868, "y": 445, "target_rgb": [239, 169, 76], "tolerance": 0.95, "comment": "釣魚地圖-入場鈕（橘）"},
+  "is_fishing_leave_confirm": {"x": 555, "y": 375, "target_rgb": [58, 199, 228], "tolerance": 0.95, "comment": "離開釣魚場確認框-確認鈕（藍）"},
+  "is_fishing_spot": {"x": 850, "y": 58, "target_rgb": [204, 252, 255], "tolerance": 0.95, "comment": "釣魚場畫面-右上暫停鈕（淺藍；左邊裝備欄在釣魚地圖也命中，不能單用）"}
 }

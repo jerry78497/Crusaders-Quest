@@ -104,7 +104,7 @@ def alert_quiz():
 
 
 def _poll(check, label, timeout):
-    """Wait MIN_CLICK_GAP, then poll until check(frame) is truthy with no spinner showing; return (result, frame).
+    """Wait MIN_CLICK_GAP, poll until check(frame) is truthy with no spinner showing, wait MIN_CLICK_GAP again; return (result, frame).
 
     The 即興問答 popup pauses the poll until the user answers it; the timeout restarts after the pause."""
     from core import input as inp  # local import: core.input imports this module
@@ -119,6 +119,7 @@ def _poll(check, label, timeout):
             continue
         result = not is_loading(frame) and check(frame)
         if result:
+            inp.wait(MIN_CLICK_GAP)  # a screen that just drew ignores taps until its UI settles (釣魚場 開始釣魚)
             return result, frame
         time.sleep(0.1)
     raise TimeoutError(f"{label} not ready after {timeout}s")

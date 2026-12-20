@@ -34,9 +34,11 @@ Status: active（大方向未對齊，下次對話從「下次開工」開始）
 ### 其他問題
 
 - 點方塊期間 `is_need_pull_rod2left` 誤判命中，會觸發拖曳劃過方塊列。
-- 手動介入 QTE 後，程式疑似卡在 mouse down（`pull_the_fish` 的 `inp.press` 後沒 `release`）。
 - `ROD_POS`(799,415) 與新 `fishing_rod`(789,401) 已不一致，是否要統一待定。
-- `detect_cast_rod`、`detect_exclamation_mark` 沒有時間上限。
+- `detect_exclamation_mark` 沒有時間上限（`detect_cast_rod` 已在 033 加重點）。
+- 稀有魚 QTE 一出現就結束拉魚，魚跑掉（2026-12-20 實機，033）：`pull_the_fish` 在張力條與 `is_fishing_QTE` 都沒命中的那一幀就 break；之後 `get_fish` 等 60 秒逾時。截圖 `runs/fishing_qte/rare_fish_escape_20261220.png`（黑影大魚）。
+- TENSION 常掉到藍色區（使用者觀察），掉魚效率變低：目前只看 `is_rod_needed_pull` 一個點決定按住／放開。
+- 使用者需求：程式自己偵測稀有魚出現並處理，不靠人盯。
 
 ## 待確認問題
 

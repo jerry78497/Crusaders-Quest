@@ -1,4 +1,5 @@
 import random
+import time
 
 from core import input as inp
 from core import vision
@@ -17,7 +18,13 @@ def start_fishing():
 
 
 def detect_cast_rod():
+    last_tap = time.time()
     while not vision.find_template(vision.grab(), "cast_rod"):
+        # the first tap after entering the spot can be ignored, leaving the rod idle
+        if time.time() - last_tap > inp.RETRY_AFTER and vision.see("is_waiting_fishing"):
+            print("開始釣魚（重點）")
+            inp.click("fishing_rod")
+            last_tap = time.time()
         inp.wait(0.1)
     print("下鉤")
     inp.click("fishing_rod")
@@ -64,13 +71,15 @@ def pull_the_fish():
                 inp.click("fishing_rod")
                 inp.wait(0.1)
 
+    inp.release(*ROD_POS)  # the loop may end while still holding the rod; a held touch swallows the result's 繼續 tap
     inp.wait(3.0)
 
 
 def get_fish():
-    if vision.see("is_get_fish"):
+    # wait instead of one look: a single miss left the loop waiting for cast_rod forever; an escaped fish goes straight back to waiting
+    if vision.wait_any("is_get_fish", "is_waiting_fishing") == "is_get_fish":
         print("釣魚結算")
-        inp.click("fishing_rod")
+        inp.click_until("fishing_rod", "is_waiting_fishing")
     inp.wait(2.0)
 
 
@@ -90,3 +99,20 @@ def fishing(fishing_times):
         get_fish()
 
         if detected_pause(): return
+
+
+def fish_from_town(count):
+    """Enter the last chosen fishing spot from town, catch count fish, then leave back to town."""
+    inp.click_until("adventure", "is_adventure_portal")
+    inp.click("adventure_fishing")
+    vision.wait_ready("is_fishing_map")
+    inp.click("fishing_enter")
+    vision.wait_ready("is_waiting_fishing", "is_fishing_spot")
+    fishing(count)
+    vision.wait_ready("is_waiting_fishing", "is_fishing_spot")
+    inp.click("fishing_pause")
+    # no wait_ready on the pause menu: its green 設定 button reads as the loading spinner
+    inp.click_until("fishing_leave", "is_fishing_leave_confirm")
+    # no retry: town takes > RETRY_AFTER to load, so a retry would tap the town
+    inp.click("fishing_leave_confirm")
+    vision.wait_ready("is_quest_home")  # leaving the spot goes straight back to town

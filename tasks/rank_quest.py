@@ -11,7 +11,7 @@ import cv2
 
 from core import input as inp
 from core import vision
-from tasks import battle, misc
+from tasks import battle, fishing, misc
 
 QUESTS_PATH = Path("data/rank_quests.csv")
 # todo: fixed margin for an unexplained overcount (席魯尼絲 counted 10, quest got 9) → find what drops TOUCH without a use
@@ -307,6 +307,13 @@ def run_life_water_quest(goal):
     """Rank quest 使用生命淨水: craft enough 成功的果實 from town; the goal arrow is not needed."""
     row = accept_quest(goal, goto=False)
     misc.craft_success_fruit(math.ceil(int(row["count"]) / misc.LIFE_WATER_PER_FRUIT))
+    return row
+
+
+def run_fishing_quest(goal):
+    """Rank quest 捕魚: catch the required fish from town; the goal arrow is not needed."""
+    row = accept_quest(goal, goto=False)
+    fishing.fish_from_town(int(row["count"]))
     return row
 
 
