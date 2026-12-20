@@ -25,11 +25,11 @@ GOAL_MIN_RATIO = 0.6  # OCR misreads ~1 char per goal (ratio >= 0.8); an unknown
 DIGITS_CONFIG = "--psm 7 -c tessedit_char_whitelist=0123456789"
 ROW_PITCH = 62  # px between rank list rows
 ROW_Y = [210 + i * ROW_PITCH for i in range(4)]  # click y of the 4 visible rows; the 5th is clipped
+LAST_ROW_Y = ROW_Y[3] + ROW_PITCH // 2  # lowest clickable row centre; the list is cut off at y ~450
 SCROLL_X = 640
 SCROLL_HOLD = 0.4  # hold before release so the list stops where the finger stops
 LIST_AREA = (slice(170, 460), slice(420, 850))  # rows, cols of the list on the frame
-PIXEL_CHANGED = 40  # per-pixel diff that counts as changed
-MOVED_RATIO = 0.2  # a scroll changes most of the list; animated icons and the show overlay change only a few %
+STRIP_HEIGHT = 100  # bottom strip of the list matched after a scroll; covers ~1.5 rows of distinct text
 FINISHED_DIALOGS = ("is_rank_claim_dialog", "is_rank_claim_grey")  # grey 結束 = RANK daily cap, still finished
 
 
@@ -41,14 +41,14 @@ def sort_list(reverse):
 
 
 def scroll_list(rows):
-    """Scroll the rank list by about rows rows (negative = up, at most 3); return False if it did not move (top/bottom).
+    """Scroll the rank list down by about rows rows (at most 3); return how far it moved in px, 0 at the bottom.
 
-    Measured ~10% short and uneven, so never index by it."""
+    The drag lands short and uneven (114-128 px for 2 rows), so place rows by the returned shift."""
     before = vision.grab()[LIST_AREA]
-    start_y = ROW_Y[3] if rows > 0 else ROW_Y[0]
-    inp.drag(SCROLL_X, start_y, SCROLL_X, start_y - rows * ROW_PITCH, 0.6, SCROLL_HOLD)
+    inp.drag(SCROLL_X, ROW_Y[3], SCROLL_X, ROW_Y[3] - rows * ROW_PITCH, 0.6, SCROLL_HOLD)
     inp.wait(0.5)
-    return (cv2.absdiff(before, vision.grab()[LIST_AREA]).max(axis=2) > PIXEL_CHANGED).mean() >= MOVED_RATIO
+    found = cv2.matchTemplate(vision.grab()[LIST_AREA], before[-STRIP_HEIGHT:], cv2.TM_CCOEFF_NORMED)
+    return len(before) - STRIP_HEIGHT - cv2.minMaxLoc(found)[3][1]
 
 
 def claim_first():
@@ -170,11 +170,15 @@ def walk_rank_rows():
     sort_list(reverse=False)  # finished quests on top, so is_quest_done can stop at the first unfinished one
     vision.wait_ready("is_quest_panel", "is_rank_normal")  # let a re-sort redraw before the first scroll
     # the panel always opens at the top of the list, so no scroll up is needed
+    next_y = ROW_Y[0]  # centre of the first row not yet yielded
     while True:
-        yield from ROW_Y
-        # pages overlap by ~2 rows, so re-reading a quest is expected and harmless
-        if not scroll_list(2):
+        while next_y <= LAST_ROW_Y:
+            yield next_y
+            next_y += ROW_PITCH
+        shift = scroll_list(2)
+        if not shift:
             break
+        next_y -= shift
     close_quest_panel()
 
 
