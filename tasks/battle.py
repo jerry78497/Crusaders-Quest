@@ -10,6 +10,7 @@ import numpy as np
 
 from core import input as inp
 from core import vision
+from tasks import inventory
 from tasks.misc import detected_question
 
 
@@ -447,3 +448,79 @@ def play_dungeon(times):
         wait_until_battle_end()
         if run == times or not restart_battle():
             break
+
+
+CHAPTER_LIST_X = 705
+CHAPTER_LIST_SCROLLS = 4  # drags to reach the top of the chapter list from any chapter
+TOWN_SETTLE = 10.0  # the quest icon ignores clicks for a while after returning to town
+DELEGATE_RUN_TIMEOUT = 180  # s allowed per delegated run; 皇宮 took ~32 s a run, 天界外圍 over 60 s
+
+
+def goto_cheapest_chapter_stage():
+    """冒險 (opened by the goal arrow) -> 使徒的復活 / 森林 / STAGE 01, the 1-meat stage, on its stage select."""
+    vision.wait_ready("is_adventure_menu")
+    inp.click("adventure_chapter")
+    vision.wait_ready("is_chapter_list")
+    for _ in range(CHAPTER_LIST_SCROLLS):  # the list opens at the last played chapter
+        if vision.see("is_chapter_list_top"):
+            break
+        inp.drag(CHAPTER_LIST_X, 120, CHAPTER_LIST_X, 380, 0.4)
+        inp.wait(vision.MIN_CLICK_GAP)  # let inertia stop before checking the top
+    vision.wait_ready("is_chapter_list_top")
+    inp.click("chapter_apostle")
+    inp.wait(vision.MIN_CLICK_GAP)
+    inp.click("chapter_select")
+    vision.wait_ready("is_stage_boss_header", "is_stage_list_btn")
+    inp.click("chapter_forest_tab")  # the chapter opens on the last played tab
+    vision.wait_ready("is_forest_tab_sel")  # STAGE 01 is preselected
+
+
+def prepare_stage():
+    """Stage select: press 準備; if an item is over its cap, sell fruits and press again."""
+    inp.click("stage_prepare")
+    if vision.wait_any("is_battle_prepare", "is_item_full_popup") == "is_battle_prepare":
+        return
+    # todo: only fruit is handled → read the item name on the popup when another storage fills
+    inp.click("item_full_goto")
+    inventory.sell_fruits()
+    vision.wait_ready("is_item_full_popup")  # the popup is still up after 成長 closes
+    inp.click("item_full_ok")
+    vision.wait_ready("is_stage_boss_header", "is_stage_list_btn")
+    inp.click("stage_prepare")
+    vision.wait_ready("is_battle_prepare")
+
+
+def change_team_to_delegate():
+    """Battle prepare screen: switch to the team for delegated stages (tab 2, first slot)."""
+    inp.click("battle_prepare_team")
+    vision.wait_ready("is_team_select")
+    inp.click("team_tab2")
+    vision.wait_ready("is_team_tab2_sel")  # switching tabs preselects the first team
+    inp.click("team_confirm")
+    vision.wait_ready("is_battle_prepare")
+
+
+def delegate_battle(count):
+    """Stage select -> delegate `count` runs with the delegate team, booster off -> back to town."""
+    prepare_stage()
+    change_team_to_delegate()
+    inp.click("delegate_battle")
+    vision.wait_ready("is_delegate_dialog")
+    for _ in range(count - 1):  # the dialog opens at 1 run
+        inp.click("delegate_plus")
+        inp.wait(vision.MIN_CLICK_GAP)
+    if vision.see("is_booster_on"):
+        inp.click("delegate_booster")
+        inp.wait(vision.MIN_CLICK_GAP)
+    inp.click("delegate_start")
+    deadline = time.time() + count * DELEGATE_RUN_TIMEOUT
+    # the 確認 point alone also hits the dialog's 開始 and STAGE CLEAR's 重新
+    while not vision.see("is_delegate_result", "is_delegated_battle_ok"):
+        if time.time() > deadline:
+            raise TimeoutError(f"委託戰鬥 {count} 次，{count * DELEGATE_RUN_TIMEOUT} 秒內沒有結算")
+        inp.wait(1.0)
+    inp.click("delegated_battle_ok")
+    vision.wait_any("is_blue_next_stage_btn", "is_red_next_stage_btn", "is_gray_next_stage_btn")
+    inp.click("battle_return")
+    vision.wait_ready("is_quest_home")
+    inp.wait(TOWN_SETTLE)

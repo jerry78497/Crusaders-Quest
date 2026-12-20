@@ -538,5 +538,115 @@
     "x": 547,
     "y": 122,
     "comment": "任務-排名"
+  },
+  "rank_goto": {
+    "x": 769,
+    "y": 164,
+    "comment": "任務詳情框-目標列綠色箭頭（跳到執行任務的地方）"
+  },
+  "fruit_sell": {
+    "x": 582,
+    "y": 429,
+    "comment": "成長-果實分頁-出售"
+  },
+  "fruit_star1": {
+    "x": 223,
+    "y": 258,
+    "comment": "成長-出售-1星"
+  },
+  "fruit_star2": {
+    "x": 261,
+    "y": 258,
+    "comment": "成長-出售-2星"
+  },
+  "fruit_star3": {
+    "x": 299,
+    "y": 258,
+    "comment": "成長-出售-3星"
+  },
+  "fruit_star4": {
+    "x": 337,
+    "y": 258,
+    "comment": "成長-出售-4星"
+  },
+  "fruit_sell_ok": {
+    "x": 798,
+    "y": 433,
+    "comment": "成長-出售-賣出"
+  },
+  "fruit_sell_confirm": {
+    "x": 567,
+    "y": 428,
+    "comment": "成長-確認選擇-販賣"
+  },
+  "coin_ok": {
+    "x": 476,
+    "y": 408,
+    "comment": "獲得金幣-確認"
+  },
+  "growth_close": {
+    "x": 934,
+    "y": 69,
+    "comment": "成長-X"
+  },
+  "stage_prepare": {
+    "x": 752,
+    "y": 414,
+    "comment": "選關畫面-準備"
+  },
+  "item_full_goto": {
+    "x": 648,
+    "y": 232,
+    "comment": "物品超過持有上限-綠色箭頭（去整理）"
+  },
+  "item_full_ok": {
+    "x": 488,
+    "y": 368,
+    "comment": "物品超過持有上限-確認"
+  },
+  "team_tab2": {
+    "x": 223,
+    "y": 114,
+    "comment": "選擇隊伍-分頁2"
+  },
+  "delegate_battle": {
+    "x": 641,
+    "y": 438,
+    "comment": "戰鬥準備-委託戰鬥"
+  },
+  "delegate_plus": {
+    "x": 658,
+    "y": 225,
+    "comment": "委託戰鬥-次數+"
+  },
+  "delegate_booster": {
+    "x": 398,
+    "y": 354,
+    "comment": "委託戰鬥-使用推助器勾選框"
+  },
+  "delegate_start": {
+    "x": 566,
+    "y": 416,
+    "comment": "委託戰鬥-開始"
+  },
+  "adventure_chapter": {
+    "x": 213,
+    "y": 252,
+    "comment": "冒險-章節卡"
+  },
+  "chapter_apostle": {
+    "x": 691,
+    "y": 205,
+    "comment": "章節清單頂端-使徒的復活"
+  },
+  "chapter_select": {
+    "x": 676,
+    "y": 408,
+    "comment": "章節清單-選擇"
+  },
+  "chapter_forest_tab": {
+    "x": 186,
+    "y": 126,
+    "comment": "使徒的復活-森林分頁"
   }
 }

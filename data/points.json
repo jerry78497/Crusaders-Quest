@@ -770,5 +770,23 @@
     "comment": "任務-排名分頁選中"
   },
   "is_auto_on": {"x": 118, "y": 431, "target_rgb": [42, 97, 66], "tolerance": 0.95, "comment": "戰鬥中 Auto 亮綠色（開著）"},
-  "is_auto_off": {"x": 118, "y": 431, "target_rgb": [123, 79, 48], "tolerance": 0.95, "comment": "戰鬥中 Auto 棕色（關著）"}
+  "is_auto_off": {"x": 118, "y": 431, "target_rgb": [123, 79, 48], "tolerance": 0.95, "comment": "戰鬥中 Auto 棕色（關著）"},
+  "is_stage_boss_header": {"x": 694, "y": 217, "target_rgb": [128, 124, 106], "tolerance": 0.95, "comment": "選關畫面-Boss情報標題列（準備鈕會隨加速器變色，不能用）"},
+  "is_stage_list_btn": {"x": 560, "y": 412, "target_rgb": [157, 216, 83], "tolerance": 0.95, "comment": "選關畫面-準備左邊的清單鈕（綠）"},
+  "is_fruit_tab": {"x": 590, "y": 440, "target_rgb": [111, 141, 60], "tolerance": 0.95, "comment": "成長-果實分頁（出售鈕綠）"},
+  "is_fruit_sell_mode": {"x": 410, "y": 187, "target_rgb": [158, 217, 89], "tolerance": 0.95, "comment": "成長-出售模式（成功的果實除外 綠勾；星級鈕會隨有無果實變灰，不能用）"},
+  "is_fruit_sell_ready": {"x": 815, "y": 425, "target_rgb": [200, 245, 253], "tolerance": 0.95, "comment": "成長-出售-賣出鈕變藍（已選果實）"},
+  "is_fruit_sell_confirm": {"x": 590, "y": 440, "target_rgb": [60, 198, 228], "tolerance": 0.95, "comment": "成長-確認選擇視窗（販賣鈕）"},
+  "is_coin_popup": {"x": 500, "y": 385, "target_rgb": [70, 190, 214], "tolerance": 0.95, "comment": "獲得金幣視窗（確認鈕）"},
+  "is_item_full_popup": {"x": 670, "y": 240, "target_rgb": [156, 216, 83], "tolerance": 0.95, "comment": "物品超過持有上限視窗（綠色箭頭）"},
+  "is_battle_prepare": {"x": 600, "y": 445, "target_rgb": [155, 136, 212], "tolerance": 0.95, "comment": "戰鬥準備-委託戰鬥鈕（紫）"},
+  "is_team_select": {"x": 740, "y": 440, "target_rgb": [57, 199, 228], "tolerance": 0.95, "comment": "選擇隊伍-選擇鈕（藍）"},
+  "is_team_tab2_sel": {"x": 240, "y": 105, "target_rgb": [196, 183, 146], "tolerance": 0.95, "comment": "選擇隊伍-分頁2選中"},
+  "is_delegate_dialog": {"x": 308, "y": 230, "target_rgb": [242, 239, 217], "tolerance": 0.95, "comment": "委託戰鬥對話框（次數 - 鈕）"},
+  "is_booster_on": {"x": 404, "y": 343, "target_rgb": [197, 225, 164], "tolerance": 0.95, "comment": "委託戰鬥-使用推助器已勾（綠勾）"},
+  "is_delegate_result": {"x": 425, "y": 91, "target_rgb": [178, 149, 52], "tolerance": 0.95, "comment": "委託戰鬥結果視窗（標題金字）"},
+  "is_adventure_menu": {"x": 89, "y": 71, "target_rgb": [189, 186, 174], "tolerance": 0.95, "comment": "冒險畫面（標題「冒險」白字）"},
+  "is_chapter_list": {"x": 57, "y": 55, "target_rgb": [222, 227, 217], "tolerance": 0.95, "comment": "章節清單畫面（標題「章節」白字）"},
+  "is_chapter_list_top": {"x": 706, "y": 107, "target_rgb": [164, 171, 140], "tolerance": 0.95, "comment": "章節清單捲到頂（靈魂石大紀事 標題花紋）"},
+  "is_forest_tab_sel": {"x": 195, "y": 109, "target_rgb": [245, 239, 216], "tolerance": 0.95, "comment": "使徒的復活-森林分頁選中"}
 }

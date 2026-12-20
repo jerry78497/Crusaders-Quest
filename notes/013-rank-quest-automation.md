@@ -44,7 +44,7 @@ Status: active（2026-12-12）
 |---|---|---|---|
 | 1 | 清單整理：放棄無框 → 完成已完成 → 再放棄無框 | 否 | ✅ [014](archive/014-rank-list-cleanup.md) `rank_quest.manage_rank_quests` |
 | 2 | 任務辨識：在詳情框認出任務是什麼、要做幾次 | 是（OCR + 查表） | ✅ [015](archive/015-rank-quest-recognition.md) `rank_quest.read_quest_detail` |
-| 3 | 接取 + 執行：先接 DAILY 順帶完成的任務，再錄製執行器 | 否 | **進行中**：[017](017-rank-quest-accept.md) 接取順帶任務；執行器 1 女神任務 ✅ [018](archive/018-goddess-quest-runner.md) `rank_quest.run_goddess_quest`；執行器跑完確認與重跑 ✅ [019](archive/019-quest-done-check.md) `rank_quest.run_until_done` |
+| 3 | 接取 + 執行：先接 DAILY 順帶完成的任務，再錄製執行器 | 否 | **進行中**：[017](017-rank-quest-accept.md) 接取順帶任務；執行器 1 女神任務 ✅ [018](archive/018-goddess-quest-runner.md) `rank_quest.run_goddess_quest`；執行器跑完確認與重跑 ✅ [019](archive/019-quest-done-check.md) `rank_quest.run_until_done`；執行器 2 完成副本／章節 ✅ [021](archive/021-clear-stage-quest-runner.md) `run_stage_quest`、`run_chapter_quest` |
 | 4 | 難的部分：委託戰鬥、選女神/英雄 | 依情況 | 未開始 |
 
 ## 風險與難點（誠實估計）

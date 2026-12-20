@@ -10,13 +10,14 @@ import keyboard
 
 from core import input as inp
 from core import window
-from tasks import battle, daily, fishing, misc, rank_quest
+from tasks import battle, daily, fishing, inventory, misc, rank_quest
 
 MODE_FLAGS = {"--record": "record", "--step": "step", "--show": "show"}
 SHOW = True  # True: magenta ring on each click + countdown on each wait, on Vysor (same as --show)
 
 # Edit this list, then press Run. Comment out what you don't want; use lambda for arguments.
 RUN = [
+    rank_quest.manage_rank_quests,  # claim finished + reject plain, frees slots before accepting
     rank_quest.accept_daily_quests,
     daily.collect_friends_reward,
     daily.collect_shop_reward,
@@ -46,7 +47,11 @@ TASKS = {f.__name__: f for f in DAILY} | {
     "get_revive_ring": misc.get_revive_ring,
     "weapon_modification": misc.click_until_weapon_modification_seccess,
     "play_dungeon": battle.play_dungeon,
+    "sell_fruits": inventory.sell_fruits,
+    "delegate_battle": battle.delegate_battle,
     "run_goddess_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_goddess_quest),
+    "run_stage_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_stage_quest),
+    "run_chapter_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_chapter_quest),
     "manage_rank_quests": rank_quest.manage_rank_quests,
     "scan_rank_quests": rank_quest.scan_rank_quests,
 }

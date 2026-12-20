@@ -30,6 +30,7 @@ SCROLL_HOLD = 0.4  # hold before release so the list stops where the finger stop
 LIST_AREA = (slice(170, 460), slice(420, 850))  # rows, cols of the list on the frame
 PIXEL_CHANGED = 40  # per-pixel diff that counts as changed
 MOVED_RATIO = 0.2  # a scroll changes most of the list; animated icons and the show overlay change only a few %
+FINISHED_DIALOGS = ("is_rank_claim_dialog", "is_rank_claim_grey")  # grey 結束 = RANK daily cap, still finished
 
 
 def sort_list(reverse):
@@ -124,7 +125,8 @@ def read_quest_detail(frame):
     rows = [row for row in quest_table() if row["goal"] == best] if score >= GOAL_MIN_RATIO else []
     # same goal, different count (團長嗎1 = 5, 團長嗎4 = 25): the title number picks the tier,
     # checked even for a single row so an unregistered tier (章節完成1 vs 5) comes out unknown
-    if rows:
+    # a title without a tier number (完成第2季皇宮) has nothing to check; line 2 would read the 2 of 第2季
+    if any(title_number(row["title"]) for row in rows):
         number = read_title_number(frame)
         rows = [row for row in rows if title_number(row["title"]) == number]
     if len(rows) == 1:
@@ -167,8 +169,7 @@ def walk_rank_rows():
     open_rank_tab()
     sort_list(reverse=False)  # finished quests on top, so is_quest_done can stop at the first unfinished one
     vision.wait_ready("is_quest_panel", "is_rank_normal")  # let a re-sort redraw before the first scroll
-    while scroll_list(-3):
-        pass
+    # the panel always opens at the top of the list, so no scroll up is needed
     while True:
         yield from ROW_Y
         # pages overlap by ~2 rows, so re-reading a quest is expected and harmless
@@ -198,12 +199,33 @@ def accept_daily_quests():
         close_dialog()
 
 
+def accept_quest(goal):
+    """Accept the rank quest with this goal if needed, press its goal arrow, and return its table row."""
+    for _ in range(2):  # accepting re-sorts the quest into rows already walked, so walk once more
+        for y in walk_rank_rows():
+            dialog, row = open_row(y)
+            # finished quests have no arrow; an accepted quest opens its detail (拒絕, grey at the reject cap)
+            if not row or row["goal"] != goal or dialog in FINISHED_DIALOGS:
+                close_dialog()
+                continue
+            if dialog == "is_rank_accept_dialog":
+                inp.click("rank_accept")
+                vision.wait_ready("is_quest_panel")
+                close_quest_panel()
+                break
+            inp.click("rank_goto")
+            return row  # count comes from this row: 完成章節關卡 has two rows (3 and 9)
+        else:
+            break  # walked the whole list without finding it
+    raise RuntimeError(f"排名清單找不到可執行的任務 {goal!r}")
+
+
 def is_quest_done(goal):
     """Return True if a finished rank quest (top group of the list) has this goal; claims nothing."""
     for y in walk_rank_rows():
         dialog, row = open_row(y)
         close_dialog()
-        finished = dialog in ("is_rank_claim_dialog", "is_rank_claim_grey")  # grey 結束 = RANK daily cap, still finished
+        finished = dialog in FINISHED_DIALOGS
         if not finished or (row and row["goal"] == goal):
             break
     else:
@@ -223,6 +245,20 @@ def manage_rank_quests():
     close_quest_panel()
 
 
+def run_stage_quest(goal):
+    """Rank quest 完成某副本: the goal arrow opens the stage select; delegate the required runs."""
+    row = accept_quest(goal)
+    vision.wait_ready("is_stage_boss_header", "is_stage_list_btn")
+    battle.delegate_battle(int(row["count"]))
+
+
+def run_chapter_quest(goal):
+    """Rank quest 完成章節關卡: the goal arrow opens 冒險; delegate the required runs at the 1-meat stage."""
+    row = accept_quest(goal)
+    battle.goto_cheapest_chapter_stage()
+    battle.delegate_battle(int(row["count"]))
+
+
 def run_goddess_quest(goal):
     """Rank quest 使用女神○○: use the goddess enough times at 古代訓練場-4, then let the lord clear the stage."""
     rows = [row for row in quest_table() if row["goal"] == goal]
@@ -240,7 +276,7 @@ def run_goddess_quest(goal):
     if used < count:
         raise RuntimeError(f"戰鬥結束但女神只用 {used}/{count} 次，任務未達標")
     inp.click("battle_return")
-    inp.wait(10.0)
+    inp.wait(battle.TOWN_SETTLE)
 
 
 def run_until_done(goal, runner):
