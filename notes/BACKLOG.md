@@ -40,16 +40,11 @@
 
 ## B. 等任務（清單出現該任務時順便做）
 
-- 釣魚暫停選單「設定」鈕不再被 `is_loading` 誤判未實機（035 只驗委託結果）— `core/vision.py:is_loading` — 2026-12-20
-- 錄製執行器（`tools.trace`）：使用火爐、改造武器大成功 — `rank_quest.py` — 2026-12-20
-- 捕魚最終版從接取跑到完成未實機（分段已驗）— `rank_quest.py:run_fishing_quest` — 2026-12-20
-- `run_lord_quest` 從主畫面完整跑一次（主畫面 → 挑戰那段未實機；團長嗎1／4 也用它）— `battle.py:goto_judgment_stage3` — 2026-12-20
 - 「完成火山關卡」走 `run_stage_quest` 未實機 — `rank_quest.py:run_stage_quest` — 2026-12-20
 
 ## C. 等狀態（遊戲出現該狀態時順便做）
 
 - 果實超過 300：`prepare_stage` → `sell_fruits` 正常賣出未實機 — `battle.py:prepare_stage`, `inventory.py` — 2026-12-20
-- 委託時「使用推助器」有勾（加速器 ON 的關卡）：取消勾選未實機 — `battle.py:delegate_battle` — 2026-12-20
 - 已完成組裡有讀成 unknown 的列：`is_quest_done` 重讀與 raise 未實機（離線已驗）— `rank_quest.py:is_quest_done` — 2026-12-20
 - 加倍日：領取依稀有度（加倍日全領，平日只領藍；目前 `complete_all` 全領），需 EVENT 截圖 — `rank_quest.py:complete_all` — 2026-12-20
 
