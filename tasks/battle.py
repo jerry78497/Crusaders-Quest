@@ -517,6 +517,20 @@ def goto_cheapest_chapter_stage():
     vision.wait_ready("is_forest_tab_sel")  # STAGE 01 is preselected
 
 
+def goto_judgment_stage3():
+    """Home screen -> 挑戰 / 最後的審判 / STAGE 03 stage select (auto battle fires the lord about twice a run)."""
+    # todo: 最後的審判 is the first EVENT card now → find it by name if the challenge list order changes
+    inp.click_until("adventure", "is_adventure_portal")
+    inp.click("adventure_portal_adventure")
+    vision.wait_ready("is_adventure_menu")
+    inp.click("adventure_challenge")
+    vision.wait_ready("is_challenge_list")
+    inp.click("challenge_judgment")
+    vision.wait_ready("is_stage_boss_header", "is_stage_list_btn")
+    inp.click("judgment_stage3")
+    vision.wait_ready("is_judgment_stage3_sel")
+
+
 def prepare_stage():
     """Stage select: press 準備; if an item is over its cap, sell fruits and press again."""
     inp.click("stage_prepare")

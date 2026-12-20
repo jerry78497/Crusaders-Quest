@@ -838,5 +838,25 @@
     "x": 557,
     "y": 373,
     "comment": "離開釣魚場-確認"
+  },
+  "adventure_portal_adventure": {
+    "x": 189,
+    "y": 287,
+    "comment": "冒險入口-冒險傳送門"
+  },
+  "adventure_challenge": {
+    "x": 435,
+    "y": 269,
+    "comment": "冒險-挑戰卡"
+  },
+  "challenge_judgment": {
+    "x": 221,
+    "y": 274,
+    "comment": "挑戰-最後的審判（第一張）"
+  },
+  "judgment_stage3": {
+    "x": 330,
+    "y": 295,
+    "comment": "最後的審判-STAGE 03 雄偉的皇室"
   }
 }

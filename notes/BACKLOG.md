@@ -36,12 +36,14 @@
 ## A. 隨時可做（不耗 RANK 次數）
 
 - 每日流程回城後首點改 `click_until` 未實機：靈魂要塞／紅蓮之力回城等 `is_quest_home`，JJC／總力戰結束後直接點「開始冒險」或任務圖示（跑一次 DAILY 即可驗）— `daily.py`、`battle.py:goto_next_stage` — 2026-12-20
-- [coding] `is_loading` 把畫面中央的綠色按鈕（釣魚暫停選單「設定」）當成 spinner，`wait_ready` 在那種畫面永遠不就緒 — `core/vision.py:is_loading` — 2026-12-20
+- [coding] `is_loading` 把畫面中央的綠色物件當成 spinner，`wait_ready` 在那種畫面永遠不就緒：釣魚暫停選單「設定」鈕、委託結果的綠色獎勵（綠色書，卡住 `delegate_battle`）— `core/vision.py:is_loading` — 2026-12-20
+- [coding] `is_quest_done` 委託回城後第一次確認回 False，但任務已 30/30；之後連讀 10 次標題都正確，原因未查明（團長嗎5，`run_until_done` 會因此多跑一輪）— `rank_quest.py:is_quest_done` — 2026-12-20
 
 ## B. 等任務（清單出現該任務時順便做）
 
-- 錄製執行器（`tools.trace`）：使用領主技能（團長嗎1／4）、使用火爐、改造武器大成功 — `rank_quest.py` — 2026-12-20
+- 錄製執行器（`tools.trace`）：使用火爐、改造武器大成功 — `rank_quest.py` — 2026-12-20
 - 捕魚最終版從接取跑到完成未實機（分段已驗）— `rank_quest.py:run_fishing_quest` — 2026-12-20
+- `run_lord_quest` 從主畫面完整跑一次（主畫面 → 挑戰那段未實機；團長嗎1／4 也用它）— `battle.py:goto_judgment_stage3` — 2026-12-20
 - 「完成火山關卡」走 `run_stage_quest` 未實機 — `rank_quest.py:run_stage_quest` — 2026-12-20
 
 ## C. 等狀態（遊戲出現該狀態時順便做）

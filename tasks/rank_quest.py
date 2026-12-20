@@ -16,6 +16,7 @@ from tasks import battle, fishing, misc
 QUESTS_PATH = Path("data/rank_quests.csv")
 # todo: fixed margin for an unexplained overcount (席魯尼絲 counted 10, quest got 9) → find what drops TOUCH without a use
 GODDESS_EXTRA_USES = 3
+LORD_USES_PER_RUN = 2  # 最後的審判 STAGE 03 auto battle fires the lord about twice a run (user)
 CHAIN2_TARGET_FACTOR = 1.3  # only leader pairs are counted and teammates add more; ×2 (31 counted) finished at 0:27 of a 1:27 hold
 RUN_TRIES = 2  # first run + one rerun when the game counted fewer uses than the runner
 GODDESS_TEMPLATES = {  # 任務目標 → data/img/goddess_<name>.png
@@ -314,6 +315,14 @@ def run_fishing_quest(goal):
     """Rank quest 捕魚: catch the required fish from town; the goal arrow is not needed."""
     row = accept_quest(goal, goto=False)
     fishing.fish_from_town(int(row["count"]))
+    return row
+
+
+def run_lord_quest(goal):
+    """Rank quest 使用領主技能: delegate 最後的審判 STAGE 03, whose auto battle fires the lord."""
+    row = accept_quest(goal, goto=False)
+    battle.goto_judgment_stage3()
+    battle.delegate_battle(math.ceil(int(row["count"]) / LORD_USES_PER_RUN))
     return row
 
 

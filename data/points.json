@@ -838,5 +838,7 @@
   "is_ascend_result": {"x": 740, "y": 440, "target_rgb": [58, 199, 227], "tolerance": 0.95, "comment": "武器超凡化結果-確認鈕（藍）"},
   "is_fishing_map": {"x": 868, "y": 445, "target_rgb": [239, 169, 76], "tolerance": 0.95, "comment": "釣魚地圖-入場鈕（橘）"},
   "is_fishing_leave_confirm": {"x": 555, "y": 375, "target_rgb": [58, 199, 228], "tolerance": 0.95, "comment": "離開釣魚場確認框-確認鈕（藍）"},
-  "is_fishing_spot": {"x": 850, "y": 58, "target_rgb": [204, 252, 255], "tolerance": 0.95, "comment": "釣魚場畫面-右上暫停鈕（淺藍；左邊裝備欄在釣魚地圖也命中，不能單用）"}
+  "is_fishing_spot": {"x": 850, "y": 58, "target_rgb": [204, 252, 255], "tolerance": 0.95, "comment": "釣魚場畫面-右上暫停鈕（淺藍；左邊裝備欄在釣魚地圖也命中，不能單用）"},
+  "is_challenge_list": {"x": 198, "y": 277, "target_rgb": [16, 19, 41], "tolerance": 0.95, "comment": "挑戰畫面-第一張卡是最後的審判（卡圖暗藍；標題旁問號筆畫太細會漏判）"},
+  "is_judgment_stage3_sel": {"x": 146, "y": 296, "target_rgb": [143, 123, 45], "tolerance": 0.95, "comment": "最後的審判選關-STAGE 03 列選中（金）"}
 }
