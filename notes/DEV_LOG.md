@@ -55,3 +55,4 @@
 - 📦 [021 完成副本／章節執行器](notes/archive/021-clear-stage-quest-runner.md)：新增 `run_stage_quest`、`run_chapter_quest`，接取後按綠色箭頭跳轉、委託戰鬥打完次數，果實滿了先賣 1–4 星；皇宮、天界外圍、章節完成1 實機跑通。
 - 📦 [022 規則放置整理](notes/archive/022-rules-layout.md)：點擊間隔規則移到 `.claude/rules/click-timing.md`，CLAUDE.md 只留流程與「規則放哪裡」對照表；修正 CODING_STYLE 的 Tab 與他專案內容，DEV_LOG 不再自動載入。
 - 📦 `walk_rank_rows` 不再重讀重疊列：`scroll_list` 改回傳實測位移（拖 124 px 實際只動 113～128 px，起點停頓長短無影響），只點新出現的列；掃描 16 次讀取降為 10 次，兩次實跑序列與舊版一致（輕量改動，無 note）。
+- 📦 [023 排名任務辨識修正](notes/archive/023-quest-recognition-fix.md)：`is_quest_done` 改比標題（章節完成1／5 不再互認）；無尾數目標也檢查 OCR 標題無尾數；「章節完成5」讀空的原因是 Tesseract 二值化把標題陰影併進筆畫，標題改先用門檻 140 二值化，30 張樣本尾數全對。

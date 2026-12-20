@@ -139,9 +139,13 @@ def find_template(frame, name):
     return locate_template(frame, name) is not None
 
 
-def read_text(frame, region_name, lang="chi_tra", config="--psm 6"):
-    """OCR the named region from regions.json; return its text with all whitespace removed."""
+def read_text(frame, region_name, lang="chi_tra", config="--psm 6", threshold=None):
+    """OCR the named region from regions.json; return its text with all whitespace removed.
+
+    threshold keeps only grey levels below it, e.g. to drop a lighter text shadow."""
     r = regions()[region_name]
     roi = frame[r["y"]:r["y"] + r["h"], r["x"]:r["x"] + r["w"]]
     roi = cv2.resize(roi, None, fx=OCR_SCALE, fy=OCR_SCALE, interpolation=cv2.INTER_CUBIC)
+    if threshold:
+        roi = cv2.threshold(cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY), threshold, 255, cv2.THRESH_BINARY)[1]
     return "".join(pytesseract.image_to_string(roi, lang=lang, config=config).split())

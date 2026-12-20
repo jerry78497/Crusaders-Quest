@@ -35,9 +35,8 @@
 
 ## A. 隨時可做（不耗 RANK 次數）
 
-- [coding] `is_quest_done` 只比目標：同目標不同階（章節完成1／5、團長嗎1／4）或留到加倍日的紫金會誤判完成；`accept_quest` 已回傳該列，可改比標題（清單有已完成未回報的同目標任務即可實機驗）— `rank_quest.py:is_quest_done` — 2026-12-20
-- [coding] 「章節完成 5」標題 OCR 時好時壞：裁切幾乎相同一張讀到一張讀空，`--psm 7` 也一樣（清單有這條就能掃描重現）— `rank_quest.py:read_title_number` — 2026-12-20
-- [coding] 目標各列都沒有標題數字時不比數字，遇到同目標新分階（如「完成第2季皇宮2」）會誤認（離線截圖可驗）— `rank_quest.py:read_quest_detail` — 2026-12-20
+- [coding] `is_quest_done` 遇到已完成組裡讀成 unknown 的列會跳過，目標那條讀錯就回 False 而整條重跑（多打）；可改成重讀或停下（離線截圖可驗）— `rank_quest.py:is_quest_done` — 2026-12-20
+- [coding] 同目標有尾數列時，單行標題第一行讀不到尾數就補讀第二行，會讀到「第2季」的 2；目前沒有這種組合，登錄「完成第2季皇宮2」這類分階前要改（離線截圖可驗）— `rank_quest.py:read_quest_detail` — 2026-12-20
 - [coding] 回城後寫死 `inp.wait(10.0)` 還有 7 處，應改用 `battle.TOWN_SETTLE`；更根本是 `open_rank_tab` 點任務圖示沒反應就重點，就能拿掉固定等待（主畫面即可驗）— `battle.py`、`daily.py`、`rank_quest.py:open_rank_tab` — 2026-12-20
 - [coding] `vision.wait_ready`/`wait_any` 逾時寫死 60 秒，`delegate_battle` 只好自寫等待迴圈（沒有 loading 檢查）；可加 `timeout` 參數（委託任一關即可驗，耗肉不耗次數）— `core/vision.py:_poll` — 2026-12-20
 - [coding] `change_team_to_goddess`（固定等待）與 `change_team_to_delegate`（取色等待）流程相同，可合併（戰鬥準備畫面即可驗）— `battle.py` — 2026-12-20

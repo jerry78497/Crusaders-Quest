@@ -23,6 +23,7 @@ GODDESS_TEMPLATES = {  # 任務目標 → data/img/goddess_<name>.png
 }
 GOAL_MIN_RATIO = 0.6  # OCR misreads ~1 char per goal (ratio >= 0.8); an unknown goal scores far lower
 DIGITS_CONFIG = "--psm 7 -c tessedit_char_whitelist=0123456789"
+TITLE_THRESHOLD = 140  # drops the title shadow, which Tesseract fills into the strokes; 120-160 all read right
 ROW_PITCH = 62  # px between rank list rows
 ROW_Y = [210 + i * ROW_PITCH for i in range(4)]  # click y of the 4 visible rows; the 5th is clipped
 LAST_ROW_Y = ROW_Y[3] + ROW_PITCH // 2  # lowest clickable row centre; the list is cut off at y ~450
@@ -114,8 +115,8 @@ def title_number(title):
 
 
 def read_title_number(frame):
-    """Trailing number of the dialog title; a wrapped title puts it alone on line 2."""
-    return title_number(vision.read_text(frame, "quest_title")) or vision.read_text(frame, "quest_title_line2", "eng", DIGITS_CONFIG)
+    """Trailing number of the dialog title's first line, "" if none."""
+    return title_number(vision.read_text(frame, "quest_title", threshold=TITLE_THRESHOLD))
 
 
 def read_quest_detail(frame):
@@ -124,10 +125,12 @@ def read_quest_detail(frame):
     score, best = max((SequenceMatcher(None, goal, row["goal"]).ratio(), row["goal"]) for row in quest_table())
     rows = [row for row in quest_table() if row["goal"] == best] if score >= GOAL_MIN_RATIO else []
     # same goal, different count (團長嗎1 = 5, 團長嗎4 = 25): the title number picks the tier,
-    # checked even for a single row so an unregistered tier (章節完成1 vs 5) comes out unknown
-    # a title without a tier number (完成第2季皇宮) has nothing to check; line 2 would read the 2 of 第2季
-    if any(title_number(row["title"]) for row in rows):
+    # checked even for a single row so an unregistered tier (章節完成1 vs 5, 完成第2季皇宮 vs 皇宮2) comes out unknown
+    if rows:
         number = read_title_number(frame)
+        # a wrapped title puts the number alone on line 2; a one-line title would give the 2 of 第2季 there
+        if not number and any(title_number(row["title"]) for row in rows):
+            number = vision.read_text(frame, "quest_title_line2", "eng", DIGITS_CONFIG)
         rows = [row for row in rows if title_number(row["title"]) == number]
     if len(rows) == 1:
         return rows[0]
@@ -224,13 +227,14 @@ def accept_quest(goal):
     raise RuntimeError(f"排名清單找不到可執行的任務 {goal!r}")
 
 
-def is_quest_done(goal):
-    """Return True if a finished rank quest (top group of the list) has this goal; claims nothing."""
+def is_quest_done(quest):
+    """Return True if this rank_quests.csv row is in the finished group of the list; claims nothing."""
     for y in walk_rank_rows():
         dialog, row = open_row(y)
         close_dialog()
         finished = dialog in FINISHED_DIALOGS
-        if not finished or (row and row["goal"] == goal):
+        # by title, not goal: tiers share a goal (章節完成1 and 5)
+        if not finished or (row and row["title"] == quest["title"]):
             break
     else:
         return False  # every quest finished, none matched; the walk closed the panel
@@ -254,6 +258,7 @@ def run_stage_quest(goal):
     row = accept_quest(goal)
     vision.wait_ready("is_stage_boss_header", "is_stage_list_btn")
     battle.delegate_battle(int(row["count"]))
+    return row
 
 
 def run_chapter_quest(goal):
@@ -261,6 +266,7 @@ def run_chapter_quest(goal):
     row = accept_quest(goal)
     battle.goto_cheapest_chapter_stage()
     battle.delegate_battle(int(row["count"]))
+    return row
 
 
 def run_goddess_quest(goal):
@@ -281,13 +287,13 @@ def run_goddess_quest(goal):
         raise RuntimeError(f"戰鬥結束但女神只用 {used}/{count} 次，任務未達標")
     inp.click("battle_return")
     inp.wait(battle.TOWN_SETTLE)
+    return rows[0]
 
 
 def run_until_done(goal, runner):
-    """Run runner(goal) until the rank quest with this goal is finished, at most RUN_TRIES times."""
+    """Run runner(goal) until the quest it ran is finished, at most RUN_TRIES times; runner returns its rank_quests.csv row."""
     for _ in range(RUN_TRIES):
-        runner(goal)
-        if is_quest_done(goal):
+        if is_quest_done(runner(goal)):
             print(f"{goal} 已完成")
             return
     raise RuntimeError(f"{goal} 跑了 {RUN_TRIES} 次仍未完成")
