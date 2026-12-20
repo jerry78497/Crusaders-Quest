@@ -47,6 +47,7 @@
 - 果實超過 300：`prepare_stage` → `sell_fruits` 正常賣出未實機 — `battle.py:prepare_stage`, `inventory.py` — 2026-12-20
 - 已完成組裡有讀成 unknown 的列：`is_quest_done` 重讀與 raise 未實機（離線已驗）— `rank_quest.py:is_quest_done` — 2026-12-20
 - 加倍日：領取依稀有度（加倍日全領，平日只領藍；目前 `complete_all` 全領），需 EVENT 截圖 — `rank_quest.py:complete_all` — 2026-12-20
+- 釣魚中跳即興問答：`detect_cast_rod` 跳小窗提醒未實機 — `fishing.py:detect_cast_rod` — 2026-12-20
 
 ## D. 排程框架（設計題，先對齊大方向再開 note）
 

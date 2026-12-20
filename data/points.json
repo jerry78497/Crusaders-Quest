@@ -296,17 +296,6 @@
     "tolerance": 0.95,
     "comment": "偵測魚線緊繃度進度條是否出現"
   },
-  "is_rod_needed_pull": {
-    "x": 628,
-    "y": 126,
-    "target_rgb": [
-      53,
-      117,
-      85
-    ],
-    "tolerance": 0.95,
-    "comment": "魚線緊繃度 中間的暗綠色區域"
-  },
   "is_fishing_QTE": {
     "x": 855,
     "y": 444,

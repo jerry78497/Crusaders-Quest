@@ -69,3 +69,4 @@
 - 📦 [033 捕魚執行器](notes/archive/033-fishing-quest.md)：新增 `run_fishing_quest`／`fish_from_town`，修正釣魚流程三處點擊被吃掉（觸控沒放開、進場 UI 未就緒、暫停選單被當成 spinner）。實機捕魚4 已完成，最終版 `fish_from_town(2)` 一次跑完。
 - 📦 [034 領主技能執行器](notes/archive/034-lord-skill-quest.md)：新增 `run_lord_quest`，委託挑戰「最後的審判」STAGE 03，每場約 2 次領主；實機團長嗎5 已 30/30。過程中發現 `is_loading` 會被委託結果的綠色獎勵誤判，`is_quest_done` 有一次誤判未完成，已記 BACKLOG。
 - 📦 [035 is_loading 只認圓環](notes/archive/035-loading-ring-check.md)：綠色像素要落在 spinner 圓環（半徑 17–28）上且圓環外 < 50 顆才算 loading；離線 90 幀 spinner 全 True、委託結果綠色書 False，實機委託 1 場正常回城。
+- 🔥 [005-1 拉魚不提早結束、張力置中](notes/005-fishing-qte.md)：`pull_the_fish` 單幀判斷，張力條與 QTE 都消失 2 秒才結束；張力讀數值加上速度預測。實機 10/10 結算（含 BOSS 稀有魚），綠區 97–99%、平均 600；釣魚時跳問答改跳小窗。往左拉與點方塊 QTE 仍未解。
