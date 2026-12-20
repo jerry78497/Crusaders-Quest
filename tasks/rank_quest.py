@@ -16,6 +16,7 @@ from tasks import battle, misc
 QUESTS_PATH = Path("data/rank_quests.csv")
 # todo: fixed margin for an unexplained overcount (席魯尼絲 counted 10, quest got 9) → find what drops TOUCH without a use
 GODDESS_EXTRA_USES = 3
+CHAIN2_TARGET_FACTOR = 2  # 2-chains often miscount (a third block joins as it fires): aim for twice the quest count
 RUN_TRIES = 2  # first run + one rerun when the game counted fewer uses than the runner
 GODDESS_TEMPLATES = {  # 任務目標 → data/img/goddess_<name>.png
     "使用女神亞努特": "anut",
@@ -321,6 +322,24 @@ def run_goddess_quest(goal):
     inp.click("battle_return")
     vision.wait_ready("is_quest_home")
     return rows[0]
+
+
+def run_chain2_quest(goal):
+    """Rank quest 使用2連鎖方塊: fire leader 2-chains at 古代訓練場-4, then let the lord clear the stage."""
+    row = accept_quest(goal, goto=False)
+    count = int(row["count"])
+    battle.goto_ancient_training_4()
+    battle.change_team(1)
+    battle.check_battle_ready()
+    battle.wait_until_battle_start()
+    battle.disable_auto()
+    fired = battle.chain2_battle("green", count * CHAIN2_TARGET_FACTOR, battle.AUTO_LAYOUT_DX)  # leader 九尾狐 is green
+    battle.wait_until_battle_end()
+    if fired < count:
+        raise RuntimeError(f"戰鬥結束但 2 連鎖只點 {fired}/{count} 次，任務未達標")
+    inp.click("battle_return")
+    vision.wait_ready("is_quest_home")
+    return row
 
 
 def run_until_done(goal, runner):

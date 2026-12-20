@@ -42,8 +42,7 @@
 
 ## B. 等任務（清單出現該任務時順便做）
 
-- 錄製執行器（`tools.trace`）：使用領主技能（團長嗎1／4）、使用1連鎖方塊、捕魚、使用火爐、改造武器大成功 — `rank_quest.py` — 2026-12-20
-- 024 `change_team(1)` 在古代訓練場準備畫面未實機（等 `is_prepare_team_btn`）（任一「使用女神」任務）— `battle.py:change_team` — 2026-12-20
+- 錄製執行器（`tools.trace`）：使用領主技能（團長嗎1／4）、捕魚、使用火爐、改造武器大成功 — `rank_quest.py` — 2026-12-20
 - 「完成火山關卡」走 `run_stage_quest` 未實機 — `rank_quest.py:run_stage_quest` — 2026-12-20
 
 ## C. 等狀態（遊戲出現該狀態時順便做）

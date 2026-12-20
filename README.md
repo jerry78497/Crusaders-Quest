@@ -86,7 +86,7 @@ python -m tools.trace                       手動玩時每次點擊存截圖（
 - **連鎖數與技能**：角色依技能適合三消、二消或單消。大部分隊長位要三消才能觸發技能。
 - **三消（chain3）**：留住隊長色方塊等湊滿 3 連鎖，其他顏色先點掉。前 3 格都是隊長色時，點 block0 發動。
 - **單消（chain1）**：每次只點 block0，不挑顏色。
-- **二消**：尚未實作。
+- **二消（chain2）**：同三消但只看前 2 格：留 1 個隊長色方塊，前 2 格都是隊長色時點 block0 發動。點掉的其他顏色也常順帶成二消。
 
 細節：[006](notes/archive/006-leader-color-fail-fast.md)、[008](notes/archive/008-block-queue-reading.md)。
 

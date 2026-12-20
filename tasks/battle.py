@@ -212,6 +212,47 @@ def chain3_battle(leader_color, goddess_target=0, block_dx=0):
     return goddess_count
 
 
+def chain2_battle(leader_color, target, block_dx=0):
+    """Like chain3_battle with a 2-block window: hold one leader block, fire the leader pair; return pairs fired.
+
+    target: hold the lord until this many leader pairs fired (rank quest 使用2連鎖方塊)."""
+    leader = leader_color[0]
+    unknown_deadline = 0
+    fired = 0
+    while True:
+        frame = vision.grab()
+        if not (vision.match(frame, "is_battle_start") or vision.match(frame, "is_battle_warning")):
+            break
+        blocks = (read_blocks(frame, BLOCK0_RIGHT + block_dx) + "...")[:3]
+        target_block = pick_target(blocks[:2], leader)
+        if target_block is None:
+            if time.monotonic() < unknown_deadline:
+                inp.wait(0.1)
+                continue
+            target_block = next(k for k, c in enumerate(blocks[:2]) if c != leader)
+        goddess_ready, lord_ready = read_gauges(frame)
+        if goddess_ready:
+            inp.click("battle_goddess")
+            inp.wait(SKILL_TAP_GAP)
+        if lord_ready and fired >= target:
+            inp.click("battle_lord")
+            inp.wait(SKILL_TAP_GAP)
+        if blocks[target_block] == ".":
+            inp.wait(0.1)
+            continue
+        # a third leader block behind the pair makes it a 3-chain, which the quest does not count
+        if blocks[:2] == leader * 2 and blocks[2] not in (leader, "?"):
+            fired += 1
+            print(f"blocks {blocks} -> 2連鎖 ({fired}/{target})")
+        else:
+            print(f"blocks {blocks} -> block{target_block}")
+        inp.click("battle_block" + str(target_block), block_dx)
+        unknown_deadline = time.monotonic() + CLICK_SETTLE + UNKNOWN_WAIT
+        inp.wait(CLICK_SETTLE + random.uniform(0, 0.1))
+    print("二消戰鬥結束")
+    return fired
+
+
 def wait_until_battle_end():
     count = 0
     inp.wait(5.0)
@@ -412,7 +453,7 @@ def change_team(tab):
     inp.click("team_first_slot")
     vision.wait_ready("is_team_first_sel")
     inp.click("team_confirm")
-    vision.wait_ready("is_prepare_team_btn")  # 古代訓練場 has no 委託 button, so not is_battle_prepare
+    vision.wait_ready("is_prepare_vs")  # 委託 is not on every prepare screen; the 隊伍 button turns purple after a change
 
 
 def select_goddess(name):

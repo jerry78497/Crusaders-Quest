@@ -61,3 +61,4 @@
 - 📦 [026 戒指轉換執行器](notes/archive/026-ring-option-quest.md)：新增 `convert_ring_option`、`run_ring_quest`，綠色箭頭直接進裝備戒指頁，篩選未裝備 5★ 轉選項 1；轉滿時「轉換初始化」變藍才初始化（3 普勾斯點數），確認前檢查是選項轉換不是品質轉換。實機從戒指頁跑通。
 - 📦 [027 生命淨水執行器](notes/archive/027-life-water-quest.md)：新增 `craft_success_fruit`、`run_life_water_quest`，從城鎮進煉金術工房，果實分頁拖到底選成功的果實，合成 ⌈次數÷10⌉ 個；實機接取到確認完成一次跑通。
 - 📦 [028 大難的碎片執行器](notes/archive/028-shard-quest.md)：新增 `ascend_weapon`、`run_shard_quest`，從城鎮進裝備鑑定一把陳舊武器，再把未裝備 4★ 超凡武器升到 6★（共 1,500 碎片）；武器／戒指共用點改名 `equip_*`。實機接取到確認完成一次跑通。
+- 📦 [029 二消執行器](notes/archive/029-chain2-quest.md)：新增 `chain2_battle`（三消邏輯縮成 2 格，留 1 個隊長方塊）與 `run_chain2_quest`，目標 = 次數 × 2；`change_team` 改等 VS（隊伍鈕換隊後變紫）；任務表「1連鎖」改正為「2連鎖」。實機一場計數 31，任務完成。

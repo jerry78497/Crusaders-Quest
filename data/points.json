@@ -782,7 +782,7 @@
   "is_battle_prepare": {"x": 600, "y": 445, "target_rgb": [155, 136, 212], "tolerance": 0.95, "comment": "戰鬥準備-委託戰鬥鈕（紫）"},
   "is_team_select": {"x": 740, "y": 440, "target_rgb": [57, 199, 228], "tolerance": 0.95, "comment": "選擇隊伍-選擇鈕（藍）"},
   "is_adventure_portal": {"x": 459, "y": 58, "target_rgb": [214, 252, 168], "tolerance": 0.95, "comment": "冒險入口畫面（城鎮按開始冒險後，上方綠色票券圖示）"},
-  "is_prepare_team_btn": {"x": 8, "y": 372, "target_rgb": [158, 216, 82], "tolerance": 0.95, "comment": "戰鬥準備-左側隊伍鈕（綠，所有準備畫面都有）"},
+  "is_prepare_vs": {"x": 500, "y": 145, "target_rgb": [209, 37, 1], "tolerance": 0.95, "comment": "戰鬥準備-中間 VS 紅字（所有準備畫面都有；左側隊伍鈕換隊後變紫，不能用）"},
   "is_team_tab1_sel": {"x": 160, "y": 105, "target_rgb": [197, 183, 147], "tolerance": 0.95, "comment": "選擇隊伍-分頁1選中"},
   "is_team_tab2_sel": {"x": 240, "y": 105, "target_rgb": [196, 183, 146], "tolerance": 0.95, "comment": "選擇隊伍-分頁2選中"},
   "is_team_first_sel": {"x": 127, "y": 200, "target_rgb": [129, 185, 84], "tolerance": 0.95, "comment": "選擇隊伍-第一格選中（綠框）"},
