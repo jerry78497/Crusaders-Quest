@@ -4,6 +4,7 @@ title,goal,count,handling
 完成天空的實驗船!1,完成天界外圍,1,done_by_script
 完成雄偉的皇城！1,完成雄偉的皇室,1,done_by_script
 完成勞工們居住區!1,完成勞工們居住區,1,done_by_script
+完成極地的幻影!1,完成極地的幻影,1,done_by_script
 章節完成1,完成章節關卡,3,done_by_script
 章節完成5,完成章節關卡,9,done_by_script
 完成第1季火山關卡,完成火山關卡,3,done_by_script
@@ -12,6 +13,7 @@ title,goal,count,handling
 亞努特!就決定是你了!4,使用女神亞努特,30,done_by_script
 我問你，你就是我的團長嗎?1,使用領主技能,5,done_by_script
 我問你，你就是我的團長嗎?4,使用領主技能,25,done_by_script
+我問你，你就是我的團長嗎?5,使用領主技能,30,done_by_script
 2連鎖方塊的基本功很重要2,使用2連鎖方塊,15,done_by_script
 唉唷…不小心手滑了,改造武器大成功,1,done_by_script
 變更戒指副選項1,轉換戒指選項,1,done_by_script
@@ -19,6 +21,7 @@ title,goal,count,handling
 火爐就拜託了4,使用神奇火爐,1,done_by_script
 逐漸變強的超凡武器1,使用大難的碎片,500,done_by_script
 海瑟拉最佳垂釣者!2,捕魚,3,done_by_script
+海瑟拉最佳垂釣者!4,捕魚,7,done_by_script
 使用生命淨水2,使用生命淨水,10,done_by_script
 每日任務!4,完成每日任務,30,done_by_daily
 完成靈魂要塞關卡2,完成靈魂要塞,2,done_by_daily
