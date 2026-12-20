@@ -51,4 +51,4 @@
 - 🔥 [017 排名任務接取](notes/017-rank-quest-accept.md)：任務表加 `handling`（`done_by_daily`/`done_by_script`/`too_hard_to_script`）並補到 21 列；新增 `scan_rank_quests`、`accept_daily_quests`（DAILY 開頭接順帶任務），實際接取待驗證。
 - 📦 [018 女神任務執行器](notes/archive/018-goddess-quest-runner.md)：新增 `run_goddess_quest`，古代訓練場-4 換女神隊、選女神、關 Auto，女神計數達標（+3 緩衝）才放領主；席魯尼絲實機跑通。
 - 📦 [019 執行器完成確認](notes/archive/019-quest-done-check.md)：新增 `run_until_done`，執行器跑完回排名清單的已完成組比對目標（只認不領），未完成整條重跑，最多 2 次；席魯尼絲 9/10 實機補滿。
-- 🔥 [020 三消 `?` 不影響目標就不等](notes/020-unknown-block-target.md)：`???` 視為合體閃光直接點 block0，其餘 `?` 展開為隊長/非隊長，目標一致就點；離線重播 48 張含 `?` 畫面，37 張免等待，待實機。
+- 📦 [020 三消 `?` 不影響目標就不等](notes/archive/020-unknown-block-target.md)：`???` 視為合體閃光直接點 block0，其餘 `?` 展開為隊長/非隊長，目標一致就點；離線重播 48 張含 `?` 畫面，37 張免等待；實機 31 次 `???` 全是隊長三連，點 block0 皆正確。
