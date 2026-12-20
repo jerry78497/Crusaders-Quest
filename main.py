@@ -26,7 +26,6 @@ RUN = [
     daily.play_primal_flames,
     daily.play_JJC,
     daily.play_MaximumAttack,
-    daily.collect_quest_reward,
     # lambda: fishing.fishing(50),
     # lambda: misc.bingo(1.5),
     # lambda: misc.get_revive_ring(100, 2),
@@ -34,6 +33,7 @@ RUN = [
     # lambda: battle.play_dungeon(6),
     rank_quest.manage_rank_quests,
     rank_quest.scan_rank_quests,
+    daily.collect_quest_reward,
 ]
 
 DAILY = [rank_quest.accept_daily_quests, daily.collect_friends_reward, daily.collect_shop_reward, daily.orchard_harvest,

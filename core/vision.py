@@ -21,7 +21,9 @@ OCR_SCALE = 3  # upscale the pixel font before OCR
 DIGITS_CONFIG = "--psm 7 -c tessedit_char_whitelist=0123456789"
 TEMPLATE_THRESHOLD = 0.01  # TM_SQDIFF_NORMED: lower is better
 LOADING_BOX = (slice(225, 295), slice(445, 515))  # y, x: center spinner box
-LOADING_MIN_GREEN = 200  # spinner frames have ~520 green px, other screens 0
+LOADING_RING = (17, 28)  # px from box center: every spinner arc pixel lies in this band
+LOADING_MIN_GREEN = 200  # spinner frames have ~520 green px on the ring, other screens 0
+LOADING_MAX_OFF_RING = 50  # spinner frames have 0 green px off the ring; a green icon at center has hundreds
 READY_TIMEOUT = 60  # claiming many rewards shows one popup each
 MIN_CLICK_GAP = 1.0  # non-battle screens may ignore a click sent too soon after the last
 QUIZ_POINTS = ("is_questioning1", "is_questioning2", "is_questioning3", "is_questioning4")  # 即興問答 answer buttons
@@ -92,9 +94,15 @@ def see(*names):
 
 
 def is_loading(frame):
-    """True if the green loading spinner shows at screen center."""
+    """True if the green loading spinner ring shows at screen center."""
     b, g, r = (frame[LOADING_BOX][..., i].astype(int) for i in range(3))
-    return int(((g > r + 60) & (g > b + 20)).sum()) > LOADING_MIN_GREEN
+    green = (g > r + 60) & (g > b + 20)
+    # a green button or reward icon at center also has green pixels, but not only on a ring
+    h, w = green.shape
+    ys, xs = np.ogrid[:h, :w]
+    dist = np.hypot(ys - h / 2, xs - w / 2)
+    on_ring = (dist >= LOADING_RING[0]) & (dist <= LOADING_RING[1])
+    return int(green[on_ring].sum()) > LOADING_MIN_GREEN and int(green[~on_ring].sum()) < LOADING_MAX_OFF_RING
 
 
 def alert_quiz():
