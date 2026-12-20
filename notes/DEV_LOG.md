@@ -53,3 +53,4 @@
 - 📦 [019 執行器完成確認](notes/archive/019-quest-done-check.md)：新增 `run_until_done`，執行器跑完回排名清單的已完成組比對目標（只認不領），未完成整條重跑，最多 2 次；席魯尼絲 9/10 實機補滿。
 - 📦 [020 三消 `?` 不影響目標就不等](notes/archive/020-unknown-block-target.md)：`???` 視為合體閃光直接點 block0，其餘 `?` 展開為隊長/非隊長，目標一致就點；離線重播 48 張含 `?` 畫面，37 張免等待；實機 31 次 `???` 全是隊長三連，點 block0 皆正確。
 - 📦 [021 完成副本／章節執行器](notes/archive/021-clear-stage-quest-runner.md)：新增 `run_stage_quest`、`run_chapter_quest`，接取後按綠色箭頭跳轉、委託戰鬥打完次數，果實滿了先賣 1–4 星；皇宮、天界外圍、章節完成1 實機跑通。
+- 📦 [022 規則放置整理](notes/archive/022-rules-layout.md)：點擊間隔規則移到 `.claude/rules/click-timing.md`，CLAUDE.md 只留流程與「規則放哪裡」對照表；修正 CODING_STYLE 的 Tab 與他專案內容，DEV_LOG 不再自動載入。

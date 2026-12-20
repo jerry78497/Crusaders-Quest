@@ -5,6 +5,8 @@
 
 > 文件整理守則見 `DOC_COLLABORATION.md`（寫文件、整理筆記時適用）。
 
+> 範例（CLUSTER_CORES、PMU、Plotly、`df[...]`）取自另一個專案，只用來說明原則。範例與本專案現況衝突時，以本專案現況為準。
+
 ---
 
 ## 🧭 文件定位與紅線
@@ -327,17 +329,9 @@ def process(data):
 
 ### 常數放在哪裡
 
-- **專案固有拓撲**（例：`CLUSTER_CORES`, `CLUSTER_REP_CORE`）→ 放在 `proj/{project}/config_manager.py` 的模組級常數。
-- **跨專案共用常數**（例：`CORE_TYPE_PRIORITY`, PMU 欄位名稱）→ 放在 `utils/file_utils.py`。
-- **執行期狀態**（例：`para.core`, `para.time_shift`）→ 放在 `ModelParameters` dataclass 中。
-
-### 資料同步的手動 vs 自動
-
-當兩份資料有對應關係（例：`CLUSTER_CORES` 與 `core_dict`）時：
-- **若變更頻率低**（如拓撲固定不變）→ 手動同步，保持程式碼直觀。
-- **若變更頻繁或容易遺漏**→ 才考慮用 helper 自動推導。
-
-> 這個專案的 cluster 拓撲變更頻率很低，所以選擇手動同步。
+- **座標、取色點、搜尋範圍** → `data/coords.json`、`data/points.json`、`data/regions.json`。
+- **流程用的時間與門檻**（例：`SKILL_TAP_GAP`、`TOWN_SETTLE`）→ 使用它的模組頂端，具名常數加一行 why 註解。
+- **跨模組共用的等待常數**（例：`MIN_CLICK_GAP`）→ `core/vision.py`。
 
 ### 同類項目集中管理
 
@@ -360,13 +354,12 @@ def process(data):
 
 也稱為 *Trust the Boundary* — 一份檢查只該存在於「離使用者輸入最近」的那一層，內層函數不再重複。
 
-### 此專案的分層
+### 本專案的分層
 
-| 層級 | 範例位置 | 職責 |
+| 層級 | 位置 | 職責 |
 |---|---|---|
-| **邊界 (Boundary)** | `event_handler.select_input_folder()`, `validate_pre_start()` | 檔案存在性、欄位完整性、UI 必填等所有 user-facing 檢查 |
-| **解析 (Parsing)** | `config_manager.parse_input_path_info()`, `read_excel_parameters()` | 路徑與 Excel 格式檢查 |
-| **核心 (Core)** | `power_alignment.*`, `data_loader.*` 中的計算函數 | 假設資料合法，專心做計算 |
+| **邊界 (Boundary)** | `main.py`（任務名與參數）、`core/window.py`（Vysor 視窗與尺寸） | 使用者輸入與環境檢查 |
+| **核心 (Core)** | `tasks/*`、`core/vision.py`、`core/input.py` | 假設輸入合法，專心做流程 |
 
 ### 常見的重複檢查（應移除）
 
@@ -397,7 +390,7 @@ def process(data):
 
 ### 保留原風格
 
-- **縮排**：此專案使用 Tab。
+- **縮排**：此專案使用 4 個空格（`tasks/*.py` 內沒有 Tab）。
 - **命名風格**：snake_case 為主，dataclass 欄位對齊空白有刻意排版，保留既有排版。
 - **import 順序**：Standard library → Third-party → Local，區塊間空一行。
 

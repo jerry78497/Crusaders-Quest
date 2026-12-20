@@ -1,6 +1,6 @@
 # 協作效率：開發流程中何時套用人機分工
 
-> **原則見** `Documents/note/DEV/AI_DELEGATION.md`（線索、集中提問、難度選模型、長任務放背景、overnight）：本檔只綁定開發流程的執行時機。
+> **原則見** 全域 `AI_DELEGATION.md`（線索、集中提問、難度選模型、長任務放背景、overnight）：本檔只綁定開發流程的執行時機。
 > 步驟表本身見 `DEV_WORKFLOW.md` §拆最小執行步驟。
 
 ---
