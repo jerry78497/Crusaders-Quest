@@ -70,3 +70,4 @@
 - 📦 [034 領主技能執行器](notes/archive/034-lord-skill-quest.md)：新增 `run_lord_quest`，委託挑戰「最後的審判」STAGE 03，每場約 2 次領主；實機團長嗎5 已 30/30。過程中發現 `is_loading` 會被委託結果的綠色獎勵誤判，`is_quest_done` 有一次誤判未完成，已記 BACKLOG。
 - 📦 [035 is_loading 只認圓環](notes/archive/035-loading-ring-check.md)：綠色像素要落在 spinner 圓環（半徑 17–28）上且圓環外 < 50 顆才算 loading；離線 90 幀 spinner 全 True、委託結果綠色書 False，實機委託 1 場正常回城。
 - 📦 [005 稀有魚 QTE 與張力控制](notes/archive/005-fishing-qte.md)：拉魚撐過 QTE 淡入幀；往左拉改 0.25 秒連拖；QTE 後等張力條恢復移動才按新的一下，失敗變暗則連點並在按著時看亮；張力讀數值加上速度預測，綠區約 99%、平均約 600。實機往左拉成功與失敗都能接回；點方塊求解移到 BACKLOG。
+- 📦 統一捲線器座標：`ROD_POS` 改讀 `coords.json` 的 `fishing_rod`(789,401)，往左拉終點跟著改 (634,401) 保持 155 px；實機 `fish_from_town 10` 結算 10/10、綠區 99.7%、稀有魚往左拉通過（輕量改動，無 note）。BACKLOG 刪除火山關卡（與其他關卡任務同流程，不另驗）。

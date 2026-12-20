@@ -6,9 +6,8 @@ from core import input as inp
 from core import vision
 from tasks.misc import detected_pause
 
-# Rod hold point converted from old screen coords (2786,446) and drag end (2618,446)
-ROD_POS = (799, 415)
-ROD_DRAG_END = (644, 415)
+ROD_POS = (inp.coords()["fishing_rod"]["x"], inp.coords()["fishing_rod"]["y"])
+ROD_DRAG_END = (634, ROD_POS[1])  # keeps the 155 px leftward swipe the rare-fish QTE was tuned with
 TENSION_ROW = 126
 TENSION_X = (316, 727)  # bar interior: blue starts at 316, green 520~685, red ends at 726; 727 is the grey tip (153)
 TENSION_LIT = 150  # filled part is bright (max channel ~240+), unfilled part dim (<= 125); low so a sliver of light blue counts

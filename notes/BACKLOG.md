@@ -38,11 +38,9 @@
 - 每日流程回城後首點改 `click_until` 未實機：靈魂要塞／紅蓮之力回城等 `is_quest_home`，JJC／總力戰結束後直接點「開始冒險」或任務圖示（跑一次 DAILY 即可驗）— `daily.py`、`battle.py:goto_next_stage` — 2026-12-20
 - [coding] `is_quest_done` 委託回城後第一次確認回 False，但任務已 30/30；之後連讀 10 次標題都正確，原因未查明（團長嗎5，`run_until_done` 會因此多跑一輪）— `rank_quest.py:is_quest_done` — 2026-12-20
 - [coding] 點方塊 QTE 未求解，目前只等逾時：題目每次不同，要讀目標組與下排 8 格顏色再搜尋點法；點錯與不點同樣是張力從頭來，解出來拉得比較快（事實與 5 題樣本見 `notes/archive/005-fishing-qte.md`）— `fishing.py:pull_the_fish` — 2026-12-20
-- [coding] `ROD_POS`(799,415) 與 `fishing_rod`(789,401) 是同一個捲線器的兩組座標，已決定統一，改完要實機重驗拉魚與往左拉 — `fishing.py` — 2026-12-20
 
 ## B. 等任務（清單出現該任務時順便做）
 
-- 「完成火山關卡」走 `run_stage_quest` 未實機 — `rank_quest.py:run_stage_quest` — 2026-12-20
 
 ## C. 等狀態（遊戲出現該狀態時順便做）
 
