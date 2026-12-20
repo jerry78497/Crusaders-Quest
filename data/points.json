@@ -758,6 +758,17 @@
     "tolerance": 0.95,
     "comment": "結束鈕變灰 = 完成已達上限（推測，未實測）"
   },
+  "is_rank_claim_diamond": {
+    "x": 340,
+    "y": 365,
+    "target_rgb": [
+      255,
+      128,
+      80
+    ],
+    "tolerance": 0.95,
+    "comment": "每日完成數用完時按結束跳出「要使用鑽石來完成嗎?」框-取消鈕橘色"
+  },
   "is_quest_rank_tab_sel": {
     "x": 547,
     "y": 128,

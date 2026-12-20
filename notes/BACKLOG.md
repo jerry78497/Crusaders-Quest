@@ -36,7 +36,6 @@
 ## A. 隨時可做（不耗 RANK 次數）
 
 - [coding] 換行標題第二行的單獨數字讀不到：「團長嗎?5」的 5 原圖讀空、門檻 100～160 讀成 2（psm 7／10 同）；團長嗎5 因此一直是 unknown，離線樣本 `runs/unknown_quest-20261220-171259.png`、`-171352.png` — `rank_quest.py:read_quest_detail` — 2026-12-20
-- [coding] 每日完成數用完後「結束」鈕仍是藍的（不會變灰），`claim_first` 照點會跳「用鑽石完成？」框並卡住；要改成認這個框按取消當 cap，或先讀「每日完成數」— `rank_quest.py:claim_first` — 2026-12-20
 - [coding] `is_quest_done` 遇到已完成組裡讀成 unknown 的列會跳過，目標那條讀錯就回 False 而整條重跑（多打）；可改成重讀或停下（離線截圖可驗）— `rank_quest.py:is_quest_done` — 2026-12-20
 - [coding] 同目標有尾數列時，單行標題第一行讀不到尾數就補讀第二行，會讀到「第2季」的 2；目前沒有這種組合，登錄「完成第2季皇宮2」這類分階前要改（離線截圖可驗）— `rank_quest.py:read_quest_detail` — 2026-12-20
 - 每日流程回城後首點改 `click_until` 未實機：靈魂要塞／紅蓮之力回城等 `is_quest_home`，JJC／總力戰結束後直接點「開始冒險」或任務圖示（跑一次 DAILY 即可驗）— `daily.py`、`battle.py:goto_next_stage` — 2026-12-20

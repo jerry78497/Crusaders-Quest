@@ -54,7 +54,7 @@ def scroll_list(rows):
 
 
 def claim_first():
-    """Claim the top quest; return "cap" if 結束 is greyed out, "rank_up" if RANK went up, else "claimed"."""
+    """Claim the top quest; return "cap" if the daily count is used up, "rank_up" if RANK went up, else "claimed"."""
     inp.click("rank_first_row")
     if vision.wait_any("is_rank_claim_dialog", "is_rank_claim_grey") == "is_rank_claim_grey":
         inp.click("quest_close")  # the dialog X sits where the panel X is
@@ -62,8 +62,14 @@ def claim_first():
         return "cap"
     inp.click("rank_claim")
     # the list does not show between the claim loading and the rank-up popup
-    if vision.wait_any("is_rank_normal", "is_rank_up_popup") == "is_rank_normal":
+    shown = vision.wait_any("is_rank_normal", "is_rank_up_popup", "is_rank_claim_diamond")
+    if shown == "is_rank_normal":
         return "claimed"
+    if shown == "is_rank_claim_diamond":  # 結束 stays blue at the cap; never confirm, it spends a diamond
+        inp.click("rank_claim_cancel")
+        vision.wait_ready("is_rank_claim_dialog")
+        close_dialog()
+        return "cap"
     inp.click("rank_up_confirm")
     return "rank_up"
 
