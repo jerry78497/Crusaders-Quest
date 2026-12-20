@@ -35,7 +35,6 @@
 
 ## A. 隨時可做（不耗 RANK 次數）
 
-- [coding] 同目標有尾數列時，單行標題第一行讀不到尾數就補讀第二行，會讀到「第2季」的 2；目前沒有這種組合，登錄「完成第2季皇宮2」這類分階前要改（離線截圖可驗）— `rank_quest.py:read_quest_detail` — 2026-12-20
 - 每日流程回城後首點改 `click_until` 未實機：靈魂要塞／紅蓮之力回城等 `is_quest_home`，JJC／總力戰結束後直接點「開始冒險」或任務圖示（跑一次 DAILY 即可驗）— `daily.py`、`battle.py:goto_next_stage` — 2026-12-20
 - [coding] `exclamation_mark` region 舊格式與 `img_matching.rect_to_region` 不一致，寬度會變負數（目前未被呼叫）— `imgproc.py`, `img_matching.py` — 2026-12-11
 

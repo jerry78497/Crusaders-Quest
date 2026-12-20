@@ -135,8 +135,11 @@ def read_quest_detail(frame):
     # checked even for a single row so an unregistered tier (章節完成1 vs 5, 完成第2季皇宮 vs 皇宮2) comes out unknown
     if rows:
         number = read_title_number(frame)
-        # a wrapped title puts the number alone on line 2; a one-line title would give the 2 of 第2季 there
-        if not number and any(title_number(row["title"]) for row in rows):
+        # a wrapped title puts the number alone on line 2; a one-line title sits centred over that
+        # area (the 2 of 第2季 reads there), but leaves the top band, where line 1 starts, blank
+        r = vision.regions()["quest_title_top"]
+        top = cv2.cvtColor(frame[r["y"]:r["y"] + r["h"], r["x"]:r["x"] + r["w"]], cv2.COLOR_BGR2GRAY)
+        if not number and any(title_number(row["title"]) for row in rows) and (top < TITLE_THRESHOLD).any():
             number = vision.read_text(frame, "quest_title_line2", "eng", vision.DIGITS_CONFIG)
         rows = [row for row in rows if title_number(row["title"]) == number]
     if len(rows) == 1:
