@@ -10,11 +10,16 @@ from tasks.misc import detected_pause
 ROD_POS = (799, 415)
 ROD_DRAG_END = (644, 415)
 TENSION_ROW = 126
-TENSION_X = (316, 728)  # bar interior: blue starts at 316, green 520~685, red ends at 727
-TENSION_LIT = 200  # filled part is bright (max channel ~240+), unfilled part is dim (~120)
+TENSION_X = (316, 727)  # bar interior: blue starts at 316, green 520~685, red ends at 726; 727 is the grey tip (153)
+TENSION_LIT = 150  # filled part is bright (max channel ~240+), unfilled part dim (<= 125); low so a sliver of light blue counts
 TENSION_TARGET = 640  # tension settles ~35 px under this, i.e. around the green zone's middle (602)
 TENSION_LEAD = 0.15  # s from a frame to the game reacting to our input (grab + Vysor lag)
 VELOCITY_WINDOW = 0.1  # s; consecutive grabs often show the same game frame, so diff over a longer span
+PULL_LEFT_DRAG = 0.25  # s per swipe; a single 0.5 s drag never passed the QTE, repeated quick flicks do
+PENALTY_TAP_HOLD = 0.2  # s each tap stays down; long enough for the bar to light while we look
+PENALTY_TAP_GAP = 0.1  # s between taps; a human mashes a few times a second
+FREEZE_JITTER = 2  # px; a frozen bar reads the same level every frame
+QTE_FROZEN = -1  # freeze_level placeholder: QTE seen, frozen level not read yet
 QTE_GRACE = 2.0  # s; the fade into the block QTE misses both the bar and is_fishing_QTE for 1~2 frames
 
 
@@ -50,15 +55,26 @@ def detect_exclamation_mark():
 
 
 def pull_rod2left():
-    inp.drag(ROD_POS[0], ROD_POS[1], ROD_DRAG_END[0], ROD_DRAG_END[1], 0.5)
-    inp.wait(1.5)
+    inp.drag(ROD_POS[0], ROD_POS[1], ROD_DRAG_END[0], ROD_DRAG_END[1], PULL_LEFT_DRAG)
 
 
 def read_tension(frame):
-    """Return the x of the TENSION bar's rightmost lit pixel, or TENSION_X[0] when the whole bar is dimmed."""
+    """Return the x of the TENSION bar's rightmost lit pixel, or None when the whole bar is dark (zero tension or failed-QTE penalty)."""
     row = frame[TENSION_ROW, TENSION_X[0]:TENSION_X[1]]
     lit = np.nonzero(row.max(axis=1) > TENSION_LIT)[0]
-    return TENSION_X[0] + int(lit[-1]) if len(lit) else TENSION_X[0]
+    return TENSION_X[0] + int(lit[-1]) if len(lit) else None
+
+
+def penalty_tap():
+    """Tap the reel once, looking while it is down; return True, still holding, if the TENSION bar lit up."""
+    # look while pressed: the bar lights only during a tap, and a re-press right after a release was swallowed
+    inp.press(*ROD_POS)
+    inp.wait(PENALTY_TAP_HOLD)
+    if read_tension(vision.grab()) is not None:
+        return True
+    inp.release(*ROD_POS)
+    inp.wait(PENALTY_TAP_GAP)
+    return False
 
 
 def pull_the_fish():
@@ -66,15 +82,17 @@ def pull_the_fish():
     last_seen = time.time()
     holding = False
     last_level, last_t, velocity = None, None, 0.0
+    after_qte = False  # a dark bar after a QTE is the failure penalty, not zero tension
+    freeze_level = None  # after a QTE: level the bar froze at, until it moves again
     while time.time() - last_seen < QTE_GRACE:
         if detected_pause(): return
         frame = vision.grab()
         now = time.time()
 
         if vision.match(frame, "is_fishing_QTE"):
-            # todo: no block solver yet, so let the QTE time out → solve it (005 next round)
+            # todo: no block solver yet, so let the QTE time out → read targets and blocks, then tap a solution (BACKLOG)
             print("點方塊 QTE（未實作，等它結束）", end='\r')
-            last_seen = now
+            last_seen, after_qte, freeze_level = now, True, QTE_FROZEN
             if holding:
                 inp.release(*ROD_POS)
                 holding = False
@@ -84,13 +102,46 @@ def pull_the_fish():
         last_seen = now
 
         if vision.match(frame, "is_need_pull_rod2left"):
+            # swipe again on every loop the arrow still shows
             print("往左拉 QTE")
+            if holding:
+                inp.release(*ROD_POS)  # a swipe must start as a fresh touch
             pull_rod2left()
             holding, last_t = False, None  # the drag ends with a release
+            last_seen = time.time()  # the swipe takes time the grace must not count
+            after_qte, freeze_level = True, QTE_FROZEN
             continue
 
-        # hold while tension, projected to when the input lands, is under the target
+        # a passed QTE resumes tension where it was, so keep pulling; a failed one darkens the whole bar
         level = read_tension(frame)
+        if after_qte and level is None:
+            # a touch held through the penalty is ignored (bar stayed dark 9 s, fish escaped); fresh taps wake the reel
+            if freeze_level is not None:
+                print(f"QTE 失敗變暗，連點 {time.strftime('%H:%M:%S')}")
+                freeze_level = None
+            if holding:
+                inp.release(*ROD_POS)
+            holding = penalty_tap()
+            if not holding:
+                continue
+            print(f"張力條亮了，改回持續拉 {time.strftime('%H:%M:%S')}")
+            after_qte, last_t = False, None
+            continue
+        if freeze_level is not None and level is not None:
+            # the bar stays frozen ~1.5 s after a QTE, and a touch made or held while frozen is ignored once it moves
+            # (tension fell at release speed to zero); so stay off until it moves, then press afresh
+            if freeze_level == QTE_FROZEN:
+                freeze_level = level
+            if abs(level - freeze_level) <= FREEZE_JITTER:
+                if holding:
+                    inp.release(*ROD_POS)
+                    holding = False
+                continue
+            print(f"張力條恢復移動，重新按住 {time.strftime('%H:%M:%S')}")
+            freeze_level, last_t = None, None
+
+        # hold while tension, projected to when the input lands, is under the target; a dark bar is zero tension
+        level = TENSION_X[0] if level is None else level
         if last_t is None or now - last_t >= VELOCITY_WINDOW:
             velocity = (level - last_level) / (now - last_t) if last_t else 0.0
             last_level, last_t = level, now

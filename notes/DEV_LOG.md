@@ -35,7 +35,7 @@
 - 📦 `main.py` 新增 `SHOW` 開關；所有 task 的等待改走 `inp.wait`，show 模式下全面倒數，點擊不再延遲 1 秒（輕量改動，無 note）。
 - 📦 [004 play_dungeon 次數上限](notes/archive/004-dungeon-run-limit.md)：`play_dungeon(N)` 必填次數，打滿停在結算畫面；刪除 auto_click、fast_click、ran_shoot。
 - 📦 重構後逐一實跑驗證 main.py 所有 task；`fishing_rod` 改為 (789,401) 同時蓋到捲軸與「繼續」；取色與釣魚 QTE 問題記入 BACKLOG（輕量改動，無 note）。
-- 🔥 [005 釣魚稀有魚 QTE](notes/005-fishing-qte.md)：往左拉不穩、點方塊未實作；已收集樣本，大方向待對齊。
+- 📦 [005 釣魚稀有魚 QTE](notes/archive/005-fishing-qte.md)：往左拉不穩、點方塊未實作；已收集樣本，大方向待對齊。
 - 📦 primal_flames 隊長誤判：三格隊長靜態截圖偵測皆正確，實跑也判對，誤判不再重現；原因判為判斷時機，未改碼（輕量驗證，無 note）。
 - 📦 [006 隊長判不出改拋錯](notes/archive/006-leader-color-fail-fast.md)：`get_leader_color` 全不命中時 raise，不再靜默回傳 orange。
 - 📦 [007 方塊顏色取色不穩](notes/archive/007-block-color-detection.md)：chain3 點完方塊改為等方塊列停下再判色，取代固定 0.5±0.3 秒延遲；判錯主因是動畫中判色。
@@ -69,4 +69,4 @@
 - 📦 [033 捕魚執行器](notes/archive/033-fishing-quest.md)：新增 `run_fishing_quest`／`fish_from_town`，修正釣魚流程三處點擊被吃掉（觸控沒放開、進場 UI 未就緒、暫停選單被當成 spinner）。實機捕魚4 已完成，最終版 `fish_from_town(2)` 一次跑完。
 - 📦 [034 領主技能執行器](notes/archive/034-lord-skill-quest.md)：新增 `run_lord_quest`，委託挑戰「最後的審判」STAGE 03，每場約 2 次領主；實機團長嗎5 已 30/30。過程中發現 `is_loading` 會被委託結果的綠色獎勵誤判，`is_quest_done` 有一次誤判未完成，已記 BACKLOG。
 - 📦 [035 is_loading 只認圓環](notes/archive/035-loading-ring-check.md)：綠色像素要落在 spinner 圓環（半徑 17–28）上且圓環外 < 50 顆才算 loading；離線 90 幀 spinner 全 True、委託結果綠色書 False，實機委託 1 場正常回城。
-- 🔥 [005-1 拉魚不提早結束、張力置中](notes/005-fishing-qte.md)：`pull_the_fish` 單幀判斷，張力條與 QTE 都消失 2 秒才結束；張力讀數值加上速度預測。實機 10/10 結算（含 BOSS 稀有魚），綠區 97–99%、平均 600；釣魚時跳問答改跳小窗。往左拉與點方塊 QTE 仍未解。
+- 📦 [005 稀有魚 QTE 與張力控制](notes/archive/005-fishing-qte.md)：拉魚撐過 QTE 淡入幀；往左拉改 0.25 秒連拖；QTE 後等張力條恢復移動才按新的一下，失敗變暗則連點並在按著時看亮；張力讀數值加上速度預測，綠區約 99%、平均約 600。實機往左拉成功與失敗都能接回；點方塊求解移到 BACKLOG。
