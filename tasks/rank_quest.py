@@ -155,12 +155,18 @@ def close_dialog():
     vision.wait_ready("is_quest_panel")
 
 
+def close_quest_panel():
+    inp.click("quest_close")
+    vision.wait_ready("is_quest_home")
+
+
 def walk_rank_rows():
     """Open the rank tab in default order and yield the click y of every row, top to bottom; closes the panel when the walk ends.
 
     A caller that stops early closes the panel itself."""
     open_rank_tab()
     sort_list(reverse=False)  # finished quests on top, so is_quest_done can stop at the first unfinished one
+    vision.wait_ready("is_quest_panel", "is_rank_normal")  # let a re-sort redraw before the first scroll
     while scroll_list(-3):
         pass
     while True:
@@ -168,8 +174,7 @@ def walk_rank_rows():
         # pages overlap by ~2 rows, so re-reading a quest is expected and harmless
         if not scroll_list(2):
             break
-    inp.click("quest_close")
-    vision.wait_ready("is_quest_home")
+    close_quest_panel()
 
 
 def scan_rank_quests():
@@ -203,8 +208,7 @@ def is_quest_done(goal):
             break
     else:
         return False  # every quest finished, none matched; the walk closed the panel
-    inp.click("quest_close")
-    vision.wait_ready("is_quest_home")
+    close_quest_panel()
     return finished
 
 
@@ -216,8 +220,7 @@ def manage_rank_quests():
     # a second pass helps only if rejects are left, or a rank up reset the reject count
     if ranked_up or not capped:
         reject_plain()
-    inp.click("quest_close")
-    vision.wait_ready("is_quest_home")
+    close_quest_panel()
 
 
 def run_goddess_quest(goal):

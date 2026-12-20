@@ -7,6 +7,7 @@ Status: done（2026-12-20）
 - Added: `rank_quest.is_quest_done(goal)`：從清單頂端的已完成組比對目標，只認不領。
 - Added: `rank_quest.run_until_done(goal, runner)`，`RUN_TRIES = 2`；`main.py` 的 `run_goddess_quest` 改走它。
 - Changed: 走訪清單抽成 `walk_rank_rows()`（開頭改預設排序），`scan_rank_quests`、`accept_daily_quests` 改用。
+- Changed（精煉）: 關任務欄抽成 `close_quest_panel()`；`walk_rank_rows` 排序後等清單重繪再捲動（`/code-review`）。
 
 > 總覽見 [013](../013-rank-quest-automation.md)，起因見 [018](018-goddess-quest-runner.md)。
 
