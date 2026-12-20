@@ -4,7 +4,7 @@ Status: done（2026-12-20）
 
 ## Changelog
 ### 新增二消執行器：古代訓練場-4 留一個隊長方塊湊二消；換隊後改等 VS
-- Added: `battle.chain2_battle(leader_color, target, block_dx)`、`rank_quest.run_chain2_quest(goal)`（目標 = 任務次數 × `CHAIN2_TARGET_FACTOR` 2）、`main.py` 任務 `run_chain2_quest`。
+- Added: `battle.chain2_battle(leader_color, target, block_dx)`、`rank_quest.run_chain2_quest(goal)`（目標 = 任務次數 × `CHAIN2_TARGET_FACTOR` 1.3）、`main.py` 任務 `run_chain2_quest`。
 - Fixed: `change_team` 換隊後等 `is_prepare_vs`（VS 紅字）；原本等的左側隊伍鈕換隊後變紫，古代訓練場逾時。`is_prepare_team_btn` 移除。
 - Fixed: 任務表「1連鎖方塊的基本功很重要2」改正為「2連鎖方塊的基本功很重要2／使用2連鎖方塊」。
 
@@ -15,7 +15,7 @@ Status: done（2026-12-20）
 
 ## What
 - `battle.chain2_battle(leader_color, target, block_dx)`：使用者的做法，等於三消邏輯縮成 2 格視窗：前 2 格非隊長色先點掉，留 1 個隊長色；前 2 格都是隊長色就點 block0 發動並計數（第 3 格也是隊長色會成 3 連鎖，不計）。領主等計數達標才放，女神照常用。
-- `rank_quest.run_chain2_quest(goal)`：照 `run_goddess_quest` 的流程（古代訓練場-4、隊伍 1、關 Auto），目標 = 任務次數 × 2（使用者判斷二消不穩，例：15 → 30）。
+- `rank_quest.run_chain2_quest(goal)`：照 `run_goddess_quest` 的流程（古代訓練場-4、隊伍 1、關 Auto），目標 = ⌈任務次數 × 1.3⌉（例：15 → 20）。原本 × 2，實機任務在開場 27 秒就完成，但領主一直留到 1:27，使用者改成 1.3。
 - 3 連鎖不算 2 連鎖（使用者確認），戰鬥長度一定夠。
 - 只計隊長色二消；點掉的非隊長方塊也常成二消，遊戲實際次數比計數多（使用者觀察）。
 
