@@ -19,11 +19,15 @@ title,goal,count,handling
 火爐就拜託了4,使用神奇火爐,1,done_by_script
 逐漸變強的超凡武器1,使用大難的碎片,500,done_by_script
 海瑟拉最佳垂釣者!2,捕魚,3,done_by_script
+使用生命淨水2,使用生命淨水,10,done_by_script
 每日任務!4,完成每日任務,30,done_by_daily
 完成靈魂要塞關卡2,完成靈魂要塞,2,done_by_daily
 新的危險1,完成暗黑行軍(拉爾),1,done_by_daily
 進入競技場2,使用競技場入場券,2,done_by_daily
 競技場3勝!,在競技場獲得3勝,3,done_by_daily
+競技場的傳說!,在競技場獲得5勝,5,done_by_daily
+每週任務!1,完成週任務,1,too_hard_to_script
 英雄淨化!4,英雄淨化,1,too_hard_to_script
 準備戰鬥1,購買競技場額外增加效果1次,1,too_hard_to_script
+鬥技場挑戰!1,鬥技場對戰,1,done_by_script
 使用榮譽1,使用榮譽,500,too_hard_to_script
