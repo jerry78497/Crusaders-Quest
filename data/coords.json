@@ -669,10 +669,10 @@
     "y": 428,
     "comment": "烤麵包成功-確認"
   },
-  "ring_filter_menu": {
+  "equip_filter_menu": {
     "x": 556,
     "y": 443,
-    "comment": "裝備-戒指-排序篩選選單"
+    "comment": "裝備-排序篩選選單（武器、戒指頁同位置）"
   },
   "ring_filter_unequipped": {
     "x": 434,
@@ -684,10 +684,10 @@
     "y": 183,
     "comment": "戒指篩選-★5"
   },
-  "ring_list_first": {
+  "equip_list_first": {
     "x": 662,
     "y": 184,
-    "comment": "戒指清單-第一個"
+    "comment": "裝備清單-第一個"
   },
   "ring_detail_convert": {
     "x": 774,
@@ -753,5 +753,65 @@
     "x": 482,
     "y": 393,
     "comment": "成功獲得-確認"
+  },
+  "equip_btn": {
+    "x": 514,
+    "y": 432,
+    "comment": "主畫面-裝備（開武器頁）"
+  },
+  "weapon_filter_old": {
+    "x": 344,
+    "y": 231,
+    "comment": "武器篩選-陳舊"
+  },
+  "weapon_filter_ext": {
+    "x": 292,
+    "y": 230,
+    "comment": "武器篩選-超凡"
+  },
+  "weapon_filter_star4": {
+    "x": 388,
+    "y": 190,
+    "comment": "武器篩選-★4"
+  },
+  "weapon_filter_unequipped": {
+    "x": 438,
+    "y": 161,
+    "comment": "武器篩選-未裝備"
+  },
+  "weapon_upgrade": {
+    "x": 790,
+    "y": 332,
+    "comment": "武器展開-武器升級"
+  },
+  "ascend_confirm": {
+    "x": 558,
+    "y": 413,
+    "comment": "武器超凡化-確認"
+  },
+  "ascend_card6": {
+    "x": 646,
+    "y": 252,
+    "comment": "武器超凡化-★6 階段"
+  },
+  "ascend_choice": {
+    "x": 503,
+    "y": 310,
+    "comment": "超凡化完成-中間那把武器"
+  },
+  "ascend_choice_confirm": {
+    "x": 561,
+    "y": 427,
+    "comment": "超凡化完成-確認"
+  },
+  "ascend_claimed_ok": {
+    "x": 491,
+    "y": 399,
+    "comment": "領取完成-確認"
+  },
+  "ascend_result_ok": {
+    "x": 765,
+    "y": 436,
+    "comment": "武器超凡化結果-確認"
   }
 }

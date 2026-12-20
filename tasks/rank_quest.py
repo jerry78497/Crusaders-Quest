@@ -295,6 +295,13 @@ def run_life_water_quest(goal):
     return row
 
 
+def run_shard_quest(goal):
+    """Rank quest 使用大難的碎片: identify and ascend a weapon from town (1,500 shards, more than any tier asks so far)."""
+    row = accept_quest(goal, goto=False)
+    misc.ascend_weapon()
+    return row
+
+
 def run_goddess_quest(goal):
     """Rank quest 使用女神○○: use the goddess enough times at 古代訓練場-4, then let the lord clear the stage."""
     rows = [row for row in quest_table() if row["goal"] == goal]

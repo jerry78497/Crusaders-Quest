@@ -796,7 +796,7 @@
   "is_bakery_free": {"x": 490, "y": 279, "target_rgb": [233, 188, 78], "tolerance": 0.95, "comment": "烘焙坊-神奇火爐 FREE 黃字（用完變灰）"},
   "is_bakery": {"x": 560, "y": 318, "target_rgb": [240, 235, 217], "tolerance": 0.95, "comment": "烘焙坊畫面（超大型火爐 白字）"},
   "is_bake_result": {"x": 735, "y": 440, "target_rgb": [60, 198, 229], "tolerance": 0.95, "comment": "烤麵包成功-確認鈕（藍）"},
-  "is_ring_list": {"x": 690, "y": 440, "target_rgb": [111, 131, 63], "tolerance": 0.95, "comment": "裝備-戒指清單（選擇販賣 綠鈕）"},
+  "is_equip_list": {"x": 690, "y": 440, "target_rgb": [111, 131, 63], "tolerance": 0.95, "comment": "裝備清單（選擇販賣 綠鈕，武器、戒指頁都有）"},
   "is_ring_filter_menu": {"x": 444, "y": 148, "target_rgb": [172, 164, 153], "tolerance": 0.95, "comment": "戒指篩選選單開啟（未裝備 未選，每次進來會重置）"},
   "is_ring_unequipped_on": {"x": 444, "y": 148, "target_rgb": [124, 82, 25], "tolerance": 0.95, "comment": "戒指篩選-未裝備已選（橘）"},
   "is_ring_star5_on": {"x": 425, "y": 190, "target_rgb": [255, 181, 84], "tolerance": 0.95, "comment": "戒指篩選-★5已選（橘）"},
@@ -812,5 +812,17 @@
   "is_alchemy_list_bottom": {"x": 538, "y": 445, "target_rgb": [248, 211, 80], "tolerance": 0.95, "comment": "煉金術工房-清單捲到底（捲軸黃條在底）"},
   "is_success_fruit_sel": {"x": 708, "y": 270, "target_rgb": [39, 142, 34], "tolerance": 0.95, "comment": "煉金術工房-已選成功的果實（材料 生命淨水 綠圖示）"},
   "is_alchemy_confirm": {"x": 590, "y": 370, "target_rgb": [60, 198, 227], "tolerance": 0.95, "comment": "合成確認-確認鈕（藍）"},
-  "is_alchemy_result": {"x": 510, "y": 400, "target_rgb": [56, 198, 227], "tolerance": 0.95, "comment": "成功獲得-確認鈕（藍）"}
+  "is_alchemy_result": {"x": 510, "y": 400, "target_rgb": [56, 198, 227], "tolerance": 0.95, "comment": "成功獲得-確認鈕（藍）"},
+  "is_weapon_filter_menu": {"x": 350, "y": 236, "target_rgb": [155, 148, 137], "tolerance": 0.95, "comment": "武器篩選選單開啟（陳舊 未選）"},
+  "is_weapon_old_on": {"x": 350, "y": 236, "target_rgb": [135, 101, 54], "tolerance": 0.95, "comment": "武器篩選-陳舊已選"},
+  "is_weapon_ext_on": {"x": 298, "y": 236, "target_rgb": [241, 182, 102], "tolerance": 0.95, "comment": "武器篩選-超凡已選"},
+  "is_weapon_star4_on": {"x": 398, "y": 200, "target_rgb": [255, 224, 143], "tolerance": 0.95, "comment": "武器篩選-★4已選"},
+  "is_weapon_unequipped_on": {"x": 450, "y": 157, "target_rgb": [255, 181, 83], "tolerance": 0.95, "comment": "武器篩選-未裝備已選"},
+  "is_weapon_upgrade_btn": {"x": 776, "y": 326, "target_rgb": [239, 248, 250], "tolerance": 0.95, "comment": "武器展開-武器升級鈕（藍底白字）"},
+  "is_ascend_dialog": {"x": 580, "y": 418, "target_rgb": [58, 199, 228], "tolerance": 0.95, "comment": "武器超凡化確認框-確認鈕（藍）"},
+  "is_ascend_6star_sel": {"x": 583, "y": 250, "target_rgb": [255, 201, 66], "tolerance": 0.95, "comment": "武器超凡化-★6 階段已選（金框）"},
+  "is_ascend_choice": {"x": 600, "y": 438, "target_rgb": [113, 108, 96], "tolerance": 0.95, "comment": "超凡化完成-選武器（確認鈕灰）"},
+  "is_ascend_choice_sel": {"x": 600, "y": 438, "target_rgb": [174, 96, 65], "tolerance": 0.95, "comment": "超凡化完成-已選武器（確認鈕橘）"},
+  "is_ascend_claimed": {"x": 510, "y": 400, "target_rgb": [60, 198, 229], "tolerance": 0.95, "comment": "領取完成-確認鈕（藍）"},
+  "is_ascend_result": {"x": 740, "y": 440, "target_rgb": [58, 199, 227], "tolerance": 0.95, "comment": "武器超凡化結果-確認鈕（藍）"}
 }

@@ -146,15 +146,15 @@ def bake_magic_oven():
 
 def convert_ring_option():
     """From 裝備's ring tab (the 轉換戒指選項 quest arrow's target): convert option 1 of the first unequipped 5★ ring, then back to town."""
-    vision.wait_ready("is_ring_list")
-    inp.click("ring_filter_menu")  # the filter resets on every visit
+    vision.wait_ready("is_equip_list")
+    inp.click("equip_filter_menu")  # the filter resets on every visit
     vision.wait_ready("is_ring_filter_menu")
     inp.click("ring_filter_unequipped")
     vision.wait_ready("is_ring_unequipped_on")
     inp.click("ring_filter_star5")
     vision.wait_ready("is_ring_star5_on")
     # a click on the list sometimes only closes the filter menu, sometimes also opens the ring
-    inp.click_until("ring_list_first", "is_ring_detail")
+    inp.click_until("equip_list_first", "is_ring_detail")
     inp.click("ring_detail_convert")
     # 轉換初始化 turns blue only when the ring's conversions are used up; it costs 3 普勾斯點數
     if vision.match(vision.wait_ready("is_ring_convert_dialog"), "is_ring_initailize_blue"):
@@ -176,7 +176,7 @@ def convert_ring_option():
     inp.click("RingOption_Convert_Retry_End")
     vision.wait_ready("is_ring_convert_dialog")
     inp.click("ring_convert_close")
-    vision.wait_ready("is_ring_list")
+    vision.wait_ready("is_equip_list")
     inp.click("quest_close")  # the 裝備 X sits where the quest panel X is
     vision.wait_ready("is_quest_home")
 
@@ -208,4 +208,47 @@ def craft_success_fruit(count):
     inp.click("alchemy_result_ok")
     vision.wait_ready("is_success_fruit_sel")
     inp.click("quest_close")  # the 煉金術工房 X sits where the quest panel X is
+    vision.wait_ready("is_quest_home")
+
+
+def ascend_weapon():
+    """From town: identify one 陳舊 weapon, then ascend the first unequipped 4★ 超凡 weapon to 6★ (1,500 大難的碎片 in all); back to town."""
+    inp.click_until("equip_btn", "is_equip_list")
+    # identify: a 陳舊 weapon becomes a 4★ 超凡 weapon of three offered
+    inp.click("equip_filter_menu")
+    vision.wait_ready("is_weapon_filter_menu")
+    inp.click("weapon_filter_old")
+    vision.wait_ready("is_weapon_old_on")
+    inp.click_until("equip_list_first", "is_weapon_upgrade_btn")
+    inp.click("weapon_upgrade")
+    vision.wait_ready("is_ascend_dialog")
+    inp.click("ascend_confirm")
+    vision.wait_ready("is_ascend_choice")
+    inp.click("ascend_choice")
+    vision.wait_ready("is_ascend_choice_sel")
+    inp.click("ascend_choice_confirm")
+    vision.wait_ready("is_ascend_claimed")
+    inp.click("ascend_claimed_ok")
+    vision.wait_ready("is_equip_list")
+    # ascend: the filter keeps 陳舊 on within a visit, so swap it for 超凡 + ★4 + 未裝備
+    inp.click("equip_filter_menu")
+    vision.wait_ready("is_weapon_old_on")
+    inp.click("weapon_filter_ext")
+    vision.wait_ready("is_weapon_ext_on")
+    inp.click("weapon_filter_old")
+    vision.wait_ready("is_weapon_filter_menu")
+    inp.click("weapon_filter_star4")
+    vision.wait_ready("is_weapon_star4_on")
+    inp.click("weapon_filter_unequipped")
+    vision.wait_ready("is_weapon_unequipped_on")
+    inp.click_until("equip_list_first", "is_weapon_upgrade_btn")
+    inp.click("weapon_upgrade")
+    vision.wait_ready("is_ascend_dialog")
+    inp.click("ascend_card6")
+    vision.wait_ready("is_ascend_6star_sel")
+    inp.click("ascend_confirm")
+    vision.wait_ready("is_ascend_result")
+    inp.click("ascend_result_ok")
+    vision.wait_ready("is_equip_list")
+    inp.click("quest_close")  # the 裝備 X sits where the quest panel X is
     vision.wait_ready("is_quest_home")
