@@ -63,3 +63,4 @@
 - 📦 [028 大難的碎片執行器](notes/archive/028-shard-quest.md)：新增 `ascend_weapon`、`run_shard_quest`，從城鎮進裝備鑑定一把陳舊武器，再把未裝備 4★ 超凡武器升到 6★（共 1,500 碎片）；武器／戒指共用點改名 `equip_*`。實機接取到確認完成一次跑通。
 - 📦 [029 二消執行器](notes/archive/029-chain2-quest.md)：新增 `chain2_battle`（三消邏輯縮成 2 格，留 1 個隊長方塊）與 `run_chain2_quest`，目標 = 次數 × 2；`change_team` 改等 VS（隊伍鈕換隊後變紫）；任務表「1連鎖」改正為「2連鎖」。實機一場計數 31，任務完成。
 - 📦 [030 領取額度用完的鑽石框](notes/archive/030-claim-cap-diamond-dialog.md)：每日完成數用完時「結束」仍是藍的，按下跳「用鑽石完成？」框；`claim_first` 認這個框按取消回傳 cap，不再卡住。實機 `manage_rank_quests` 印 cap 並回主畫面。
+- 📦 [031 確認時 unknown 列停下](notes/archive/031-quest-done-unknown-row.md)：`is_quest_done` 在已完成組讀到 unknown 時重讀一次，仍讀不出就 raise，不再當成未完成讓 `run_until_done` 重跑。離線四情境通過；實機回 True／False 正確，raise 分支待遇到。

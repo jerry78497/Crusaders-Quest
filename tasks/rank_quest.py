@@ -243,10 +243,15 @@ def is_quest_done(quest):
     """Return True if this rank_quests.csv row is in the finished group of the list; claims nothing."""
     for y in walk_rank_rows():
         dialog, row = open_row(y)
-        close_dialog()
         finished = dialog in FINISHED_DIALOGS
+        # an unknown finished row may be the target: skipping it would rerun a done quest, so re-read, then stop
+        if finished and not row:
+            row = read_quest_detail(vision.grab())
+            if not row:
+                raise RuntimeError("已完成組裡有任務讀不出來（截圖見上），無法確認是否完成")
+        close_dialog()
         # by title, not goal: tiers share a goal (章節完成1 and 5)
-        if not finished or (row and row["title"] == quest["title"]):
+        if not finished or row["title"] == quest["title"]:
             break
     else:
         return False  # every quest finished, none matched; the walk closed the panel

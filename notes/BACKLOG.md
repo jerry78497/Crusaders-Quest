@@ -36,7 +36,6 @@
 ## A. 隨時可做（不耗 RANK 次數）
 
 - [coding] 換行標題第二行的單獨數字讀不到：「團長嗎?5」的 5 原圖讀空、門檻 100～160 讀成 2（psm 7／10 同）；團長嗎5 因此一直是 unknown，離線樣本 `runs/unknown_quest-20261220-171259.png`、`-171352.png` — `rank_quest.py:read_quest_detail` — 2026-12-20
-- [coding] `is_quest_done` 遇到已完成組裡讀成 unknown 的列會跳過，目標那條讀錯就回 False 而整條重跑（多打）；可改成重讀或停下（離線截圖可驗）— `rank_quest.py:is_quest_done` — 2026-12-20
 - [coding] 同目標有尾數列時，單行標題第一行讀不到尾數就補讀第二行，會讀到「第2季」的 2；目前沒有這種組合，登錄「完成第2季皇宮2」這類分階前要改（離線截圖可驗）— `rank_quest.py:read_quest_detail` — 2026-12-20
 - 每日流程回城後首點改 `click_until` 未實機：靈魂要塞／紅蓮之力回城等 `is_quest_home`，JJC／總力戰結束後直接點「開始冒險」或任務圖示（跑一次 DAILY 即可驗）— `daily.py`、`battle.py:goto_next_stage` — 2026-12-20
 - [coding] `exclamation_mark` region 舊格式與 `img_matching.rect_to_region` 不一致，寬度會變負數（目前未被呼叫）— `imgproc.py`, `img_matching.py` — 2026-12-11
@@ -50,6 +49,7 @@
 
 - 果實超過 300：`prepare_stage` → `sell_fruits` 正常賣出未實機 — `battle.py:prepare_stage`, `inventory.py` — 2026-12-20
 - 委託時「使用推助器」有勾（加速器 ON 的關卡）：取消勾選未實機 — `battle.py:delegate_battle` — 2026-12-20
+- 已完成組裡有讀成 unknown 的列：`is_quest_done` 重讀與 raise 未實機（離線已驗）— `rank_quest.py:is_quest_done` — 2026-12-20
 - 加倍日：領取依稀有度（加倍日全領，平日只領藍；目前 `complete_all` 全領），需 EVENT 截圖 — `rank_quest.py:complete_all` — 2026-12-20
 
 ## D. 排程框架（設計題，先對齊大方向再開 note）
