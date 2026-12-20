@@ -280,6 +280,13 @@ def run_oven_quest(goal):
     return row
 
 
+def run_ring_quest(goal):
+    """Rank quest 轉換戒指選項: the goal arrow opens 裝備's ring tab; convert one ring option."""
+    row = accept_quest(goal)
+    misc.convert_ring_option()
+    return row
+
+
 def run_goddess_quest(goal):
     """Rank quest 使用女神○○: use the goddess enough times at 古代訓練場-4, then let the lord clear the stage."""
     rows = [row for row in quest_table() if row["goal"] == goal]

@@ -54,6 +54,8 @@ TASKS = {f.__name__: f for f in DAILY} | {
     "run_chapter_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_chapter_quest),
     "run_oven_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_oven_quest),
     "bake_magic_oven": misc.bake_magic_oven,
+    "run_ring_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_ring_quest),
+    "convert_ring_option": misc.convert_ring_option,
     "manage_rank_quests": rank_quest.manage_rank_quests,
     "scan_rank_quests": rank_quest.scan_rank_quests,
 }

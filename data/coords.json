@@ -668,5 +668,50 @@
     "x": 757,
     "y": 428,
     "comment": "烤麵包成功-確認"
+  },
+  "ring_filter_menu": {
+    "x": 556,
+    "y": 443,
+    "comment": "裝備-戒指-排序篩選選單"
+  },
+  "ring_filter_unequipped": {
+    "x": 434,
+    "y": 143,
+    "comment": "戒指篩選-未裝備"
+  },
+  "ring_filter_star5": {
+    "x": 429,
+    "y": 183,
+    "comment": "戒指篩選-★5"
+  },
+  "ring_list_first": {
+    "x": 662,
+    "y": 184,
+    "comment": "戒指清單-第一個"
+  },
+  "ring_detail_convert": {
+    "x": 774,
+    "y": 311,
+    "comment": "戒指展開-轉換"
+  },
+  "ring_mode_option": {
+    "x": 405,
+    "y": 255,
+    "comment": "選擇轉換方式-選項轉換"
+  },
+  "ring_mode_confirm": {
+    "x": 553,
+    "y": 415,
+    "comment": "選擇轉換方式-確認"
+  },
+  "ring_option_confirm": {
+    "x": 540,
+    "y": 375,
+    "comment": "選項轉換／初始化確認框-確認"
+  },
+  "ring_convert_close": {
+    "x": 659,
+    "y": 96,
+    "comment": "戒指轉換-X"
   }
 }

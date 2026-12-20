@@ -138,3 +138,40 @@ def bake_magic_oven():
     vision.wait_ready("is_bakery")
     inp.click("quest_close")  # the bakery X sits where the quest panel X is
     vision.wait_ready("is_quest_home")
+
+
+def convert_ring_option():
+    """From 裝備's ring tab (the 轉換戒指選項 quest arrow's target): convert option 1 of the first unequipped 5★ ring, then back to town."""
+    vision.wait_ready("is_ring_list")
+    inp.click("ring_filter_menu")  # the filter resets on every visit
+    vision.wait_ready("is_ring_filter_menu")
+    inp.click("ring_filter_unequipped")
+    vision.wait_ready("is_ring_unequipped_on")
+    inp.click("ring_filter_star5")
+    vision.wait_ready("is_ring_star5_on")
+    # a click on the list sometimes only closes the filter menu, sometimes also opens the ring
+    inp.click_until("ring_list_first", "is_ring_detail")
+    inp.click("ring_detail_convert")
+    # 轉換初始化 turns blue only when the ring's conversions are used up; it costs 3 普勾斯點數
+    if vision.match(vision.wait_ready("is_ring_convert_dialog"), "is_ring_initailize_blue"):
+        inp.click("RingOption_Convert_Initailze")
+        vision.wait_ready("is_ring_reset_confirm")
+        inp.click("ring_option_confirm")
+        vision.wait_ready("is_ring_option_retry_finish")
+        inp.click("RingOption_Convert_Initailze_ok")
+        vision.wait_ready("is_ring_convert_dialog")
+    inp.click("RingOption1_Convert")
+    # 品質轉換 costs 5 red items instead of 2,000 blue, so make sure 選項轉換 is the one selected
+    if not vision.match(vision.wait_ready("is_ring_mode_dialog"), "is_ring_mode_option_sel"):
+        inp.click("ring_mode_option")
+        vision.wait_ready("is_ring_mode_option_sel")
+    inp.click("ring_mode_confirm")
+    vision.wait_ready("is_ring_option_confirm")
+    inp.click("ring_option_confirm")
+    vision.wait_ready("is_ring_option_retry_green")
+    inp.click("RingOption_Convert_Retry_End")
+    vision.wait_ready("is_ring_convert_dialog")
+    inp.click("ring_convert_close")
+    vision.wait_ready("is_ring_list")
+    inp.click("quest_close")  # the 裝備 X sits where the quest panel X is
+    vision.wait_ready("is_quest_home")
