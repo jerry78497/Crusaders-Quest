@@ -242,12 +242,11 @@ def goto_next_stage():
           vision.see("is_return_btu_appear")):
         print("已經是最後一關")
         inp.click("battle_return")
-        inp.wait(10.0)
+        vision.wait_ready("is_quest_home")
         return False
     else:
         print("沒有偵測到下一個地區")
         inp.click("battle_return")
-        inp.wait(10.0)
         return False
 
 
@@ -267,7 +266,6 @@ def restart_battle():
     else:
         print("沒有偵測到下一個地區")
         inp.click("battle_return")
-        inp.wait(10.0)
         return False
 
 
@@ -396,21 +394,25 @@ def disable_auto():
 
 def goto_ancient_training_4():
     """Home screen -> battle prepare of 古代訓練場-4 (path recorded in 018)."""
-    for name in ["adventure", "adventure_dungeon", "dungeon_resource", "dungeon_ancient", "ancient_stage4"]:
+    inp.click_until("adventure", "is_adventure_portal")
+    for name in ["adventure_dungeon", "dungeon_resource", "dungeon_ancient", "ancient_stage4"]:
         inp.click(name)
         inp.wait(2.0)
     inp.click("ancient_battle_prepare")
     inp.wait(2.0)
 
 
-def change_team_to_goddess():
-    """Battle prepare screen: switch to the 女神 team (tab 1, first slot)."""
+def change_team(tab):
+    """Battle prepare screen: pick the first team of tab (1 = 女神, 2 = delegate team)."""
     inp.click("battle_prepare_team")
-    inp.wait(2.0)
-    inp.click("team_goddess_group")
-    inp.wait(1.0)
+    vision.wait_ready("is_team_select")
+    inp.click(f"team_tab{tab}")
+    vision.wait_ready(f"is_team_tab{tab}_sel")
+    # clicking the tab already open keeps its selected team, so click the first slot too
+    inp.click("team_first_slot")
+    vision.wait_ready("is_team_first_sel")
     inp.click("team_confirm")
-    inp.wait(2.0)
+    vision.wait_ready("is_prepare_team_btn")  # 古代訓練場 has no 委託 button, so not is_battle_prepare
 
 
 def select_goddess(name):
@@ -452,7 +454,6 @@ def play_dungeon(times):
 
 CHAPTER_LIST_X = 705
 CHAPTER_LIST_SCROLLS = 4  # drags to reach the top of the chapter list from any chapter
-TOWN_SETTLE = 10.0  # the quest icon ignores clicks for a while after returning to town
 DELEGATE_RUN_TIMEOUT = 180  # s allowed per delegated run; 皇宮 took ~32 s a run, 天界外圍 over 60 s
 
 
@@ -490,37 +491,27 @@ def prepare_stage():
     vision.wait_ready("is_battle_prepare")
 
 
-def change_team_to_delegate():
-    """Battle prepare screen: switch to the team for delegated stages (tab 2, first slot)."""
-    inp.click("battle_prepare_team")
-    vision.wait_ready("is_team_select")
-    inp.click("team_tab2")
-    vision.wait_ready("is_team_tab2_sel")  # switching tabs preselects the first team
-    inp.click("team_confirm")
-    vision.wait_ready("is_battle_prepare")
-
-
 def delegate_battle(count):
     """Stage select -> delegate `count` runs with the delegate team, booster off -> back to town."""
     prepare_stage()
-    change_team_to_delegate()
+    change_team(2)
+    vision.wait_ready("is_battle_prepare")
     inp.click("delegate_battle")
     vision.wait_ready("is_delegate_dialog")
     for _ in range(count - 1):  # the dialog opens at 1 run
         inp.click("delegate_plus")
         inp.wait(vision.MIN_CLICK_GAP)
+    # a dropped click or too little meat would set fewer runs without any error
+    shown = vision.read_text(vision.grab(), "delegate_count", "eng", vision.DIGITS_CONFIG)
+    if shown != str(count):
+        raise RuntimeError(f"委託次數要 {count}，畫面是 {shown!r}（肉不夠或點擊被吞）")
     if vision.see("is_booster_on"):
         inp.click("delegate_booster")
         inp.wait(vision.MIN_CLICK_GAP)
     inp.click("delegate_start")
-    deadline = time.time() + count * DELEGATE_RUN_TIMEOUT
     # the 確認 point alone also hits the dialog's 開始 and STAGE CLEAR's 重新
-    while not vision.see("is_delegate_result", "is_delegated_battle_ok"):
-        if time.time() > deadline:
-            raise TimeoutError(f"委託戰鬥 {count} 次，{count * DELEGATE_RUN_TIMEOUT} 秒內沒有結算")
-        inp.wait(1.0)
+    vision.wait_ready("is_delegate_result", "is_delegated_battle_ok", timeout=count * DELEGATE_RUN_TIMEOUT)
     inp.click("delegated_battle_ok")
     vision.wait_any("is_blue_next_stage_btn", "is_red_next_stage_btn", "is_gray_next_stage_btn")
     inp.click("battle_return")
     vision.wait_ready("is_quest_home")
-    inp.wait(TOWN_SETTLE)

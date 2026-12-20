@@ -7,6 +7,8 @@ import cv2
 import mss
 import numpy as np
 import pytesseract
+import win32api
+import win32con
 
 from core import window
 
@@ -16,11 +18,13 @@ TEMPLATES_DIR = Path("data/img")
 SCREENS_DIR = Path("data/screens")
 TESSERACT_PATH = r"C:/Program Files/Tesseract-OCR/tesseract.exe"
 OCR_SCALE = 3  # upscale the pixel font before OCR
+DIGITS_CONFIG = "--psm 7 -c tessedit_char_whitelist=0123456789"
 TEMPLATE_THRESHOLD = 0.01  # TM_SQDIFF_NORMED: lower is better
 LOADING_BOX = (slice(225, 295), slice(445, 515))  # y, x: center spinner box
 LOADING_MIN_GREEN = 200  # spinner frames have ~520 green px, other screens 0
 READY_TIMEOUT = 60  # claiming many rewards shows one popup each
 MIN_CLICK_GAP = 1.0  # non-battle screens may ignore a click sent too soon after the last
+QUIZ_POINTS = ("is_questioning1", "is_questioning2", "is_questioning3", "is_questioning4")  # 即興問答 answer buttons
 
 pytesseract.pytesseract.tesseract_cmd = TESSERACT_PATH
 
@@ -93,28 +97,41 @@ def is_loading(frame):
     return int(((g > r + 60) & (g > b + 20)).sum()) > LOADING_MIN_GREEN
 
 
-def _poll(check, label):
-    """Wait MIN_CLICK_GAP, then poll until check(frame) is truthy with no spinner showing; return (result, frame)."""
+def alert_quiz():
+    """Block on a topmost message box until the user has answered the 即興問答 popup by hand."""
+    win32api.MessageBox(0, "即興問答時間出現了。\n請在遊戲裡作答並關掉問答視窗，再按確定繼續。", "Crusaders Quest：暫停",
+                        win32con.MB_OK | win32con.MB_ICONWARNING | win32con.MB_TOPMOST | win32con.MB_SETFOREGROUND)
+
+
+def _poll(check, label, timeout):
+    """Wait MIN_CLICK_GAP, then poll until check(frame) is truthy with no spinner showing; return (result, frame).
+
+    The 即興問答 popup pauses the poll until the user answers it; the timeout restarts after the pause."""
     from core import input as inp  # local import: core.input imports this module
     inp.wait(MIN_CLICK_GAP)
-    deadline = time.time() + READY_TIMEOUT
+    deadline = time.time() + timeout
     while time.time() < deadline:
         frame = grab()
+        if match(frame, *QUIZ_POINTS):
+            print(f"{label}: 即興問答時間，暫停等使用者作答")
+            alert_quiz()
+            deadline = time.time() + timeout
+            continue
         result = not is_loading(frame) and check(frame)
         if result:
             return result, frame
         time.sleep(0.1)
-    raise TimeoutError(f"{label} not ready after {READY_TIMEOUT}s")
+    raise TimeoutError(f"{label} not ready after {timeout}s")
 
 
-def wait_ready(*names):
+def wait_ready(*names, timeout=READY_TIMEOUT):
     """Wait until every named point hits with no spinner showing; return that frame."""
-    return _poll(lambda frame: match(frame, *names), f"wait_ready {names}")[1]
+    return _poll(lambda frame: match(frame, *names), f"wait_ready {names}", timeout)[1]
 
 
-def wait_any(*names):
+def wait_any(*names, timeout=READY_TIMEOUT):
     """Wait until any named point hits with no spinner showing; return the first name that hits."""
-    return _poll(lambda frame: next((n for n in names if match(frame, n)), None), f"wait_any {names}")[0]
+    return _poll(lambda frame: next((n for n in names if match(frame, n)), None), f"wait_any {names}", timeout)[0]
 
 
 def locate_template(frame, name, blur=False):

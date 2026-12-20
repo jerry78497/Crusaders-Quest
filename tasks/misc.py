@@ -13,8 +13,7 @@ def choose_fruit():
 
 
 def detected_question():
-    if vision.see("is_questioning1", "is_questioning2", "is_questioning3",
-                  "is_questioning4", "is_questioning_again"):
+    if vision.see(*vision.QUIZ_POINTS):
         print("隨機問答!!")
         return True
     return False

@@ -37,17 +37,13 @@
 
 - [coding] `is_quest_done` 遇到已完成組裡讀成 unknown 的列會跳過，目標那條讀錯就回 False 而整條重跑（多打）；可改成重讀或停下（離線截圖可驗）— `rank_quest.py:is_quest_done` — 2026-12-20
 - [coding] 同目標有尾數列時，單行標題第一行讀不到尾數就補讀第二行，會讀到「第2季」的 2；目前沒有這種組合，登錄「完成第2季皇宮2」這類分階前要改（離線截圖可驗）— `rank_quest.py:read_quest_detail` — 2026-12-20
-- [coding] 回城後寫死 `inp.wait(10.0)` 還有 7 處，應改用 `battle.TOWN_SETTLE`；更根本是 `open_rank_tab` 點任務圖示沒反應就重點，就能拿掉固定等待（主畫面即可驗）— `battle.py`、`daily.py`、`rank_quest.py:open_rank_tab` — 2026-12-20
-- [coding] `vision.wait_ready`/`wait_any` 逾時寫死 60 秒，`delegate_battle` 只好自寫等待迴圈（沒有 loading 檢查）；可加 `timeout` 參數（委託任一關即可驗，耗肉不耗次數）— `core/vision.py:_poll` — 2026-12-20
-- [coding] `change_team_to_goddess`（固定等待）與 `change_team_to_delegate`（取色等待）流程相同，可合併（戰鬥準備畫面即可驗）— `battle.py` — 2026-12-20
-- [coding] 委託次數按「+」後沒回讀，肉不夠或點擊被吞時會少打而不報錯（委託任一關即可驗）— `battle.py:delegate_battle` — 2026-12-20
-- 隨機彈出「即興問答時間」：至少偵測到就停下並跳提醒視窗，不再盲點（離線可用 `runs/trace-20261220-111853/009.png`）；作答可能要接 AI 判讀 — 全專案 — 2026-12-20
+- 每日流程回城後首點改 `click_until` 未實機：靈魂要塞／紅蓮之力回城等 `is_quest_home`，JJC／總力戰結束後直接點「開始冒險」或任務圖示（跑一次 DAILY 即可驗）— `daily.py`、`battle.py:goto_next_stage` — 2026-12-20
 - [coding] `exclamation_mark` region 舊格式與 `img_matching.rect_to_region` 不一致，寬度會變負數（目前未被呼叫）— `imgproc.py`, `img_matching.py` — 2026-12-11
 
 ## B. 等任務（清單出現該任務時順便做）
 
 - 錄製執行器（`tools.trace`）：使用領主技能（團長嗎1／4）、使用1連鎖方塊、捕魚、使用火爐、使用神奇火爐、轉換戒指選項、改造武器大成功 — `rank_quest.py` — 2026-12-20
-- 021 精煉後「章節清單看到頂端就停」未實機（任一「完成章節關卡」任務）— `battle.py:goto_cheapest_chapter_stage` — 2026-12-20
+- 024 `change_team(1)` 在古代訓練場準備畫面未實機（等 `is_prepare_team_btn`）（任一「使用女神」任務）— `battle.py:change_team` — 2026-12-20
 - 「完成火山關卡」走 `run_stage_quest` 未實機 — `rank_quest.py:run_stage_quest` — 2026-12-20
 
 ## C. 等狀態（遊戲出現該狀態時順便做）

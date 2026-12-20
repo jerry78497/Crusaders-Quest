@@ -22,7 +22,6 @@ GODDESS_TEMPLATES = {  # 任務目標 → data/img/goddess_<name>.png
     "使用女神克羅諾絲": "chronos",
 }
 GOAL_MIN_RATIO = 0.6  # OCR misreads ~1 char per goal (ratio >= 0.8); an unknown goal scores far lower
-DIGITS_CONFIG = "--psm 7 -c tessedit_char_whitelist=0123456789"
 TITLE_THRESHOLD = 140  # drops the title shadow, which Tesseract fills into the strokes; 120-160 all read right
 ROW_PITCH = 62  # px between rank list rows
 ROW_Y = [210 + i * ROW_PITCH for i in range(4)]  # click y of the 4 visible rows; the 5th is clipped
@@ -130,7 +129,7 @@ def read_quest_detail(frame):
         number = read_title_number(frame)
         # a wrapped title puts the number alone on line 2; a one-line title would give the 2 of 第2季 there
         if not number and any(title_number(row["title"]) for row in rows):
-            number = vision.read_text(frame, "quest_title_line2", "eng", DIGITS_CONFIG)
+            number = vision.read_text(frame, "quest_title_line2", "eng", vision.DIGITS_CONFIG)
         rows = [row for row in rows if title_number(row["title"]) == number]
     if len(rows) == 1:
         return rows[0]
@@ -140,8 +139,7 @@ def read_quest_detail(frame):
 
 
 def open_rank_tab():
-    inp.click("quest_home")
-    vision.wait_ready("is_quest_panel")
+    inp.click_until("quest_home", "is_quest_panel")
     inp.click("quest_rank_tab")  # the panel reopens on whichever tab was last used
     vision.wait_ready("is_quest_rank_tab_sel")
 
@@ -276,7 +274,7 @@ def run_goddess_quest(goal):
         raise ValueError(f"rank_quests.csv 找不到唯一的任務目標 {goal!r}（{len(rows)} 列）")
     count, goddess = int(rows[0]["count"]), GODDESS_TEMPLATES[goal]
     battle.goto_ancient_training_4()
-    battle.change_team_to_goddess()
+    battle.change_team(1)
     battle.select_goddess(goddess)
     battle.check_battle_ready()
     battle.wait_until_battle_start()
@@ -286,7 +284,7 @@ def run_goddess_quest(goal):
     if used < count:
         raise RuntimeError(f"戰鬥結束但女神只用 {used}/{count} 次，任務未達標")
     inp.click("battle_return")
-    inp.wait(battle.TOWN_SETTLE)
+    vision.wait_ready("is_quest_home")
     return rows[0]
 
 

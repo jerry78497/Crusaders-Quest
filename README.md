@@ -147,8 +147,8 @@ main.py        入口：python main.py <任務> [參數]；esc 隨時中斷
 config.py      Vysor 視窗標題關鍵字、參考尺寸 960×529
 core/          與遊戲無關的底層
   window.py      找 Vysor 視窗、調回固定尺寸
-  vision.py      截圖、取色比對、模板比對、OCR 讀字、等畫面就緒（wait_ready/wait_any，含 loading 判斷）
-  input.py       背景點擊、拖曳、等待；--record / --step / --show 模式也在這裡
+  vision.py      截圖、取色比對、模板比對、OCR 讀字、等畫面就緒（wait_ready/wait_any，含 loading 判斷；遇即興問答跳視窗暫停）
+  input.py       背景點擊、拖曳、等待、點到有反應為止（click_until）；--record / --step / --show 模式也在這裡
   overlay.py     畫在 Vysor 上的標記圈與倒數（--show 用）
 tasks/         遊戲流程
   battle.py      戰鬥：方塊判讀、三消/單消、女神/領主、各戰鬥模式

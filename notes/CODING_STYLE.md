@@ -330,7 +330,7 @@ def process(data):
 ### 常數放在哪裡
 
 - **座標、取色點、搜尋範圍** → `data/coords.json`、`data/points.json`、`data/regions.json`。
-- **流程用的時間與門檻**（例：`SKILL_TAP_GAP`、`TOWN_SETTLE`）→ 使用它的模組頂端，具名常數加一行 why 註解。
+- **流程用的時間與門檻**（例：`SKILL_TAP_GAP`、`DELEGATE_RUN_TIMEOUT`）→ 使用它的模組頂端，具名常數加一行 why 註解。
 - **跨模組共用的等待常數**（例：`MIN_CLICK_GAP`）→ `core/vision.py`。
 
 ### 同類項目集中管理

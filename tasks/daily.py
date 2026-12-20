@@ -46,7 +46,7 @@ def collect_shop_reward():
 
 def orchard_harvest():
     """果樹園收成"""
-    tap("adventure")
+    inp.click_until("adventure", "is_adventure_portal")
     tap("adventure_orchard", 3.0)
     tap("orchard_harvestAll", 3.0)
     tap("orchard_harvestAll_ok")
@@ -75,37 +75,34 @@ def orchard_harvest():
 
 def play_soul_fortress():
     """進行靈魂要塞"""
-    tap("adventure")
+    inp.click_until("adventure", "is_adventure_portal")
     tap("adventure_soulFortress", 3.0)
     tap("adventure_soulFortress_easymode")
     tap("soulFortress_easymode_darkMarch")
     tap("adventure_soulFortress_ready", 3.0)
     battle.play_soul_fortress()
-    inp.wait(10.0)
 
 
 def play_primal_flames():
     """進行紅蓮之力"""
-    tap("adventure")
+    inp.click_until("adventure", "is_adventure_portal")
     tap("adventure_primal_flames", 3.0)
     tap("adventure_primal_flames_stage1")
     tap("adventure_primal_flames_ready", 3.0)
     battle.play_primal_flames()
-    inp.wait(10.0)
 
 
 def play_JJC():
     """競技場刷票"""
-    tap("adventure")
+    inp.click_until("adventure", "is_adventure_portal")
     tap("adventure_fighting")
     tap("adventure_fighting_JJC", 2.0)
     battle.play_JJC()
-    inp.wait(10.0)
 
 
 def play_MaximumAttack():
     """總力戰"""
-    tap("adventure")
+    inp.click_until("adventure", "is_adventure_portal")
     tap("adventure_MaximumAttack", 3.0)
     tap("MaximumAttack_SupportArmy")
     tap("MaximumAttack_SupportArmy_cancel")
@@ -113,7 +110,6 @@ def play_MaximumAttack():
     tap("MaximumAttack_SupportArmy_Return", 5.0)
     tap("MaximumAttack_Start", 5.0)
     battle.play_MaximumAttack()
-    inp.wait(10.0)
 
 
 def collect_quest_reward():
@@ -125,8 +121,7 @@ def collect_quest_reward():
         inp.click("quest_all_complete")
         vision.wait_ready(tab_selected, "is_quest_all_grey", "is_quest_no_popup")
 
-    inp.click("quest_home")
-    vision.wait_ready("is_quest_panel")
+    inp.click_until("quest_home", "is_quest_panel")
     claim("quest_daily_tab", "is_quest_daily_tab_sel")
     claim("quest_week_tab", "is_quest_week_tab_sel")
     inp.click("quest_close")

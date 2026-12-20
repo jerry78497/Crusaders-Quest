@@ -349,10 +349,10 @@
     "y": 102,
     "comment": "女神之屋-關閉"
   },
-  "team_goddess_group": {
+  "team_first_slot": {
     "x": 224,
     "y": 184,
-    "comment": "隊伍-女神組"
+    "comment": "選擇隊伍-第一格（分頁1是女神組）"
   },
   "team_confirm": {
     "x": 717,
@@ -603,6 +603,11 @@
     "x": 488,
     "y": 368,
     "comment": "物品超過持有上限-確認"
+  },
+  "team_tab1": {
+    "x": 145,
+    "y": 114,
+    "comment": "選擇隊伍-分頁1"
   },
   "team_tab2": {
     "x": 223,

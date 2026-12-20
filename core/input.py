@@ -16,6 +16,8 @@ COORDS_PATH = Path("data/coords.json")
 RUNS_DIR = Path("runs")
 JITTER = 5  # px of random offset per click
 DRAG_STEPS = 50
+RETRY_AFTER = 3.0  # s without a reaction before click_until clicks again; panels open within ~1 s
+RETRY_TRIES = 8  # covers the ~10 s town settle with margin
 MARK_STYLE = [((0, 0, 0), 5), ((255, 0, 255), 2)]  # black outline, then magenta: visible on any button color
 
 modes = set()  # subset of {"record", "step", "show"}; set by main.py from CLI flags
@@ -96,6 +98,21 @@ def click(name, dx=0):
     _send(win32con.WM_LBUTTONDOWN, win32con.MK_LBUTTON, x, y)
     _send(win32con.WM_LBUTTONUP, 0, x, y)
     print(f"click {name} at ({x}, {y})", end='\r')
+
+
+def click_until(name, *ready):
+    """Click name until every ready point hits; return that frame. For town buttons, which ignore clicks for ~10 s after returning to town."""
+    wait(vision.MIN_CLICK_GAP)  # the caller may have clicked just before
+    for _ in range(RETRY_TRIES):
+        click(name)
+        try:
+            return vision.wait_ready(*ready, timeout=RETRY_AFTER)
+        except TimeoutError:
+            # a spinner means the click took: clicking again would land on the next screen
+            if vision.is_loading(vision.grab()):
+                return vision.wait_ready(*ready)
+            print(f"{name} 沒反應，再點一次")
+    raise TimeoutError(f"{name} 點了 {RETRY_TRIES} 次，{ready} 都沒出現")
 
 
 def click_xy(x, y):
