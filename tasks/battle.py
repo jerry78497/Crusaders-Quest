@@ -321,8 +321,10 @@ def play_soul_fortress():
 
 
 def play_primal_flames():
-    leader_color = get_leader_color()
     while True:
+        # each stage fields a different team, so its leader slot changes too
+        vision.wait_any("is_blue_ready_btn", "is_red_ready_btn")
+        leader_color = get_leader_color()
         check_battle_ready()
         wait_until_battle_start()
         chain3_battle(leader_color)
