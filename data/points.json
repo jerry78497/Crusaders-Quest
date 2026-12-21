@@ -769,6 +769,7 @@
     "tolerance": 0.95,
     "comment": "任務-排名分頁選中"
   },
+  "is_rank_event": {"x": 524, "y": 100, "target_rgb": [255, 250, 128], "tolerance": 0.95, "comment": "任務-排名分頁上方 EVENT 黃字（任務經驗加倍日）"},
   "is_auto_on": {"x": 118, "y": 431, "target_rgb": [42, 97, 66], "tolerance": 0.95, "comment": "戰鬥中 Auto 亮綠色（開著）"},
   "is_auto_off": {"x": 118, "y": 431, "target_rgb": [123, 79, 48], "tolerance": 0.95, "comment": "戰鬥中 Auto 棕色（關著）"},
   "is_stage_boss_header": {"x": 694, "y": 217, "target_rgb": [128, 124, 106], "tolerance": 0.95, "comment": "選關畫面-Boss情報標題列（準備鈕會隨加速器變色，不能用）"},
