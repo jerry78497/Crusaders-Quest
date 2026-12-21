@@ -112,17 +112,19 @@ def play_MaximumAttack():
     battle.play_MaximumAttack()
 
 
-def collect_quest_reward():
-    """任務欄領每日、週獎勵"""
-    def claim(tab, tab_selected):
+def claim_quest_tabs():
+    """In the open quest panel: claim the 每日 and 每週 tabs."""
+    for tab, tab_selected in (("quest_daily_tab", "is_quest_daily_tab_sel"), ("quest_week_tab", "is_quest_week_tab_sel")):
         inp.click(tab)
         if vision.match(vision.wait_ready(tab_selected), "is_quest_all_grey"):
-            return  # nothing left to claim on this tab
+            continue  # nothing left to claim on this tab
         inp.click("quest_all_complete")
         vision.wait_ready(tab_selected, "is_quest_all_grey", "is_quest_no_popup")
 
+
+def collect_quest_reward():
+    """任務欄領每日、週獎勵"""
     inp.click_until("quest_home", "is_quest_panel")
-    claim("quest_daily_tab", "is_quest_daily_tab_sel")
-    claim("quest_week_tab", "is_quest_week_tab_sel")
+    claim_quest_tabs()
     inp.click("quest_close")
     vision.wait_ready("is_quest_home")

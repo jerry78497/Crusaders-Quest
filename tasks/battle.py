@@ -1,3 +1,4 @@
+import functools
 import random
 import re
 import time
@@ -87,25 +88,53 @@ DARK_CORNER = 90  # V: a square border covers its corners (112~200), a round blo
 CLICK_SETTLE = 0.3  # 0.1~0.3 s after a click the clicked block is a glowing orb that still reads as a block
 UNKNOWN_WAIT = 1.0  # unreadable (glowing) blocks count as not-leader after this
 LORD_GAUGE_END = (slice(377, 383), slice(635, 659))  # y, x: right end of the lord gauge, yellow while charging, red when full
-GODDESS_TOUCH = (slice(375, 393), slice(820, 831))  # y, x: "!!" of the TOUCH sign shown when the goddess gauge is full
+TOUCH_SHIFT = 2  # px the text may sit off the template
+# share of the template's white letters and dark outline found; 476 frames: no TOUCH <= 0.28, TOUCH >= 0.40
+TOUCH_MIN_SCORE = 0.35
 SKILL_TAP_GAP = 0.1  # s after a goddess/lord tap before the next tap
 AUTO_LAYOUT_DX = 28  # stages with an Auto button (古代訓練場) shift the block row right: block0 right edge 854
 GODDESS_USED_TIMEOUT = 1.0  # a used goddess drops TOUCH within ~0.5 s; late game it refills ~0.5 s later
-AUTO_SHOW_TIMEOUT = 5.0  # the skill bar may still be sliding in when the pause button shows
+# s before retrying a goddess tap that did not take: back-to-back retaps (3-5 in a row) stalled the blocks,
+# so the healers normal-attacked and killed the boss at 14/30
+GODDESS_RETRY_GAP = 2.0
+# the skill bar may still be sliding in; wait_until_battle_start also passed once 5 s early, on the stage title card
+AUTO_SHOW_TIMEOUT = 20.0
 AUTO_TOGGLE_TIMEOUT = 3.0  # Auto turns brown well within this after a tap
 GODDESS_LIST_X = 240  # x of the drag that scrolls the 女神之屋 list (inside the left column; 288 is the gap between columns)
 GODDESS_SCROLL = (270, 450)  # y of a 180 px drag; the list scrolls at most 165 px
 GODDESS_SCROLL_HOLD = 0.4  # hold before release so the list stops where the finger stops
+GODDESS_SCROLL_SETTLE = 1.5  # 0.5 s grabbed 克羅諾絲 still sliding in below the region (2026-12-22); settled it scores 0.0001
 GODDESS_CELL_DY = -22  # click the portrait above the name label
 
 
+def touch_masks(bgr):
+    """(white letter, dark outline) pixel masks of a TOUCH band."""
+    hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
+    return (hsv[..., 1] < 70) & (hsv[..., 2] > 200), hsv[..., 2] < 60
+
+
+@functools.cache
+def touch_template():
+    """Masks of the TOUCH!! text on the goddess gauge, and where it sits."""
+    bgr, _, r = vision.template("goddess_touch")
+    return touch_masks(bgr), (slice(r["y"], r["y"] + r["h"]), slice(r["x"], r["x"] + r["w"]))
+
+
+def touch_shown(frame):
+    """True if the goddess gauge shows TOUCH!!: only then a tap uses her (a full blue gauge in cooldown does not)."""
+    (white_t, dark_t), band = touch_template()
+    white, dark = touch_masks(frame[band])
+    shifts = range(-TOUCH_SHIFT, TOUCH_SHIFT + 1)
+    # both features: a full gauge has no dark outline, an empty one no white letters
+    return max(min(np.roll(white, (dy, dx), (0, 1))[white_t].mean(), np.roll(dark, (dy, dx), (0, 1))[dark_t].mean())
+               for dy in shifts for dx in shifts) >= TOUCH_MIN_SCORE
+
+
 def read_gauges(frame):
-    """(goddess ready, lord ready) from the gauge colors."""
+    """(goddess ready, lord ready): TOUCH!! text on the goddess gauge, red end of the lord gauge."""
     lord = cv2.cvtColor(frame[LORD_GAUGE_END], cv2.COLOR_BGR2HSV)
-    touch = cv2.cvtColor(frame[GODDESS_TOUCH], cv2.COLOR_BGR2HSV)
     lord_red = (lord[..., 0] <= 12) & (lord[..., 1] > 150) & (lord[..., 2] > 150)
-    touch_blue = (touch[..., 0] >= 80) & (touch[..., 0] <= 125) & (touch[..., 1] > 100)
-    return touch_blue.mean() > 0.2, lord_red.mean() > 0.5
+    return touch_shown(frame), lord_red.mean() > 0.5
 
 
 def read_blocks(frame, block0_right=BLOCK0_RIGHT):
@@ -172,6 +201,7 @@ def chain3_battle(leader_color, goddess_target=0, block_dx=0):
     leader = leader_color[0]
     unknown_deadline = 0
     goddess_count = 0
+    goddess_retry_at = 0
 
     while True:
         frame = vision.grab()
@@ -187,7 +217,7 @@ def chain3_battle(leader_color, goddess_target=0, block_dx=0):
             target_block = next(k for k, c in enumerate(blocks) if c != leader)
         goddess_ready, lord_ready = read_gauges(frame)
         # a tap followed at once by another is dropped by Vysor; gap each one
-        if goddess_ready:
+        if goddess_ready and time.monotonic() >= goddess_retry_at:
             inp.click("battle_goddess")
             inp.wait(SKILL_TAP_GAP)
             if goddess_target:
@@ -195,6 +225,8 @@ def chain3_battle(leader_color, goddess_target=0, block_dx=0):
                 if goddess_used():
                     goddess_count += 1
                     print(f"女神 {goddess_count}/{goddess_target}")
+                else:
+                    goddess_retry_at = time.monotonic() + GODDESS_RETRY_GAP
                 continue  # the poll takes up to 1 s: re-read the blocks before clicking one
         if lord_ready and goddess_count >= goddess_target:
             inp.click("battle_lord")
@@ -446,15 +478,15 @@ def goto_ancient_training_4():
     inp.wait(2.0)
 
 
-def change_team(tab):
-    """Battle prepare screen: pick the first team of tab (1 = 女神, 2 = delegate team)."""
+def change_team(tab, slot="first"):
+    """Battle prepare screen: pick the first or second team of tab (tab 1: 女神, 全自動; tab 2: delegate team)."""
     inp.click("battle_prepare_team")
     vision.wait_ready("is_team_select")
     inp.click(f"team_tab{tab}")
     vision.wait_ready(f"is_team_tab{tab}_sel")
-    # clicking the tab already open keeps its selected team, so click the first slot too
-    inp.click("team_first_slot")
-    vision.wait_ready("is_team_first_sel")
+    # clicking the tab already open keeps its selected team, so click the slot too
+    inp.click(f"team_{slot}_slot")
+    vision.wait_ready(f"is_team_{slot}_sel")
     inp.click("team_confirm")
     vision.wait_ready("is_prepare_vs")  # 委託 is not on every prepare screen; the 隊伍 button turns purple after a change
 
@@ -469,7 +501,7 @@ def select_goddess(name):
     for scroll in (False, True):
         if scroll:
             inp.drag(GODDESS_LIST_X, high, GODDESS_LIST_X, low, 0.6, GODDESS_SCROLL_HOLD)
-            inp.wait(0.5)
+            inp.wait(GODDESS_SCROLL_SETTLE)
         label = vision.locate_template(vision.grab(), f"goddess_{name}", blur=True)
         if label:
             break
@@ -549,24 +581,31 @@ def prepare_stage():
     vision.wait_ready("is_battle_prepare")
 
 
-def delegate_battle(count):
-    """Stage select -> delegate `count` runs with the delegate team, booster off -> back to town."""
+def delegate_battle(count, booster=False):
+    """Stage select -> delegate `count` runs with the delegate team, 使用推助器 set to booster -> back to town."""
     prepare_stage()
     change_team(2)
+    delegate_runs(count, booster)
+
+
+def delegate_runs(count, booster=False, dialog="delegate"):
+    """Battle prepare screen -> delegate `count` runs with the team set there, 使用推助器 set to booster -> back to town.
+
+    dialog: "delegate" for stages, "delegate_training" for 古代訓練場 (its dialog sits elsewhere and has no booster)."""
     vision.wait_ready("is_battle_prepare")
     inp.click("delegate_battle")
-    vision.wait_ready("is_delegate_dialog")
+    vision.wait_ready(f"is_{dialog}_dialog")
     for _ in range(count - 1):  # the dialog opens at 1 run
-        inp.click("delegate_plus")
+        inp.click(f"{dialog}_plus")
         inp.wait(vision.MIN_CLICK_GAP)
     # a dropped click or too little meat would set fewer runs without any error
-    shown = vision.read_text(vision.grab(), "delegate_count", "eng", vision.DIGITS_CONFIG)
+    shown = vision.read_text(vision.grab(), f"{dialog}_count", "eng", vision.DIGITS_CONFIG)
     if shown != str(count):
         raise RuntimeError(f"委託次數要 {count}，畫面是 {shown!r}（肉不夠或點擊被吞）")
-    if vision.see("is_booster_on"):
+    if vision.see("is_booster_on") != booster:
         inp.click("delegate_booster")
         inp.wait(vision.MIN_CLICK_GAP)
-    inp.click("delegate_start")
+    inp.click(f"{dialog}_start")
     # the 確認 point alone also hits the dialog's 開始 and STAGE CLEAR's 重新
     vision.wait_ready("is_delegate_result", "is_delegated_battle_ok", timeout=count * DELEGATE_RUN_TIMEOUT)
     inp.click("delegated_battle_ok")

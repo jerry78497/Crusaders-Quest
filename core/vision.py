@@ -25,7 +25,7 @@ LOADING_RING = (17, 28)  # px from box center: every spinner arc pixel lies in t
 LOADING_MIN_GREEN = 200  # spinner frames have ~520 green px on the ring, other screens 0
 LOADING_MAX_OFF_RING = 50  # spinner frames have 0 green px off the ring; a green icon at center has hundreds
 READY_TIMEOUT = 60  # claiming many rewards shows one popup each
-MIN_CLICK_GAP = 1.0  # non-battle screens may ignore a click sent too soon after the last
+MIN_CLICK_GAP = 1.0  # non-battle screens ignore clicks for a moment after they show, and right after the last click
 QUIZ_POINTS = ("is_questioning1", "is_questioning2", "is_questioning3", "is_questioning4")  # 即興問答 answer buttons
 
 pytesseract.pytesseract.tesseract_cmd = TESSERACT_PATH
@@ -112,7 +112,7 @@ def alert_quiz():
 
 
 def _poll(check, label, timeout):
-    """Wait MIN_CLICK_GAP, then poll until check(frame) is truthy with no spinner showing; return (result, frame).
+    """Wait MIN_CLICK_GAP, poll until check(frame) is truthy with no spinner showing, wait MIN_CLICK_GAP again; return (result, frame).
 
     The 即興問答 popup pauses the poll until the user answers it; the timeout restarts after the pause."""
     from core import input as inp  # local import: core.input imports this module
@@ -127,7 +127,13 @@ def _poll(check, label, timeout):
             continue
         result = not is_loading(frame) and check(frame)
         if result:
-            return result, frame
+            inp.wait(MIN_CLICK_GAP)  # a screen can show before its buttons take clicks; a click sent at once is lost
+            # callers read more points off the returned frame: check again on a frame taken after the wait
+            frame = grab()
+            result = not is_loading(frame) and check(frame)
+            if result:
+                return result, frame
+            continue
         time.sleep(0.1)
     raise TimeoutError(f"{label} not ready after {timeout}s")
 

@@ -354,6 +354,11 @@
     "y": 184,
     "comment": "選擇隊伍-第一格（分頁1是女神組）"
   },
+  "team_second_slot": {
+    "x": 419,
+    "y": 169,
+    "comment": "選擇隊伍-第二格（分頁1是全自動組）"
+  },
   "team_confirm": {
     "x": 717,
     "y": 432,
@@ -628,6 +633,16 @@
     "x": 658,
     "y": 225,
     "comment": "委託戰鬥-次數+"
+  },
+  "delegate_training_plus": {
+    "x": 653,
+    "y": 271,
+    "comment": "古代訓練場委託戰鬥-次數+"
+  },
+  "delegate_training_start": {
+    "x": 545,
+    "y": 377,
+    "comment": "古代訓練場委託戰鬥-開始"
   },
   "delegate_booster": {
     "x": 398,

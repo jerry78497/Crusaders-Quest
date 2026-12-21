@@ -26,14 +26,12 @@ RUN = [
     daily.play_primal_flames,
     daily.play_JJC,
     daily.play_MaximumAttack,
+    rank_quest.run_script_quests,  # claims 每日/每週 and rank quests, rejects plain ones, then runs scripted quests
     # lambda: fishing.fishing(50),
     # lambda: misc.bingo(1.5),
     # lambda: misc.get_revive_ring(100, 2),
     # misc.click_until_weapon_modification_seccess,
     # lambda: battle.play_dungeon(6),
-    rank_quest.manage_rank_quests,
-    rank_quest.scan_rank_quests,
-    daily.collect_quest_reward,
 ]
 
 DAILY = [rank_quest.accept_daily_quests, daily.collect_friends_reward, daily.collect_shop_reward, daily.orchard_harvest,
@@ -66,8 +64,11 @@ TASKS = {f.__name__: f for f in DAILY} | {
     "ascend_weapon": misc.ascend_weapon,
     "run_chain2_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_chain2_quest),
     "run_lord_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_lord_quest),
+    "run_booster_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_booster_quest),
+    "run_dungeon_key_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_dungeon_key_quest),
     "manage_rank_quests": rank_quest.manage_rank_quests,
     "scan_rank_quests": rank_quest.scan_rank_quests,
+    "run_script_quests": rank_quest.run_script_quests,
 }
 
 

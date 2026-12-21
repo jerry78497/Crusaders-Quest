@@ -1,4 +1,5 @@
 """Rank quests (排名 tab of the quest panel): complete finished ones, reject plain ones, read quest dialogs."""
+import collections
 import csv
 import functools
 import math
@@ -11,18 +12,25 @@ import cv2
 
 from core import input as inp
 from core import vision
-from tasks import battle, fishing, misc
+from tasks import battle, daily, fishing, misc
 
 QUESTS_PATH = Path("data/rank_quests.csv")
 # todo: fixed margin for an unexplained overcount (席魯尼絲 counted 10, quest got 9) → find what drops TOUCH without a use
 GODDESS_EXTRA_USES = 3
 LORD_USES_PER_RUN = 2  # 最後的審判 STAGE 03 auto battle fires the lord about twice a run (user)
 CHAIN2_TARGET_FACTOR = 1.3  # only leader pairs are counted and teammates add more; ×2 (31 counted) finished at 0:27 of a 1:27 hold
-RUN_TRIES = 2  # first run + one rerun when the game counted fewer uses than the runner
+KEYS_PER_TRAINING_RUN = 5  # 古代訓練場 costs 5 dungeon keys a run (user)
+RUN_TRIES = 3  # reruns when the game counted fewer uses than the runner, or the boss died before the goddess count (user)
 GODDESS_TEMPLATES = {  # 任務目標 → data/img/goddess_<name>.png
     "使用女神亞努特": "anut",
     "使用女神席魯尼絲": "sylunis",
     "使用女神克羅諾絲": "chronos",
+    # templates exist for all 8 goddesses in the 女神之屋; a new goddess quest only needs its line here
+    "使用女神阿勒芙蕾": "aubrey",
+    "使用女神賽拉": "sera",
+    "使用女神菲蕾絲蒂娜": "prestina",
+    "使用女神貝拉": "bella",
+    "使用女神迪歐奈": "dionne",
 }
 GOAL_MIN_RATIO = 0.6  # OCR misreads ~1 char per goal (ratio >= 0.8); an unknown goal scores far lower
 TITLE_THRESHOLD = 140  # drops the title shadow, which Tesseract fills into the strokes; 120-160 all read right
@@ -33,14 +41,29 @@ SCROLL_X = 640
 SCROLL_HOLD = 0.4  # hold before release so the list stops where the finger stops
 LIST_AREA = (slice(170, 460), slice(420, 850))  # rows, cols of the list on the frame
 STRIP_HEIGHT = 100  # bottom strip of the list matched after a scroll; covers ~1.5 rows of distinct text
+SCROLL_TOP_TRIES = 5  # each drag moves ~3.5 rows; a 20-row list is back at the top in 5
 FINISHED_DIALOGS = ("is_rank_claim_dialog", "is_rank_claim_grey")  # grey 結束 = RANK daily cap, still finished
 
 
 def sort_list(reverse):
-    """Click ▼ only if the list is not already in the wanted order."""
+    """Put the list in the wanted order (click ▼ only if needed) and scroll it to the top."""
     want = "is_rank_reversed" if reverse else "is_rank_normal"
     if vision.wait_any("is_rank_reversed", "is_rank_normal") != want:
         inp.click("rank_sort")
+        vision.wait_ready("is_quest_panel", want)  # let a re-sort redraw before the drag
+    scroll_to_top()
+
+
+def scroll_to_top():
+    """Drag the rank list down until it stops moving: a re-sort usually, not always, returns to the top."""
+    for _ in range(SCROLL_TOP_TRIES):
+        before = vision.grab()[LIST_AREA]
+        inp.drag(SCROLL_X, ROW_Y[0], SCROLL_X, LAST_ROW_Y, 0.6, SCROLL_HOLD)
+        inp.wait(vision.MIN_CLICK_GAP)  # the next row click follows this drag
+        found = cv2.matchTemplate(vision.grab()[LIST_AREA], before[:STRIP_HEIGHT], cv2.TM_CCOEFF_NORMED)
+        if cv2.minMaxLoc(found)[3][1] == 0:
+            return
+    raise RuntimeError(f"排名清單拖了 {SCROLL_TOP_TRIES} 次仍在移動，回不到頂端")
 
 
 def scroll_list(rows):
@@ -49,7 +72,7 @@ def scroll_list(rows):
     The drag lands short and uneven (114-128 px for 2 rows), so place rows by the returned shift."""
     before = vision.grab()[LIST_AREA]
     inp.drag(SCROLL_X, ROW_Y[3], SCROLL_X, ROW_Y[3] - rows * ROW_PITCH, 0.6, SCROLL_HOLD)
-    inp.wait(0.5)
+    inp.wait(vision.MIN_CLICK_GAP)  # the next row click follows this drag
     found = cv2.matchTemplate(vision.grab()[LIST_AREA], before[-STRIP_HEIGHT:], cv2.TM_CCOEFF_NORMED)
     return len(before) - STRIP_HEIGHT - cv2.minMaxLoc(found)[3][1]
 
@@ -150,8 +173,11 @@ def read_quest_detail(frame):
     return None
 
 
-def open_rank_tab():
+def open_rank_tab(claim_tabs=False):
     inp.click_until("quest_home", "is_quest_panel")
+    # off by default: read-only scans must not claim, nor accept_daily_quests before it accepts 完成每日任務
+    if claim_tabs:
+        daily.claim_quest_tabs()
     inp.click("quest_rank_tab")  # the panel reopens on whichever tab was last used
     vision.wait_ready("is_quest_rank_tab_sel")
 
@@ -176,13 +202,8 @@ def close_quest_panel():
 
 
 def walk_rank_rows():
-    """Open the rank tab in default order and yield the click y of every row, top to bottom; closes the panel when the walk ends.
-
-    A caller that stops early closes the panel itself."""
-    open_rank_tab()
+    """In the open rank tab, sort to default order and yield the click y of every row, top to bottom; the caller opens and closes the panel."""
     sort_list(reverse=False)  # finished quests on top, so is_quest_done can stop at the first unfinished one
-    vision.wait_ready("is_quest_panel", "is_rank_normal")  # let a re-sort redraw before the first scroll
-    # the panel always opens at the top of the list, so no scroll up is needed
     next_y = ROW_Y[0]  # centre of the first row not yet yielded
     while True:
         while next_y <= LAST_ROW_Y:
@@ -190,61 +211,69 @@ def walk_rank_rows():
             next_y += ROW_PITCH
         shift = scroll_list(2)
         if not shift:
-            break
+            return
         next_y -= shift
-    close_quest_panel()
 
 
 def scan_rank_quests():
     """Read every rank quest dialog from top to bottom and print its table row; press nothing but close."""
+    open_rank_tab()
     for y in walk_rank_rows():
         _, row = open_row(y)
         print(row["title"] if row else "unknown quest")
         close_dialog()
+    close_quest_panel()
 
 
 def accept_daily_quests():
     """接取 DAILY 會順手完成的排名任務（done_by_daily）"""
+    def accept_row(y):
+        dialog, row = open_row(y)
+        if dialog != "is_rank_accept_dialog" or not row or row["handling"] != "done_by_daily":
+            close_dialog()
+            return False
+        inp.click("rank_accept")
+        vision.wait_ready("is_quest_panel")
+        print(f"accepted {row['title']}")
+        return True
+
+    open_rank_tab()
+    # accepting re-sorts the list and jumps it to the top, so walk again from the top after each one
+    while any(accept_row(y) for y in walk_rank_rows()):
+        pass
+    close_quest_panel()
+
+
+def start_quest(wanted, goto=None):
+    """In the open rank tab: accept the topmost unfinished quest with wanted(row), then press its goal arrow if goto
+    (None: as its runner says), else go back to town; return its table row, None (panel closed) if there is none."""
     for y in walk_rank_rows():
-        while True:
-            dialog, row = open_row(y)
-            if dialog != "is_rank_accept_dialog" or not row or row["handling"] != "done_by_daily":
-                break
-            inp.click("rank_accept")
-            vision.wait_ready("is_quest_panel")
-            print(f"accepted {row['title']}")  # the list re-sorts, so re-check the same row
+        dialog, row = open_row(y)
+        # finished quests have no arrow; an accepted quest opens its detail (拒絕, grey at the reject cap)
+        if row and wanted(row) and dialog not in FINISHED_DIALOGS:
+            break
         close_dialog()
-
-
-def accept_quest(goal, goto=True):
-    """Accept the rank quest with this goal if needed, press its goal arrow (goto) or go back to town, and return its table row."""
-    for _ in range(2):  # accepting re-sorts the quest into rows already walked, so walk once more
-        for y in walk_rank_rows():
-            dialog, row = open_row(y)
-            # finished quests have no arrow; an accepted quest opens its detail (拒絕, grey at the reject cap)
-            if not row or row["goal"] != goal or dialog in FINISHED_DIALOGS:
-                close_dialog()
-                continue
-            if dialog == "is_rank_accept_dialog":
-                inp.click("rank_accept")
-                vision.wait_ready("is_quest_panel")
-                close_quest_panel()
-                if not goto:
-                    return row
-                break
-            if not goto:
-                close_dialog()
-                close_quest_panel()
-                return row
-            inp.click("rank_goto")
-            return row  # count comes from this row: 完成章節關卡 has two rows (3 and 9)
-        else:
-            break  # walked the whole list without finding it
-    raise RuntimeError(f"排名清單找不到可執行的任務 {goal!r}")
+    else:
+        close_quest_panel()
+        return None
+    if goto is None:
+        goto = globals()[row["runner"]].goto
+    if dialog == "is_rank_accept_dialog":
+        inp.click("rank_accept")
+        vision.wait_ready("is_quest_panel")
+        if goto:  # accepting closes the dialog and re-sorts the quest upward: reopen it for the arrow
+            return start_quest(lambda accepted: accepted["title"] == row["title"], goto)
+        close_quest_panel()
+    elif goto:
+        inp.click("rank_goto")
+    else:
+        close_dialog()
+        close_quest_panel()
+    return row  # count comes from this row: 完成章節關卡 has two rows (3 and 9)
 
 
 def is_quest_done(quest):
-    """Return True if this rank_quests.csv row is in the finished group of the list; claims nothing."""
+    """Return True if this rank_quests.csv row is in the finished group of the open rank list; claims nothing."""
     for y in walk_rank_rows():
         dialog, row = open_row(y)
         finished = dialog in FINISHED_DIALOGS
@@ -256,96 +285,120 @@ def is_quest_done(quest):
         close_dialog()
         # by title, not goal: tiers share a goal (章節完成1 and 5)
         if not finished or row["title"] == quest["title"]:
-            break
-    else:
-        return False  # every quest finished, none matched; the walk closed the panel
-    close_quest_panel()
-    return finished
+            return finished
+    return False  # every quest finished, none matched
 
 
-def manage_rank_quests():
-    """排名任務：放棄無框 → 完成已完成 → 再放棄無框（完成時升級會重置放棄數）"""
-    open_rank_tab()
+def tidy_rank_list():
+    """In the open rank tab: reject plain → claim finished → reject plain again (a rank up resets the reject count)."""
     capped = reject_plain()
     ranked_up = complete_all()
     # a second pass helps only if rejects are left, or a rank up reset the reject count
     if ranked_up or not capped:
         reject_plain()
+
+
+def manage_rank_quests():
+    """排名任務：放棄無框 → 完成已完成 → 再放棄無框（完成時升級會重置放棄數）"""
+    open_rank_tab()
+    tidy_rank_list()
     close_quest_panel()
 
 
-def run_stage_quest(goal):
+def runner(goto):
+    """Turn body(row), which starts at the goal arrow's target (goto) or in town, into a runner(goal) that accepts the quest itself.
+
+    run_script_quests starts the quest inside its own panel visit and calls runner.body(row) instead."""
+    def wrap(body):
+        @functools.wraps(body)
+        def run(goal):
+            open_rank_tab()
+            row = start_quest(lambda row: row["goal"] == goal, goto)
+            if not row:
+                raise RuntimeError(f"排名清單找不到可執行的任務 {goal!r}")
+            body(row)
+            return row
+        run.body, run.goto = body, goto
+        return run
+    return wrap
+
+
+@runner(goto=True)
+def run_stage_quest(row):
     """Rank quest 完成某副本: the goal arrow opens the stage select; delegate the required runs."""
-    row = accept_quest(goal)
     vision.wait_ready("is_stage_boss_header", "is_stage_list_btn")
     battle.delegate_battle(int(row["count"]))
-    return row
 
 
-def run_chapter_quest(goal):
+@runner(goto=True)
+def run_chapter_quest(row):
     """Rank quest 完成章節關卡: the goal arrow opens 冒險; delegate the required runs at the 1-meat stage."""
-    row = accept_quest(goal)
     battle.goto_cheapest_chapter_stage()
     battle.delegate_battle(int(row["count"]))
-    return row
 
 
-def run_oven_quest(goal):
+@runner(goto=False)
+def run_oven_quest(row):
     """Rank quest 使用神奇火爐: the goal arrow's target is untested, so go to the bakery from town."""
-    row = accept_quest(goal, goto=False)
     misc.bake_magic_oven()
-    return row
 
 
-def run_skill_quest(goal):
+@runner(goto=False)
+def run_skill_quest(row):
     """Rank quest 學習技能大成功: the goal arrow's skill lab makes picking a hero hard, so go through 英雄 from town."""
-    row = accept_quest(goal, goto=False)
     misc.learn_skill()
-    return row
 
 
-def run_ring_quest(goal):
+@runner(goto=True)
+def run_ring_quest(row):
     """Rank quest 轉換戒指選項: the goal arrow opens 裝備's ring tab; convert one ring option."""
-    row = accept_quest(goal)
     misc.convert_ring_option()
-    return row
 
 
-def run_life_water_quest(goal):
+@runner(goto=False)
+def run_life_water_quest(row):
     """Rank quest 使用生命淨水: craft enough 成功的果實 from town; the goal arrow is not needed."""
-    row = accept_quest(goal, goto=False)
     misc.craft_success_fruit(math.ceil(int(row["count"]) / misc.LIFE_WATER_PER_FRUIT))
-    return row
 
 
-def run_fishing_quest(goal):
+@runner(goto=False)
+def run_fishing_quest(row):
     """Rank quest 捕魚: catch the required fish from town; the goal arrow is not needed."""
-    row = accept_quest(goal, goto=False)
     fishing.fish_from_town(int(row["count"]))
-    return row
 
 
-def run_lord_quest(goal):
+@runner(goto=False)
+def run_lord_quest(row):
     """Rank quest 使用領主技能: delegate 最後的審判 STAGE 03, whose auto battle fires the lord."""
-    row = accept_quest(goal, goto=False)
     battle.goto_judgment_stage3()
     battle.delegate_battle(math.ceil(int(row["count"]) / LORD_USES_PER_RUN))
-    return row
 
 
-def run_shard_quest(goal):
+@runner(goto=False)
+def run_booster_quest(row):
+    """Rank quest 使用加速器: delegate 最後的審判 STAGE 03 with 使用推助器 on, one run per use."""
+    battle.goto_judgment_stage3()
+    battle.delegate_battle(int(row["count"]), booster=True)
+
+
+@runner(goto=False)
+def run_dungeon_key_quest(row):
+    """Rank quest 使用地牢鑰匙: delegate 古代訓練場-4 with the 全自動 team (tab 1, second slot)."""
+    battle.goto_ancient_training_4()
+    battle.change_team(1, "second")
+    battle.delegate_runs(math.ceil(int(row["count"]) / KEYS_PER_TRAINING_RUN), dialog="delegate_training")
+
+
+@runner(goto=False)
+def run_shard_quest(row):
     """Rank quest 使用大難的碎片: identify and ascend a weapon from town (1,500 shards, more than any tier asks so far)."""
-    row = accept_quest(goal, goto=False)
     misc.ascend_weapon()
-    return row
 
 
-def run_goddess_quest(goal):
+@runner(goto=False)
+def run_goddess_quest(row):
     """Rank quest 使用女神○○: use the goddess enough times at 古代訓練場-4, then let the lord clear the stage."""
-    rows = [row for row in quest_table() if row["goal"] == goal]
-    if len(rows) != 1:
-        raise ValueError(f"rank_quests.csv 找不到唯一的任務目標 {goal!r}（{len(rows)} 列）")
-    count, goddess = int(rows[0]["count"]), GODDESS_TEMPLATES[goal]
+    count, goddess = int(row["count"]), GODDESS_TEMPLATES[row["goal"]]
     battle.goto_ancient_training_4()
     battle.change_team(1)
     battle.select_goddess(goddess)
@@ -354,16 +407,15 @@ def run_goddess_quest(goal):
     battle.disable_auto()
     used = battle.chain3_battle("green", count + GODDESS_EXTRA_USES, battle.AUTO_LAYOUT_DX)  # leader 九尾狐 is green
     battle.wait_until_battle_end()
-    if used < count:
-        raise RuntimeError(f"戰鬥結束但女神只用 {used}/{count} 次，任務未達標")
+    if used < count:  # the boss died early (some goddesses deal damage): run_until_done fights again, progress adds up
+        print(f"戰鬥結束但女神只用 {used}/{count} 次，回城重打")
     inp.click("battle_return")
     vision.wait_ready("is_quest_home")
-    return rows[0]
 
 
-def run_chain2_quest(goal):
+@runner(goto=False)
+def run_chain2_quest(row):
     """Rank quest 使用2連鎖方塊: fire leader 2-chains at 古代訓練場-4, then let the lord clear the stage."""
-    row = accept_quest(goal, goto=False)
     count = int(row["count"])
     battle.goto_ancient_training_4()
     battle.change_team(1)
@@ -376,13 +428,42 @@ def run_chain2_quest(goal):
         raise RuntimeError(f"戰鬥結束但 2 連鎖只點 {fired}/{count} 次，任務未達標")
     inp.click("battle_return")
     vision.wait_ready("is_quest_home")
-    return row
 
 
-def run_until_done(goal, runner):
-    """Run runner(goal) until the quest it ran is finished, at most RUN_TRIES times; runner returns its rank_quests.csv row."""
+def run_until_done(goal, quest_runner):
+    """Run quest_runner(goal) until the quest it ran is finished, at most RUN_TRIES times; it returns its rank_quests.csv row."""
     for _ in range(RUN_TRIES):
-        if is_quest_done(runner(goal)):
+        row = quest_runner(goal)
+        open_rank_tab()
+        done = is_quest_done(row)
+        close_quest_panel()
+        if done:
             print(f"{goal} 已完成")
             return
     raise RuntimeError(f"{goal} 跑了 {RUN_TRIES} 次仍未完成")
+
+
+def run_script_quests():
+    """排名任務：每條任務只開一次任務欄（領每日/週、確認上一條、領取與放棄、接下一條並出發），直到沒有有執行器的任務"""
+    last, tries = None, collections.Counter()  # runs per title
+    while True:
+        open_rank_tab(claim_tabs=True)  # runs often finish daily/weekly quests too
+        # by title and before claiming, which removes the row (archive/019)
+        if last and is_quest_done(last):
+            print(f"{last['title']} 已完成")
+            last = None
+        # claims side completions too; claims past the daily cap wait for tomorrow's first manage_rank_quests
+        tidy_rank_list()
+        # the list's own order (finished, accepted, unaccepted; rarer first) is the run priority
+        quest = start_quest(lambda row: row["runner"])
+        if not quest:
+            break
+        tries[quest["title"]] += 1
+        if tries[quest["title"]] > RUN_TRIES:
+            raise RuntimeError(f"{quest['title']} 跑了 {RUN_TRIES} 次仍未完成")
+        try:
+            globals()[quest["runner"]].body(quest)
+        except Exception as e:
+            raise RuntimeError(f"排程停在 {quest['title']}（{quest['runner']}）") from e
+        last = quest
+    print("沒有可執行的任務")

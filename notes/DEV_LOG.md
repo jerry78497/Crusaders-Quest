@@ -73,3 +73,4 @@
 - 📦 統一捲線器座標：`ROD_POS` 改讀 `coords.json` 的 `fishing_rod`(789,401)，往左拉終點跟著改 (634,401) 保持 155 px；實機 `fish_from_town 10` 結算 10/10、綠區 99.7%、稀有魚往左拉通過（輕量改動，無 note）。BACKLOG 刪除火山關卡（與其他關卡任務同流程，不另驗）。
 - 📦 [036 城鎮首點不在載入中點下](notes/archive/036-click-until-loading.md)：總力戰點「回到城鎮」後沒等主畫面，`click_until` 在轉圈中點擊被吞，又把轉圈當成點擊生效而不重點。修法：總力戰回城等 `is_quest_home`；`click_until` 點前改 `vision.wait_ready()` 等轉圈消失。離線通過，實機待驗（BACKLOG A）。
 - 📦 學習技能大成功執行器（輕量，無 note）：新增 `misc.learn_skill`／`run_skill_quest`，從英雄頁篩 ★4＋第 3 卷軸選第一隻，勾「直到大成功」修練；英雄已有技能時多按一次確認；每輪 60 秒沒大成功就停止傳授、按確認回研究所重來。實機任務完成、強制 15 秒重試 4 輪後成功回主畫面。另：`main.py` 加 `parse_arg`，中文參數不用加引號；紅蓮每關重讀隊長、偵測點改看頭像外框。
+- 📦 [037 排名任務排程](notes/archive/037-rank-quest-scheduler.md)：`run_script_quests` 每條任務只開關一次任務欄（領每日/週 → 確認上一條 → 領取放棄 → 接下一條並出發），執行器以 csv `runner` 欄對應、`@runner(goto)` 拆單獨跑與排程入口；清單換步驟一律 `scroll_to_top`。實機 3 條（舊城、釣魚、克羅諾絲）各 1 次開欄跑到「沒有可執行的任務」；順修 `accept_daily_quests` 接取後讀錯列、女神之屋拖動後未停就比對。
