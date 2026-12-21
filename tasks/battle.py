@@ -403,6 +403,7 @@ def play_MaximumAttack():
         inp.click("MaximumAttack_UseArmy")
         inp.wait(1.0)
     inp.click("MaximumAttack_Return")
+    vision.wait_ready("is_quest_home")
 
 
 def disable_auto():

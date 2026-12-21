@@ -102,7 +102,7 @@ def click(name, dx=0):
 
 def click_until(name, *ready):
     """Click name until every ready point hits; return that frame. For town buttons, which ignore clicks for ~10 s after returning to town."""
-    wait(vision.MIN_CLICK_GAP)  # the caller may have clicked just before
+    vision.wait_ready()  # click gap + no spinner: a click lost to loading would pass the spinner check below
     for _ in range(RETRY_TRIES):
         click(name)
         try:

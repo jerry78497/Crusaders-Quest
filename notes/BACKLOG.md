@@ -35,7 +35,7 @@
 
 ## A. 隨時可做（不耗 RANK 次數）
 
-- 每日流程回城後首點改 `click_until` 未實機：靈魂要塞／紅蓮之力回城等 `is_quest_home`，JJC／總力戰結束後直接點「開始冒險」或任務圖示（跑一次 DAILY 即可驗）— `daily.py`、`battle.py:goto_next_stage` — 2026-12-20
+- 總力戰回城後打開任務面板未實機（036 已修：回城等 `is_quest_home`、`click_until` 點前等轉圈消失）：明天跑 `play_MaximumAttack` → `manage_rank_quests` 即可驗 — `battle.py:play_MaximumAttack`, `input.py:click_until` — 2026-12-21
 - [coding] `is_quest_done` 委託回城後第一次確認回 False，但任務已 30/30；之後連讀 10 次標題都正確，原因未查明（團長嗎5，`run_until_done` 會因此多跑一輪）— `rank_quest.py:is_quest_done` — 2026-12-20
 - [coding] 點方塊 QTE 未求解，目前只等逾時：題目每次不同，要讀目標組與下排 8 格顏色再搜尋點法；點錯與不點同樣是張力從頭來，解出來拉得比較快（事實與 5 題樣本見 `notes/archive/005-fishing-qte.md`）— `fishing.py:pull_the_fish` — 2026-12-20
 
