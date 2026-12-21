@@ -830,5 +830,16 @@
   "is_fishing_leave_confirm": {"x": 555, "y": 375, "target_rgb": [58, 199, 228], "tolerance": 0.95, "comment": "離開釣魚場確認框-確認鈕（藍）"},
   "is_fishing_spot": {"x": 850, "y": 58, "target_rgb": [204, 252, 255], "tolerance": 0.95, "comment": "釣魚場畫面-右上暫停鈕（淺藍；左邊裝備欄在釣魚地圖也命中，不能單用）"},
   "is_challenge_list": {"x": 198, "y": 277, "target_rgb": [16, 19, 41], "tolerance": 0.95, "comment": "挑戰畫面-第一張卡是最後的審判（卡圖暗藍；標題旁問號筆畫太細會漏判）"},
-  "is_judgment_stage3_sel": {"x": 146, "y": 296, "target_rgb": [143, 123, 45], "tolerance": 0.95, "comment": "最後的審判選關-STAGE 03 列選中（金）"}
+  "is_judgment_stage3_sel": {"x": 146, "y": 296, "target_rgb": [143, 123, 45], "tolerance": 0.95, "comment": "最後的審判選關-STAGE 03 列選中（金）"},
+  "is_hero_list": {"x": 820, "y": 445, "target_rgb": [111, 136, 58], "tolerance": 0.95, "comment": "英雄清單（隊伍編制 暗綠鈕；英雄情報裡是亮綠）"},
+  "is_hero_filter_menu": {"x": 150, "y": 100, "target_rgb": [46, 46, 39], "tolerance": 0.95, "comment": "英雄篩選選單開啟（攻擊力 鈕變暗）"},
+  "is_hero_star4_on": {"x": 474, "y": 110, "target_rgb": [254, 181, 85], "tolerance": 0.95, "comment": "英雄篩選-★4已選（橘）"},
+  "is_hero_scroll3_on": {"x": 534, "y": 192, "target_rgb": [254, 180, 84], "tolerance": 0.95, "comment": "英雄篩選-第 3 個卷軸已選（橘）"},
+  "is_hero_info": {"x": 790, "y": 438, "target_rgb": [157, 218, 83], "tolerance": 0.95, "comment": "英雄情報（成長 綠鈕）"},
+  "is_skill_lab": {"x": 225, "y": 145, "target_rgb": [141, 133, 111], "tolerance": 0.95, "comment": "技能研究所（全部 分頁未選）"},
+  "is_skill_train_btn": {"x": 650, "y": 349, "target_rgb": [57, 197, 228], "tolerance": 0.95, "comment": "技能研究所-技能展開的修練鈕（藍）"},
+  "is_learn_skill_dialog": {"x": 520, "y": 420, "target_rgb": [59, 198, 226], "tolerance": 0.95, "comment": "學習技能-確認鈕（藍）"},
+  "is_learn_until_great_on": {"x": 574, "y": 366, "target_rgb": [52, 97, 12], "tolerance": 0.95, "comment": "學習技能-直到大成功連續傳授 已勾（綠勾）"},
+  "is_learn_skill_done": {"x": 790, "y": 445, "target_rgb": [59, 198, 228], "tolerance": 0.95, "comment": "完成學習技能-確認鈕（藍）"},
+  "is_skill_overwrite_dialog": {"x": 470, "y": 167, "target_rgb": [203, 63, 39], "tolerance": 0.95, "comment": "學習技能-英雄已有超凡特殊技能，仍要學新技能嗎（紅色 目前持有的特殊技能 橫條）"}
 }

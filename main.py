@@ -54,6 +54,8 @@ TASKS = {f.__name__: f for f in DAILY} | {
     "run_chapter_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_chapter_quest),
     "run_oven_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_oven_quest),
     "bake_magic_oven": misc.bake_magic_oven,
+    "run_skill_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_skill_quest),
+    "learn_skill": misc.learn_skill,
     "run_ring_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_ring_quest),
     "convert_ring_option": misc.convert_ring_option,
     "run_life_water_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_life_water_quest),
@@ -67,6 +69,14 @@ TASKS = {f.__name__: f for f in DAILY} | {
     "manage_rank_quests": rank_quest.manage_rank_quests,
     "scan_rank_quests": rank_quest.scan_rank_quests,
 }
+
+
+def parse_arg(arg):
+    """Read a CLI argument as a Python literal (50, 1.5); bare text such as a quest goal stays a string."""
+    try:
+        return ast.literal_eval(arg)
+    except (ValueError, SyntaxError):
+        return arg
 
 
 def stop():
@@ -91,7 +101,7 @@ if __name__ == "__main__":
     keyboard.add_hotkey("esc", stop)
     window.attach()
     if args:
-        TASKS[args[0]](*[ast.literal_eval(a) for a in args[1:]])
+        TASKS[args[0]](*[parse_arg(a) for a in args[1:]])
     else:
         for task in RUN:
             task()

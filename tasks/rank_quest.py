@@ -297,6 +297,13 @@ def run_oven_quest(goal):
     return row
 
 
+def run_skill_quest(goal):
+    """Rank quest 學習技能大成功: the goal arrow's skill lab makes picking a hero hard, so go through 英雄 from town."""
+    row = accept_quest(goal, goto=False)
+    misc.learn_skill()
+    return row
+
+
 def run_ring_quest(goal):
     """Rank quest 轉換戒指選項: the goal arrow opens 裝備's ring tab; convert one ring option."""
     row = accept_quest(goal)

@@ -8,6 +8,7 @@ from core import vision
 LIFE_WATER_PER_FRUIT = 10  # one 成功的果實 takes 10 生命淨水
 ALCHEMY_SCROLL_TRIES = 8  # the fruit list bottoms out after ~3 drags
 ALCHEMY_DRAG = (320, 420, 320, 180)  # x1, y1, x2, y2 over the recipe list
+LEARN_TRY_TIMEOUT = 60  # s per 直到大成功 run before stopping and learning again; one run took ~75 s (150 RANK points + 5,000 gold a try)
 
 
 def choose_fruit():
@@ -251,4 +252,50 @@ def ascend_weapon():
     inp.click("ascend_result_ok")
     vision.wait_ready("is_equip_list")
     inp.click("quest_close")  # the 裝備 X sits where the quest panel X is
+    vision.wait_ready("is_quest_home")
+
+
+def learn_skill():
+    """From town: train the first skill of the first ★4 hero (filtered) with 直到大成功 checked, then back to town."""
+    inp.click_until("hero_btn", "is_hero_list")
+    inp.click("hero_filter_menu")
+    frame = vision.wait_ready("is_hero_filter_menu")
+    # the filter may be kept from the last visit, and a second click would clear it
+    for toggle, on in (("hero_filter_star4", "is_hero_star4_on"), ("hero_filter_scroll3", "is_hero_scroll3_on")):
+        if not vision.match(frame, on):
+            inp.click(toggle)
+            frame = vision.wait_ready(on)
+    inp.click("hero_filter_menu")
+    vision.wait_ready("is_hero_list")
+    inp.click_until("hero_list_first", "is_hero_info")
+    inp.click("hero_info_skill")
+    vision.wait_ready("is_skill_lab")
+    inp.click("skill_lab_first")
+    while True:
+        vision.wait_ready("is_skill_train_btn")
+        inp.click("skill_train")
+        if not vision.match(vision.wait_ready("is_learn_skill_dialog"), "is_learn_until_great_on"):
+            inp.click("learn_until_great")
+            vision.wait_ready("is_learn_until_great_on")
+        inp.click("learn_confirm")
+        try:
+            # a hero that already has a special skill asks once more before overwriting it
+            if vision.wait_any("is_learn_skill_done", "is_skill_overwrite_dialog", timeout=LEARN_TRY_TIMEOUT) == "is_skill_overwrite_dialog":
+                inp.click("learn_confirm")  # its 確認 sits where 學習技能's does
+                vision.wait_ready("is_learn_skill_done", timeout=LEARN_TRY_TIMEOUT)
+            break
+        except TimeoutError:
+            # 大成功 is luck: restart a long run, so a stuck screen still shows up as an error
+            print(f"{LEARN_TRY_TIMEOUT} 秒沒有大成功，停止傳授再學一次")
+            inp.click("learn_stop")
+            # the stopped result has the same 確認 as a 大成功; 重新嘗試 there would only try once
+            vision.wait_ready("is_learn_skill_done")
+            inp.click("learn_done_confirm")
+    inp.click("learn_done_confirm")
+    vision.wait_ready("is_skill_lab")
+    inp.click("skill_lab_close")
+    vision.wait_ready("is_hero_info")
+    inp.click("quest_close")  # the hero info and hero list X sit where the quest panel X is
+    vision.wait_ready("is_hero_list")
+    inp.click("quest_close")
     vision.wait_ready("is_quest_home")

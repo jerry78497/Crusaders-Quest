@@ -858,5 +858,70 @@
     "x": 330,
     "y": 295,
     "comment": "最後的審判-STAGE 03 雄偉的皇室"
+  },
+  "hero_btn": {
+    "x": 648,
+    "y": 429,
+    "comment": "主畫面-英雄"
+  },
+  "hero_filter_menu": {
+    "x": 164,
+    "y": 435,
+    "comment": "英雄清單-左下排序篩選鈕（開關篩選選單）"
+  },
+  "hero_filter_star4": {
+    "x": 460,
+    "y": 119,
+    "comment": "英雄篩選-★4"
+  },
+  "hero_filter_scroll3": {
+    "x": 516,
+    "y": 202,
+    "comment": "英雄篩選-第 3 個卷軸（低星可修練技能的英雄）"
+  },
+  "hero_list_first": {
+    "x": 156,
+    "y": 184,
+    "comment": "英雄清單-第一隻英雄"
+  },
+  "hero_info_skill": {
+    "x": 462,
+    "y": 432,
+    "comment": "英雄情報-中間的技能鈕"
+  },
+  "skill_lab_first": {
+    "x": 515,
+    "y": 218,
+    "comment": "技能研究所-第一個技能"
+  },
+  "skill_train": {
+    "x": 674,
+    "y": 349,
+    "comment": "技能研究所-展開技能的修練鈕"
+  },
+  "learn_until_great": {
+    "x": 574,
+    "y": 366,
+    "comment": "學習技能-直到大成功連續傳授 勾選框"
+  },
+  "learn_confirm": {
+    "x": 560,
+    "y": 429,
+    "comment": "學習技能-確認"
+  },
+  "learn_done_confirm": {
+    "x": 771,
+    "y": 438,
+    "comment": "完成學習技能-確認"
+  },
+  "learn_stop": {
+    "x": 753,
+    "y": 415,
+    "comment": "傳授中-停止傳授"
+  },
+  "skill_lab_close": {
+    "x": 745,
+    "y": 96,
+    "comment": "技能研究所-X"
   }
 }
