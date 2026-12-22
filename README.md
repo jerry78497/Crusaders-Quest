@@ -173,7 +173,8 @@ data/          座標與取色資料（座標皆為 Vysor client area 相對座�
   screens/       離線驗證用的存檔截圖
 tools/         開發工具：snap（存截圖）、probe（列出命中的點）、show（標位置不點擊）、trace（錄手動點擊）
 notes/         開發筆記，入口是 DEV_LOG.md
-runs/          錄影與實跑輸出（git 忽略）
+runs/          錄影與實跑輸出（git 忽略）；整理規則見 `notes/DEV_WORKFLOW.md` §錄影與截圖整理
+  quest_dialogs/ 讀不出的任務對話框截圖（unknown_quest-*），標題 OCR 閾值的離線回歸樣本
 ```
 
 資料流：`tasks/` 呼叫 `vision.see(點名)` 判斷畫面，再用 `inp.click(座標名)` 點擊。新增畫面判斷的做法是「`tools.snap` 存截圖 → 標點寫進 `data/points.json` → `tools.probe` 離線驗證」。

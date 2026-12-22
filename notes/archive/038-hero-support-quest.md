@@ -19,7 +19,7 @@ Status: done
 - 執行器 `rank_quest.run_hero_support_quest`（goto=False，從主畫面走）；csv 補 runner。
 - 不在範圍：「追加支援獎勵」按鈕（使用者：不管它）。
 
-錄影：`runs/trace-20261222-212227`（使用者手動，未接任務）。
+錄影：`runs/038-hero-support`（使用者手動，未接任務）。
 
 ### 畫面事實
 

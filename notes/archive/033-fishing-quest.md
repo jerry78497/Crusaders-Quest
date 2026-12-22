@@ -16,7 +16,7 @@ Status: done（2026-12-20）
 - `run_fishing_quest(goal)`：`accept_quest(goal, goto=False)` → `fish_from_town(count)`。
 - `fish_from_town`：開始冒險 → 釣魚 → 入場 → `fishing(count)` → 暫停 → 離開 → 確認 → 城鎮。
 
-## 已知事實：錄影 `runs/trace-20261220-183559`
+## 已知事實：錄影 `runs/033-fishing`
 - 釣魚地圖記住上次選的釣魚場（南海），直接按「入場」即可。
 - `is_waiting_fishing`（左邊裝備欄）在釣魚地圖也命中，要搭配 `is_fishing_spot`（右上暫停鈕）。
 - 暫停 → 離開 → 確認後直接回城鎮主畫面，載入超過 `RETRY_AFTER`。

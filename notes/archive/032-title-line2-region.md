@@ -31,7 +31,7 @@ BACKLOG A 區：「我問你，你就是我的團長嗎?5」第二行的 5 原�
 | 1 ✅ | `quest_title_line2` y 98 → 94（h 18 不變） | `data/regions.json` | — | L | 離線：`data/screens` + `runs` 55 張比新舊；實機 `scan_rank_quests` | 團長嗎5 認得，其餘不變 |
 
 ## 結果
-- 離線：55 張截圖只有 4 張變了，全是團長嗎5（unknown → 團長嗎5，含 `runs/unknown_quest-20261220-171831.png`）；其餘 23 張已認得的對話框不變，含團長嗎4。
+- 離線：55 張截圖只有 4 張變了，全是團長嗎5（unknown → 團長嗎5，含 `runs/quest_dialogs/unknown_quest-20261220-171831.png`）；其餘 23 張已認得的對話框不變，含團長嗎4。
 - 實機：`scan_rank_quests` 10 條全認得，含團長嗎5，沒有新的 unknown 截圖。
 - 023 的 30 張樣本沒有整組保存；本輪用現存的 27 張對話框回歸。
 
