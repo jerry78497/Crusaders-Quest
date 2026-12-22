@@ -20,6 +20,8 @@ GODDESS_EXTRA_USES = 3
 LORD_USES_PER_RUN = 2  # 最後的審判 STAGE 03 auto battle fires the lord about twice a run (user)
 CHAIN2_TARGET_FACTOR = 1.3  # only leader pairs are counted and teammates add more; ×2 (31 counted) finished at 0:27 of a 1:27 hold
 KEYS_PER_TRAINING_RUN = 5  # 古代訓練場 costs 5 dungeon keys a run (user)
+MEAT_PER_JUDGMENT_RUN = 30  # 最後的審判 STAGE 03 costs 30 meat a run (user)
+FRIEND_SLOTS = 5  # a friend hero used within the last few hours cannot join again: try the first row in turn (user)
 RUN_TRIES = 3  # reruns when the game counted fewer uses than the runner, or the boss died before the goddess count (user)
 GODDESS_TEMPLATES = {  # 任務目標 → data/img/goddess_<name>.png
     "使用女神亞努特": "anut",
@@ -362,6 +364,12 @@ def run_life_water_quest(row):
 
 
 @runner(goto=False)
+def run_alchemy_quest(row):
+    """Rank quest 煉金術工房合成: craft one 成功的果實 per count from town, the same flow as 使用生命淨水."""
+    misc.craft_success_fruit(int(row["count"]))
+
+
+@runner(goto=False)
 def run_fishing_quest(row):
     """Rank quest 捕魚: catch the required fish from town; the goal arrow is not needed."""
     fishing.fish_from_town(int(row["count"]))
@@ -379,6 +387,47 @@ def run_booster_quest(row):
     """Rank quest 使用加速器: delegate 最後的審判 STAGE 03 with 使用推助器 on, one run per use."""
     battle.goto_judgment_stage3()
     battle.delegate_battle(int(row["count"]), booster=True)
+
+
+@runner(goto=False)
+def run_meat_quest(row):
+    """Rank quest 使用肉: delegate 最後的審判 STAGE 03 until the meat spent covers the goal."""
+    battle.goto_judgment_stage3()
+    battle.delegate_battle(math.ceil(int(row["count"]) / MEAT_PER_JUDGMENT_RUN))
+
+
+@runner(goto=False)
+def run_hero_support_quest(row):
+    """Rank quest 派遣進化英雄支援領主: send support heroes to the lord from town; the goal arrow is not needed."""
+    misc.support_lord_heroes(int(row["count"]))
+
+
+@runner(goto=False)
+def run_friend_hero_quest(row):
+    """Rank quest 使用好友的英雄: clear the 1-meat chapter stage once with a friend hero in place of member 1, on Auto."""
+    inp.click_until("adventure", "is_adventure_portal")
+    inp.click("adventure_portal_adventure")
+    battle.goto_cheapest_chapter_stage()
+    battle.prepare_stage()
+    battle.change_team(2)
+    inp.click("prepare_member1")
+    vision.wait_ready("is_prepare_member1_empty")
+    inp.click_until("prepare_friend_tab", "is_friend_tab_sel")  # a first tap here was lost once (2026-12-22)
+    # 開始 greys out with a member missing and turns blue again once a friend joins
+    for i in range(1, FRIEND_SLOTS + 1):
+        inp.click(f"friend_slot{i}")
+        inp.wait(vision.MIN_CLICK_GAP)
+        if vision.see("is_blue_ready_btn"):
+            break
+    else:
+        raise RuntimeError(f"好友第一排 {FRIEND_SLOTS} 格都加不進隊伍（可能都在冷卻）")
+    inp.click("battle_start")
+    battle.wait_until_battle_start()
+    battle.set_auto(True)
+    # not wait_until_battle_end: its 委託 確認 check also hits STAGE CLEAR's 重新
+    vision.wait_any("is_blue_next_stage_btn", "is_red_next_stage_btn", "is_gray_next_stage_btn")
+    inp.click("battle_return")
+    vision.wait_ready("is_quest_home")
 
 
 @runner(goto=False)
@@ -404,7 +453,7 @@ def run_goddess_quest(row):
     battle.select_goddess(goddess)
     battle.check_battle_ready()
     battle.wait_until_battle_start()
-    battle.disable_auto()
+    battle.set_auto(False)
     used = battle.chain3_battle("green", count + GODDESS_EXTRA_USES, battle.AUTO_LAYOUT_DX)  # leader 九尾狐 is green
     battle.wait_until_battle_end()
     if used < count:  # the boss died early (some goddesses deal damage): run_until_done fights again, progress adds up
@@ -421,7 +470,7 @@ def run_chain2_quest(row):
     battle.change_team(1)
     battle.check_battle_ready()
     battle.wait_until_battle_start()
-    battle.disable_auto()
+    battle.set_auto(False)
     fired = battle.chain2_battle("green", math.ceil(count * CHAIN2_TARGET_FACTOR), battle.AUTO_LAYOUT_DX)  # leader 九尾狐 is green
     battle.wait_until_battle_end()
     if fired < count:

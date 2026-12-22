@@ -9,6 +9,7 @@ LIFE_WATER_PER_FRUIT = 10  # one 成功的果實 takes 10 生命淨水
 ALCHEMY_SCROLL_TRIES = 8  # the fruit list bottoms out after ~3 drags
 ALCHEMY_DRAG = (320, 420, 320, 180)  # x1, y1, x2, y2 over the recipe list
 LEARN_TRY_TIMEOUT = 60  # s per 直到大成功 run before stopping and learning again; one run took ~75 s (150 RANK points + 5,000 gold a try)
+SUPPORT_SLOTS = 5  # only the first row of the 英雄支援 list is registered (user: pick from the left of row 1)
 
 
 def choose_fruit():
@@ -298,4 +299,41 @@ def learn_skill():
     inp.click("quest_close")  # the hero info and hero list X sit where the quest panel X is
     vision.wait_ready("is_hero_list")
     inp.click("quest_close")
+    vision.wait_ready("is_quest_home")
+
+
+def support_lord_heroes(count):
+    """From town: send the first `count` 進化英雄 (★4 filter) to 領主支援, then back to town."""
+    if count > SUPPORT_SLOTS:
+        raise RuntimeError(f"支援英雄要 {count} 隻，只登記了第一排 {SUPPORT_SLOTS} 格")
+    inp.click_until("home_lord", "is_lord_panel")
+    inp.click("lord_support")
+    # an unclaimed 追加支援獎勵 stalled the run at the filter menu (user: claim it first)
+    if vision.match(vision.wait_ready("is_hero_support_panel"), "is_support_reward_on"):
+        inp.click("support_reward")
+        vision.wait_ready("is_support_reward_popup")
+        inp.click("support_reward_ok")
+        vision.wait_ready("is_hero_support_panel")
+    inp.click("support_filter_menu")
+    # filters stay as last left and stack: 進化英雄 are the ★4 filter alone (user); a blind click can toggle one off
+    frame = vision.wait_ready("is_support_filter_menu")
+    if vision.match(frame, "is_support_filter_on"):
+        inp.click("support_filter_hero")
+        vision.wait_ready("is_support_filter_hero_off")
+    if not vision.match(frame, "is_support_filter_star4_on"):
+        inp.click("support_filter_star4")
+        vision.wait_ready("is_support_filter_star4_on")
+    inp.click("support_slot1")  # with the menu open, a hero click only closes the menu
+    vision.wait_ready("is_support_filter_closed")
+    for i in range(1, count + 1):
+        inp.click(f"support_slot{i}")
+        vision.wait_ready(f"is_support_slot{i}_sel")
+    inp.click("support_decide")
+    vision.wait_ready("is_support_confirm_dialog")
+    inp.click("support_confirm_ok")
+    vision.wait_ready("is_support_anim")
+    inp.click_until("support_anim_skip", "is_hero_support_panel")
+    inp.click("support_close")
+    vision.wait_ready("is_lord_panel")
+    inp.click("lord_close")
     vision.wait_ready("is_quest_home")

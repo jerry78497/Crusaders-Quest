@@ -660,15 +660,15 @@
     "comment": "完成任務對話框（結束鈕）"
   },
   "is_rank_accept_dialog": {
-    "x": 770,
-    "y": 432,
+    "x": 767,
+    "y": 445,
     "target_rgb": [
-      97,
-      177,
-      190
+      238,
+      250,
+      252
     ],
     "tolerance": 0.95,
-    "comment": "接取對話框（接受鈕）"
+    "comment": "接取對話框（接受的「受」字白筆畫；按鈕底色與領取的結束相同，舊點落在字緣會被誤判成結束）"
   },
   "is_rank_first_done": {
     "x": 755,
@@ -794,7 +794,7 @@
   "is_delegate_result": {"x": 425, "y": 91, "target_rgb": [178, 149, 52], "tolerance": 0.95, "comment": "委託戰鬥結果視窗（標題金字）"},
   "is_adventure_menu": {"x": 89, "y": 71, "target_rgb": [189, 186, 174], "tolerance": 0.95, "comment": "冒險畫面（標題「冒險」白字）"},
   "is_chapter_list": {"x": 57, "y": 55, "target_rgb": [222, 227, 217], "tolerance": 0.95, "comment": "章節清單畫面（標題「章節」白字）"},
-  "is_chapter_list_top": {"x": 706, "y": 107, "target_rgb": [164, 171, 140], "tolerance": 0.95, "comment": "章節清單捲到頂（靈魂石大紀事 標題花紋）"},
+  "is_chapter_list_top": {"x": 590, "y": 118, "target_rgb": [54, 48, 42], "tolerance": 0.95, "comment": "章節清單捲到頂（靈魂石大紀事 標題框左上暗底；舊點取在花紋上，2026-12-22 實測只剩 0.89）"},
   "is_forest_tab_sel": {"x": 195, "y": 109, "target_rgb": [245, 239, 216], "tolerance": 0.95, "comment": "使徒的復活-森林分頁選中"},
   "is_bakery_free": {"x": 490, "y": 279, "target_rgb": [233, 188, 78], "tolerance": 0.95, "comment": "烘焙坊-神奇火爐 FREE 黃字（用完變灰）"},
   "is_bakery": {"x": 560, "y": 318, "target_rgb": [240, 235, 217], "tolerance": 0.95, "comment": "烘焙坊畫面（超大型火爐 白字）"},
@@ -843,5 +843,23 @@
   "is_learn_skill_dialog": {"x": 520, "y": 420, "target_rgb": [59, 198, 226], "tolerance": 0.95, "comment": "學習技能-確認鈕（藍）"},
   "is_learn_until_great_on": {"x": 574, "y": 366, "target_rgb": [52, 97, 12], "tolerance": 0.95, "comment": "學習技能-直到大成功連續傳授 已勾（綠勾）"},
   "is_learn_skill_done": {"x": 790, "y": 445, "target_rgb": [59, 198, 228], "tolerance": 0.95, "comment": "完成學習技能-確認鈕（藍）"},
-  "is_skill_overwrite_dialog": {"x": 470, "y": 167, "target_rgb": [203, 63, 39], "tolerance": 0.95, "comment": "學習技能-英雄已有超凡特殊技能，仍要學新技能嗎（紅色 目前持有的特殊技能 橫條）"}
+  "is_skill_overwrite_dialog": {"x": 470, "y": 167, "target_rgb": [203, 63, 39], "tolerance": 0.95, "comment": "學習技能-英雄已有超凡特殊技能，仍要學新技能嗎（紅色 目前持有的特殊技能 橫條）"},
+  "is_lord_panel": {"x": 186, "y": 70, "target_rgb": [167, 158, 140], "tolerance": 0.95, "comment": "領主頁（標題列左側底色；英雄支援頁同位置較暗）"},
+  "is_hero_support_panel": {"x": 186, "y": 70, "target_rgb": [65, 57, 39], "tolerance": 0.95, "comment": "英雄支援頁（標題列左側底色）"},
+  "is_support_filter_menu": {"x": 225, "y": 257, "target_rgb": [254, 180, 81], "tolerance": 0.95, "comment": "英雄支援-排序篩選面板開著（友好度橘鈕）"},
+  "is_support_filter_closed": {"x": 225, "y": 257, "target_rgb": [172, 144, 115], "tolerance": 0.95, "comment": "英雄支援-篩選面板已關（同位置露出背景）"},
+  "is_support_filter_on": {"x": 366, "y": 400, "target_rgb": [115, 161, 61], "tolerance": 0.95, "comment": "英雄支援-篩選「支援英雄」亮（綠）；要關掉，否則與★4疊加"},
+  "is_support_confirm_dialog": {"x": 520, "y": 425, "target_rgb": [60, 199, 230], "tolerance": 0.95, "comment": "英雄支援-確定支援對話框（確認鈕藍）"},
+  "is_support_anim": {"x": 40, "y": 250, "target_rgb": [0, 0, 0], "tolerance": 0.95, "comment": "英雄支援-送出後的過場動畫（左側黑邊）"},
+  "is_support_slot1_sel": {"x": 430, "y": 215, "target_rgb": [176, 105, 16], "tolerance": 0.95, "comment": "英雄支援-第一排第1格已選（橘框）"},
+  "is_support_slot2_sel": {"x": 498, "y": 215, "target_rgb": [176, 105, 16], "tolerance": 0.95, "comment": "英雄支援-第一排第2格已選（橘框）"},
+  "is_support_slot3_sel": {"x": 566, "y": 215, "target_rgb": [176, 105, 16], "tolerance": 0.95, "comment": "英雄支援-第一排第3格已選（橘框）"},
+  "is_support_slot4_sel": {"x": 634, "y": 215, "target_rgb": [176, 105, 16], "tolerance": 0.95, "comment": "英雄支援-第一排第4格已選（橘框）"},
+  "is_support_slot5_sel": {"x": 702, "y": 215, "target_rgb": [176, 105, 16], "tolerance": 0.95, "comment": "英雄支援-第一排第5格已選（橘框）"},
+  "is_support_reward_on": {"x": 270, "y": 337, "target_rgb": [69, 194, 220], "tolerance": 0.95, "comment": "英雄支援-追加支援獎勵可領（藍；領完變灰）"},
+  "is_support_reward_popup": {"x": 740, "y": 430, "target_rgb": [60, 198, 229], "tolerance": 0.95, "comment": "英雄支援-獲得獎勵視窗（確認鈕藍）"},
+  "is_support_filter_hero_off": {"x": 366, "y": 400, "target_rgb": [84, 72, 58], "tolerance": 0.95, "comment": "英雄支援-篩選「支援英雄」暗（關）"},
+  "is_support_filter_star4_on": {"x": 302, "y": 374, "target_rgb": [118, 162, 62], "tolerance": 0.95, "comment": "英雄支援-篩選★4亮（綠）＝進化英雄；狀態會保留到下次"},
+  "is_prepare_member1_empty": {"x": 225, "y": 150, "target_rgb": [48, 35, 30], "tolerance": 0.95, "comment": "戰鬥準備-隊伍第1格空（點頭像拿掉隊員後的剪影）"},
+  "is_friend_tab_sel": {"x": 700, "y": 212, "target_rgb": [213, 193, 156], "tolerance": 0.95, "comment": "戰鬥準備-好友分頁選中（亮米色）"}
 }

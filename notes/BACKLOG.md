@@ -36,9 +36,9 @@
 ## A. 隨時可做（不耗 RANK 次數）
 
 - [coding] `wait_until_battle_start` 單點判讀，曾在關卡標題卡提早 5 秒放行，逾時也不 raise；目前靠 `AUTO_SHOW_TIMEOUT` 拉長到 20 秒擋住。根治：連續兩次命中才算開戰、逾時 raise，再把 Auto 逾時改回 5 秒（影響所有日常戰鬥，要實機重驗）— `battle.py:wait_until_battle_start` — 2026-12-21
+- [coding] `wait_until_battle_end` 結尾看到 `is_delegated_battle_ok` 就點，但該點在 STAGE CLEAR 也命中「重新」，可能多打一場（2026-12-22 章節關卡點到 (484,425) 未觸發）；`run_goddess_quest`、`run_chain2_quest`、`play_*` 都經過它 — `battle.py:wait_until_battle_end` — 2026-12-22
 - [架構] `battle.py` 614 行超過 600 上限：可依職責拆出「方塊／量表判讀」（read_blocks、pick_target、touch_shown、read_gauges）與「關卡導航＋委託」（goto_*、change_team、select_goddess、delegate_*），先討論再拆 — `tasks/battle.py` — 2026-12-21
 
-- 總力戰回城後打開任務面板未實機（036 已修：回城等 `is_quest_home`、`click_until` 點前等轉圈消失）：明天跑 `play_MaximumAttack` → `manage_rank_quests` 即可驗 — `battle.py:play_MaximumAttack`, `input.py:click_until` — 2026-12-21
 - [coding] 選女神改點固定位置、不做模板辨識：選隊伍後預設女神賽拉排第一，其餘照固定順序排（使用者）；目前靠模板＋捲動，曾因捲動未停而找不到克羅諾絲 — `battle.py:select_goddess` — 2026-12-22
 - [coding] 接取被拒（任務欄滿）時 `accept_daily_quests` 會一直重走、重點同一列，沒有確認接取生效 — `rank_quest.py:accept_daily_quests` — 2026-12-22
 - [coding] goto 型任務接取當下就已完成時，`start_quest` 重找會跳過它回 None，排程誤以為沒有任務而結束 — `rank_quest.py:start_quest` — 2026-12-22
@@ -47,12 +47,14 @@
 
 ## B. 等任務（清單出現該任務時順便做）
 
+- 使用肉（不要餓肚子）：`run_meat_quest` 委託最後的審判 STAGE 03 ⌈數量÷30⌉ 場未實機（2026-12-22 被 daily 順手完成）— `rank_quest.py:run_meat_quest` — 2026-12-22
+- 煉金術工房合成（進行煉金術）：`run_alchemy_quest` 合成數量次成功的果實未實機 — `rank_quest.py:run_alchemy_quest` — 2026-12-22
+- 派遣進化英雄支援領主：接任務後 `run_hero_support_quest` 送出 ★4 英雄、任務計數未實機（流程已分段實機）— `misc.py:support_lord_heroes` — 2026-12-22
 
 ## C. 等狀態（遊戲出現該狀態時順便做）
 
 - 果實超過 300：`prepare_stage` → `sell_fruits` 正常賣出未實機 — `battle.py:prepare_stage`, `inventory.py` — 2026-12-20
 - 已完成組裡有讀成 unknown 的列：`is_quest_done` 重讀與 raise 未實機（離線已驗）— `rank_quest.py:is_quest_done` — 2026-12-20
-- 清單有未接取、已登記的 done_by_daily 任務（且在捲動後的列）：`accept_daily_quests` 每接一條從頂端重走未實機 — `rank_quest.py:accept_daily_quests` — 2026-12-22
 - 非加倍日：`is_rank_event`（排名分頁上方 EVENT 黃字）應不命中，未實機（加倍日 2026-12-21 已驗命中）— `points.json:is_rank_event` — 2026-12-21
 - 釣魚中跳即興問答：`detect_cast_rod` 跳小窗提醒未實機 — `fishing.py:detect_cast_rod` — 2026-12-20
 

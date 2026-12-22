@@ -162,7 +162,7 @@ tasks/         遊戲流程
   daily.py       每日流程：領獎、果樹園、各模式的進場步驟
   fishing.py     釣魚
   inventory.py   倉庫整理：持有上限時賣果實
-  misc.py        其他小任務（bingo、復活戒指、武器改造、神奇火爐、戒指轉換、合成成功的果實、武器超凡化）
+  misc.py        其他小任務（bingo、復活戒指、武器改造、神奇火爐、戒指轉換、合成成功的果實、武器超凡化、領主英雄支援）
   rank_quest.py  排名任務：完成已完成任務、放棄無框任務、OCR 讀任務對話框查表、接取並執行任務
 data/          座標與取色資料（座標皆為 Vysor client area 相對座標）
   coords.json    點擊位置

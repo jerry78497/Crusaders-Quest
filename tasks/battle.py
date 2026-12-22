@@ -440,8 +440,8 @@ def play_MaximumAttack():
     vision.wait_ready("is_quest_home")
 
 
-def disable_auto():
-    """Call once the battle starts: if Auto is on (green), tap it off and confirm it turns brown."""
+def set_auto(on):
+    """Call once the battle starts: tap Auto if it is not already on/off as asked, and confirm it switched."""
     deadline = time.monotonic() + AUTO_SHOW_TIMEOUT
     last = None
     while True:
@@ -455,17 +455,18 @@ def disable_auto():
             path = inp.save_frame("auto_unknown", frame)
             raise RuntimeError(f"{AUTO_SHOW_TIMEOUT} 秒內看不到 Auto 開或關，畫面存到 {path}")
         inp.wait(0.2)
-    if state == "is_auto_off":
-        print("Auto 已關閉")
+    wanted, label = ("is_auto_on", "開啟") if on else ("is_auto_off", "關閉")
+    if state == wanted:
+        print(f"Auto 已{label}")
         return
     inp.click("battle_auto")
     deadline = time.monotonic() + AUTO_TOGGLE_TIMEOUT
     while time.monotonic() < deadline:
         inp.wait(0.3)
-        if vision.see("is_auto_off"):
-            print("Auto 已關閉")
+        if vision.see(wanted):
+            print(f"Auto 已{label}")
             return
-    raise RuntimeError(f"點了 Auto 但 {AUTO_TOGGLE_TIMEOUT} 秒內沒變成棕色（關閉）")
+    raise RuntimeError(f"點了 Auto 但 {AUTO_TOGGLE_TIMEOUT} 秒內沒有{label}")
 
 
 def goto_ancient_training_4():
@@ -569,7 +570,8 @@ def goto_judgment_stage3():
 def prepare_stage():
     """Stage select: press 準備; if an item is over its cap, sell fruits and press again."""
     inp.click("stage_prepare")
-    if vision.wait_any("is_battle_prepare", "is_item_full_popup") == "is_battle_prepare":
+    # not is_battle_prepare: 委託戰鬥 greys out while the remembered team has an empty slot (a friend left after the last run)
+    if vision.wait_any("is_prepare_vs", "is_item_full_popup") == "is_prepare_vs":
         return
     # todo: only fruit is handled → read the item name on the popup when another storage fills
     inp.click("item_full_goto")
@@ -578,7 +580,7 @@ def prepare_stage():
     inp.click("item_full_ok")
     vision.wait_ready("is_stage_boss_header", "is_stage_list_btn")
     inp.click("stage_prepare")
-    vision.wait_ready("is_battle_prepare")
+    vision.wait_ready("is_prepare_vs")
 
 
 def delegate_battle(count, booster=False):
