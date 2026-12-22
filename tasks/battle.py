@@ -42,11 +42,18 @@ def check_battle_ready():
 
 
 def wait_until_battle_start():
-    count = 0
-    while not vision.see("is_battle_start") and count < 20:
-        print("等待戰鬥開始: ", count, "秒", end='\r')
-        inp.wait(1.0)
-        count += 1
+    """Wait until the pause button shows on two reads in a row; raise (screen saved) after BATTLE_START_TIMEOUT."""
+    deadline = time.monotonic() + BATTLE_START_TIMEOUT
+    hits = 0
+    while True:
+        frame = vision.grab()
+        hits = hits + 1 if vision.match(frame, "is_battle_start") else 0
+        if hits == 2:  # a single read once passed on the stage title card
+            return
+        if not hits and time.monotonic() > deadline:
+            path = inp.save_frame("battle_start_unknown", frame)
+            raise RuntimeError(f"{BATTLE_START_TIMEOUT} 秒內沒看到戰鬥開始（右上暫停鈕），畫面存到 {path}")
+        inp.wait(BATTLE_START_POLL)
 
 
 def auto_battle():
@@ -99,6 +106,8 @@ GODDESS_USED_TIMEOUT = 1.0  # a used goddess drops TOUCH within ~0.5 s; late gam
 GODDESS_RETRY_GAP = 2.0
 # the skill bar may still be sliding in; wait_until_battle_start also passed once 5 s early, on the stage title card
 AUTO_SHOW_TIMEOUT = 20.0
+BATTLE_START_TIMEOUT = 30.0  # the old 20 × 1 s loop went on silently when it ran out; keep margin over it
+BATTLE_START_POLL = 0.5
 AUTO_TOGGLE_TIMEOUT = 3.0  # Auto turns brown well within this after a tap
 GODDESS_LIST_X = 240  # x of the drag that scrolls the 女神之屋 list (inside the left column; 288 is the gap between columns)
 GODDESS_SCROLL = (270, 450)  # y of a 180 px drag; the list scrolls at most 165 px

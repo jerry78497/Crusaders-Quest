@@ -35,7 +35,7 @@
 
 ## A. 隨時可做（不耗 RANK 次數）
 
-- [coding] `wait_until_battle_start` 單點判讀，曾在關卡標題卡提早 5 秒放行，逾時也不 raise；目前靠 `AUTO_SHOW_TIMEOUT` 拉長到 20 秒擋住。根治：連續兩次命中才算開戰、逾時 raise，再把 Auto 逾時改回 5 秒（影響所有日常戰鬥，要實機重驗）— `battle.py:wait_until_battle_start` — 2026-12-21
+- [coding] `is_battle_start` 曾在關卡標題卡命中、提早 5 秒放行：門檻 0.85 偏寬（存檔截圖戰鬥中 ≥0.94、非戰鬥最高 0.86），但沒有標題卡截圖。已改連續兩次命中（間隔 0.5 秒）＋30 秒逾時 raise（未實機，影響所有日常戰鬥）；標題卡停超過 0.5 秒仍擋不住。下一步：`tools.snap` 存一張標題卡，再決定提高門檻或換點，之後把 `AUTO_SHOW_TIMEOUT` 改回 5 秒 — `battle.py:wait_until_battle_start`, `points.json:is_battle_start` — 2026-12-23
 - [架構] 連鎖打法統整：`chain1_battle`、`chain2_battle`、`chain3_battle`（女神任務、使用女神技能、3 連鎖任務都走它）各寫一套，特殊技能（圓形方塊）還沒有打法；整理成同一套「點哪種、點幾次、怎麼數」的邏輯，再對應 1/2/3 連鎖、特殊技能、女神各任務，與下一條 battle.py 拆檔一起做 — `battle.py:chain*_battle`, `rank_quest.py:run_goddess_quest/run_chain2_quest` — 2026-12-23
 - [架構] `battle.py` 610 行超過 600 上限：可依職責拆出「方塊／量表判讀」（read_blocks、pick_target、touch_shown、read_gauges）與「關卡導航＋委託」（goto_*、change_team、select_goddess、delegate_*），先討論再拆 — `tasks/battle.py` — 2026-12-21
 
