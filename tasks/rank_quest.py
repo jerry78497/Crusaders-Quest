@@ -236,11 +236,18 @@ def scan_rank_quests():
 
 def accept_daily_quests():
     """接取 DAILY 會順手完成的排名任務（done_by_daily）"""
+    tried = set()
+
     def accept_row(y):
         dialog, row = open_row(y)
         if dialog != "is_rank_accept_dialog" or not row or row["handling"] != "done_by_daily":
             close_dialog()
             return False
+        if row["title"] in tried:  # still unaccepted after 接受: try each title once, or the loop never ends
+            print(f"接取 {row['title']} 沒有生效（任務欄可能滿了）")
+            close_dialog()
+            return False
+        tried.add(row["title"])
         inp.click("rank_accept")
         vision.wait_ready("is_quest_panel")
         print(f"accepted {row['title']}")
@@ -265,20 +272,39 @@ def start_quest(wanted, goto=None):
     else:
         close_quest_panel()
         return None
-    if goto is None:
-        goto = globals()[row["runner"]].goto
+    arrow = globals()[row["runner"]].goto if goto is None else goto
     if dialog == "is_rank_accept_dialog":
         inp.click("rank_accept")
         vision.wait_ready("is_quest_panel")
-        if goto:  # accepting closes the dialog and re-sorts the quest upward: reopen it for the arrow
-            return start_quest(lambda accepted: accepted["title"] == row["title"], goto)
-        close_quest_panel()
-    elif goto:
+        if not arrow:
+            close_quest_panel()
+            return row
+        # accepting closes the dialog and re-sorts the quest upward: reopen it for the arrow
+        dialog = reopen_row(row["title"])
+        if dialog == "is_rank_accept_dialog":
+            close_dialog()
+            close_quest_panel()
+            raise RuntimeError(f"接取 {row['title']} 沒有生效（任務欄可能滿了）")
+        if dialog in FINISHED_DIALOGS:  # progress made before accepting already finished it: nothing to run
+            print(f"{row['title']} 接取時已完成")
+            close_dialog()
+            return start_quest(wanted, goto)
+    if arrow:
         inp.click("rank_goto")
     else:
         close_dialog()
         close_quest_panel()
     return row  # count comes from this row: 完成章節關卡 has two rows (3 and 9)
+
+
+def reopen_row(title):
+    """In the open rank tab: open the dialog of the quest with this title and return its dialog point name."""
+    for y in walk_rank_rows():
+        dialog, row = open_row(y)
+        if row and row["title"] == title:
+            return dialog
+        close_dialog()
+    raise RuntimeError(f"排名清單找不到剛接取的 {title}")
 
 
 def is_quest_done(quest):

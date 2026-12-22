@@ -30,3 +30,4 @@ Status: active（2026-12-23，overnight）
 
 - 步驟 1：`runs/` 全部截圖中，`is_delegated_battle_ok` 單點命中 19 張：14 張是 STAGE CLEAR「重新」或委託對話框「開始」，2 張是其他畫面，3 張是真正的委託結果。加上 `is_delegate_result` 後只剩那 3 張。`run_friend_hero_quest` 原本為了避開這個 bug 不走 `wait_until_battle_end`，這次沒改它。
 - 步驟 2：177 張存檔對話框（`runs/quest_dialogs`、`runs/015-quest-dialogs-10`、`data/screens/rank_*`、`quest_*`）前後比對，只有 2 張「使用1連鎖方塊」改變：原本誤認成 2 連鎖，現在是 unknown。OCR 會把 ★6 讀成「玄6／寓6」，但數字相同，不受影響。
+- 步驟 3：`start_quest` 接取後不再遞迴呼叫自己，改用 `reopen_row(title)` 重開同一列：還是接取鈕就 raise，已完成就接下一條。`accept_daily_quests` 每個標題只試一次。假物件測試 5 種情境通過：正常接取＋箭頭、接取被拒、接取即完成、無箭頭任務、daily 接取被拒。
