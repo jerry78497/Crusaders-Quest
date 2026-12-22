@@ -41,7 +41,6 @@
 - [架構] 連鎖打法統整：`chain1_battle`、`chain2_battle`、`chain3_battle`（女神任務、使用女神技能、3 連鎖任務都走它）各寫一套，特殊技能（圓形方塊）還沒有打法；整理成同一套「點哪種、點幾次、怎麼數」的邏輯，再對應 1/2/3 連鎖、特殊技能、女神各任務，與下一條 battle.py 拆檔一起做 — `battle.py:chain*_battle`, `rank_quest.py:run_goddess_quest/run_chain2_quest` — 2026-12-23
 - [架構] `battle.py` 614 行超過 600 上限：可依職責拆出「方塊／量表判讀」（read_blocks、pick_target、touch_shown、read_gauges）與「關卡導航＋委託」（goto_*、change_team、select_goddess、delegate_*），先討論再拆 — `tasks/battle.py` — 2026-12-21
 
-- [coding] 選女神改點固定位置、不做模板辨識：選隊伍後預設女神賽拉排第一，其餘照固定順序排（使用者）；目前靠模板＋捲動，曾因捲動未停而找不到克羅諾絲 — `battle.py:select_goddess` — 2026-12-22
 - [coding] 接取被拒（任務欄滿）時 `accept_daily_quests` 會一直重走、重點同一列，沒有確認接取生效 — `rank_quest.py:accept_daily_quests` — 2026-12-22
 - [coding] goto 型任務接取當下就已完成時，`start_quest` 重找會跳過它回 None，排程誤以為沒有任務而結束 — `rank_quest.py:start_quest` — 2026-12-22
 - [coding] `is_quest_done` 委託回城後第一次確認回 False，但任務已 30/30；之後連讀 10 次標題都正確，原因未查明（團長嗎5，`run_until_done` 會因此多跑一輪）— `rank_quest.py:is_quest_done` — 2026-12-20

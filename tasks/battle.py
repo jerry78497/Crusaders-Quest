@@ -103,8 +103,8 @@ AUTO_TOGGLE_TIMEOUT = 3.0  # Auto turns brown well within this after a tap
 GODDESS_LIST_X = 240  # x of the drag that scrolls the 女神之屋 list (inside the left column; 288 is the gap between columns)
 GODDESS_SCROLL = (270, 450)  # y of a 180 px drag; the list scrolls at most 165 px
 GODDESS_SCROLL_HOLD = 0.4  # hold before release so the list stops where the finger stops
-GODDESS_SCROLL_SETTLE = 1.5  # 0.5 s grabbed 克羅諾絲 still sliding in below the region (2026-12-22); settled it scores 0.0001
-GODDESS_CELL_DY = -22  # click the portrait above the name label
+GODDESS_SCROLL_SETTLE = 1.5  # after 0.5 s the list was still sliding (2026-12-22)
+GODDESS_TOP_SLOTS = 4  # slots 1-4 show when the 女神之屋 opens; 5-8 need the list scrolled to the bottom
 
 
 def touch_masks(bgr):
@@ -492,24 +492,18 @@ def change_team(tab, slot="first"):
     vision.wait_ready("is_prepare_vs")  # 委託 is not on every prepare screen; the 隊伍 button turns purple after a change
 
 
-def select_goddess(name):
-    """Battle prepare screen: invite goddess name (template data/img/goddess_<name>.png) in the goddess house."""
+def select_goddess(slot):
+    """Battle prepare screen: invite the goddess at 女神之屋 slot 1-8 (fixed order, see rank_quest.GODDESS_SLOTS)."""
     inp.click("battle_prepare_goddess")
     inp.wait(2.0)
 
-    # the list always opens at the top; only scroll down (finger up) when the top does not show the goddess
-    low, high = GODDESS_SCROLL
-    for scroll in (False, True):
-        if scroll:
-            inp.drag(GODDESS_LIST_X, high, GODDESS_LIST_X, low, 0.6, GODDESS_SCROLL_HOLD)
-            inp.wait(GODDESS_SCROLL_SETTLE)
-        label = vision.locate_template(vision.grab(), f"goddess_{name}", blur=True)
-        if label:
-            break
-    else:
-        raise RuntimeError(f"女神之屋找不到 {name}：模板 goddess_{name} 在列表頂端與底端都沒命中")
+    # the list opens at the top; a 180 px drag always ends at the bottom (it scrolls at most 165 px)
+    if slot > GODDESS_TOP_SLOTS:
+        low, high = GODDESS_SCROLL
+        inp.drag(GODDESS_LIST_X, high, GODDESS_LIST_X, low, 0.6, GODDESS_SCROLL_HOLD)
+        inp.wait(GODDESS_SCROLL_SETTLE)
 
-    inp.click_xy(label[0], label[1] + GODDESS_CELL_DY)
+    inp.click(f"goddess_slot_{slot}")
     inp.wait(1.0)
     inp.click("goddess_invite")
     inp.wait(1.0)

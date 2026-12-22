@@ -23,16 +23,15 @@ KEYS_PER_TRAINING_RUN = 5  # 古代訓練場 costs 5 dungeon keys a run (user)
 MEAT_PER_JUDGMENT_RUN = 30  # 最後的審判 STAGE 03 costs 30 meat a run (user)
 FRIEND_SLOTS = 5  # a friend hero used within the last few hours cannot join again: try the first row in turn (user)
 RUN_TRIES = 3  # reruns when the game counted fewer uses than the runner, or the boss died before the goddess count (user)
-GODDESS_TEMPLATES = {  # 任務目標 → data/img/goddess_<name>.png
-    "使用女神亞努特": "anut",
-    "使用女神席魯尼絲": "sylunis",
-    "使用女神克羅諾絲": "chronos",
-    # templates exist for all 8 goddesses in the 女神之屋; a new goddess quest only needs its line here
-    "使用女神阿勒芙蕾": "aubrey",
-    "使用女神賽拉": "sera",
-    "使用女神菲蕾絲蒂娜": "prestina",
-    "使用女神貝拉": "bella",
-    "使用女神迪歐奈": "dionne",
+GODDESS_SLOTS = {  # 任務目標 → 女神之屋 slot; the 九尾狐 team resets to 賽拉, so the order never changes (user)
+    "使用女神賽拉": 1,
+    "使用女神菲蕾絲蒂娜": 2,
+    "使用女神亞努特": 3,
+    "使用女神阿勒芙蕾": 4,
+    "使用女神貝拉": 5,
+    "使用女神迪歐奈": 6,
+    "使用女神克羅諾絲": 7,
+    "使用女神席魯尼絲": 8,
 }
 GOAL_MIN_RATIO = 0.6  # OCR misreads ~1 char per goal (ratio >= 0.8); an unknown goal scores far lower
 TITLE_THRESHOLD = 140  # drops the title shadow, which Tesseract fills into the strokes; 120-160 all read right
@@ -455,8 +454,8 @@ def run_goddess_quest(row):
     count = int(row["count"])
     battle.goto_ancient_training_4()
     battle.change_team(1)
-    if row["goal"] in GODDESS_TEMPLATES:  # 使用女神技能 takes any goddess: keep the team's own
-        battle.select_goddess(GODDESS_TEMPLATES[row["goal"]])
+    if row["goal"] in GODDESS_SLOTS:  # 使用女神技能 takes any goddess: keep the team's own
+        battle.select_goddess(GODDESS_SLOTS[row["goal"]])
     battle.check_battle_ready()
     battle.wait_until_battle_start()
     battle.set_auto(False)
