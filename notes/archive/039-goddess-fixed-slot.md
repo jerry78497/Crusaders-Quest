@@ -6,8 +6,8 @@ Status: done
 
 - Changed: `battle.select_goddess(slot)` 點 `coords.json` 的 `goddess_slot_1`～`8`，5–8 先拉到底；`rank_quest.GODDESS_TEMPLATES` → `GODDESS_SLOTS`（任務目標 → 格號）
 - Added: `coords.json` 8 格座標；`GODDESS_TOP_SLOTS`
-- Removed: 8 張 `data/img/goddess_<name>.png`、`regions.json` 對應 8 條、`GODDESS_CELL_DY`
-- 驗證：古代訓練場-4 準備畫面，每輪 `change_team(1)` + `select_goddess(slot)`，重開女神之屋第一格模板比對，8/8 正確（2026-12-23，順帶確認選九尾狐隊會換回賽拉）
+- Removed: 8 張 `data/img/goddess_<name>.png`、`regions.json` 對應 8 條、`GODDESS_CELL_DY`、`vision.locate_template` 的 `blur` 參數（只有選女神用）
+- 驗證：古代訓練場-4 準備畫面，每輪 `change_team(1)` + `select_goddess(slot)`，重開女神之屋第一格模板比對，8/8 正確（2026-12-23，順帶確認選九尾狐隊會換回賽拉）；使用者實機跑完整 `run_goddess_quest`，席魯尼絲3、席魯尼絲2 完成
 
 ## Why
 
