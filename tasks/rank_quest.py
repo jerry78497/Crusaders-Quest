@@ -36,6 +36,7 @@ GODDESS_TEMPLATES = {  # 任務目標 → data/img/goddess_<name>.png
 }
 GOAL_MIN_RATIO = 0.6  # OCR misreads ~1 char per goal (ratio >= 0.8); an unknown goal scores far lower
 TITLE_THRESHOLD = 140  # drops the title shadow, which Tesseract fills into the strokes; 120-160 all read right
+TITLE_THRESHOLDS = (TITLE_THRESHOLD, 120)  # 140 drops the 1 of 與女神同行 1, 120 keeps it
 ROW_PITCH = 62  # px between rank list rows
 ROW_Y = [210 + i * ROW_PITCH for i in range(4)]  # click y of the 4 visible rows; the 5th is clipped
 LAST_ROW_Y = ROW_Y[3] + ROW_PITCH // 2  # lowest clickable row centre; the list is cut off at y ~450
@@ -149,7 +150,11 @@ def title_number(title):
 
 def read_title_number(frame):
     """Trailing number of the dialog title's first line, "" if none."""
-    return title_number(vision.read_text(frame, "quest_title", threshold=TITLE_THRESHOLD))
+    for threshold in TITLE_THRESHOLDS:
+        number = title_number(vision.read_text(frame, "quest_title", threshold=threshold))
+        if number:
+            return number
+    return ""
 
 
 def read_quest_detail(frame):
@@ -446,11 +451,12 @@ def run_shard_quest(row):
 
 @runner(goto=False)
 def run_goddess_quest(row):
-    """Rank quest 使用女神○○: use the goddess enough times at 古代訓練場-4, then let the lord clear the stage."""
-    count, goddess = int(row["count"]), GODDESS_TEMPLATES[row["goal"]]
+    """Rank quest 使用女神○○ / 使用女神技能: use a goddess enough times at 古代訓練場-4, then let the lord clear the stage."""
+    count = int(row["count"])
     battle.goto_ancient_training_4()
     battle.change_team(1)
-    battle.select_goddess(goddess)
+    if row["goal"] in GODDESS_TEMPLATES:  # 使用女神技能 takes any goddess: keep the team's own
+        battle.select_goddess(GODDESS_TEMPLATES[row["goal"]])
     battle.check_battle_ready()
     battle.wait_until_battle_start()
     battle.set_auto(False)
