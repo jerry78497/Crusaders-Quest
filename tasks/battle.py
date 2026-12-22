@@ -300,7 +300,8 @@ def wait_until_battle_end():
             break
     inp.wait(2.0)
 
-    if vision.see("is_delegated_battle_ok"):
+    # the 確認 point alone also hits STAGE CLEAR's 重新, which would start another battle
+    if vision.match(vision.grab(), "is_delegate_result", "is_delegated_battle_ok"):
         inp.click("delegated_battle_ok")
 
 

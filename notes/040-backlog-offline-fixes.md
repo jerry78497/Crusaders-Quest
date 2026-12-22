@@ -1,0 +1,31 @@
+# 040 BACKLOG 離線可修的項目：不開遊戲改完，實機驗證留在 BACKLOG
+
+Status: active（2026-12-23，overnight）
+
+## Why
+
+使用者要拿走手機並去睡覺，要求在 overnight 模式下依序處理 BACKLOG 裡不用操作遊戲的項目。需要實機驗證的留在 BACKLOG，要刪檔的留到隔天確認。
+
+## What（大方向）
+
+- 範圍內：A 區中能靠程式閱讀＋存檔截圖離線驗證的 coding 項目，以及 `battle.py` 純搬移拆檔。
+- 範圍外：
+  - D 區：改放棄或領取規則會在遊戲裡放棄任務，屬於不可逆的設計決定。
+  - A 區 `is_quest_done` 首讀錯：要實機查原因。
+  - 點方塊 QTE 求解、連鎖打法統整：都是改邏輯，而且要實機驗證。
+- 取捨：改到戰鬥或排程行為、又無法離線驗證的地方，只做「更早、更明確地失敗」這類保守修正，再把實機驗證寫回 BACKLOG。
+- 每項一個 commit。
+
+## 執行步驟
+
+| 步驟 | 做什麼 | 檔案 | 難度 | 驗證 | 輸出 |
+|---|---|---|---|---|---|
+| 1 | `wait_until_battle_end` 結尾要 `is_delegate_result` 也命中才點確認 | `battle.py` | L | `runs/` 截圖離線掃描 | STAGE CLEAR 不再點「重新」 |
+| 2 | 目標比對：目標裡的數字要跟 csv 一樣 | `rank_quest.py` | M | `runs/quest_dialogs` 等截圖前後比對 | 只有 2/3 連鎖混淆的那張改變 |
+| 3 | `start_quest`／`accept_daily_quests`：接取後已完成、接取被拒 | `rank_quest.py` | H | 程式閱讀＋假物件單元測試 | 不再無限重點／不再誤判沒有任務 |
+| 4 | `wait_until_battle_start` 連續兩次命中、逾時 raise | `battle.py` | M | 存檔截圖序列模擬 | 標題卡單幀不再放行 |
+| 5 | `battle.py` 拆檔（純搬移） | `battle.py` → 新模組 | M | import／呼叫端 grep | 不變 |
+
+## 結果
+
+- 步驟 1：`runs/` 全部截圖中，`is_delegated_battle_ok` 單點命中 19 張：14 張是 STAGE CLEAR「重新」或委託對話框「開始」，2 張是其他畫面，3 張是真正的委託結果。加上 `is_delegate_result` 後只剩那 3 張。`run_friend_hero_quest` 原本為了避開這個 bug 不走 `wait_until_battle_end`，這次沒改它。
