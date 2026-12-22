@@ -65,10 +65,11 @@ title,goal,count,handling,runner
 進行煉金術!3,煉金術工房合成,3,done_by_script,run_alchemy_quest
 進入地牢!3,使用地牢鑰匙,15,done_by_script,run_dungeon_key_quest
 鬥技場熟客,鬥技場對戰,1,done_by_script,
-我要成為果實之王!2,完成果樹園栽培,2,done_by_script,
+我要成為果實之王!2,完成果樹園栽培,2,done_by_daily,
 完成勞工們居住區!2,完成勞工們居住區,3,done_by_script,run_stage_quest
 與女神同行1,使用女神技能,5,done_by_script,run_goddess_quest
 進入地牢!1,使用地牢鑰匙,5,done_by_script,run_dungeon_key_quest
 席魯尼絲!就決定是你了!3,使用女神席魯尼絲,15,done_by_script,run_goddess_quest
 為了佈置宿舍!3,獲得宿舍裝飾物品,3,too_hard_to_script,
 使用特殊技能3,使用特殊技能,15,done_by_script,
+競技場金賞等級,達成競技場金賞等級,1,done_by_daily,

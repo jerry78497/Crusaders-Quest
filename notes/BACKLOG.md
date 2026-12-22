@@ -38,6 +38,7 @@
 - [coding] `wait_until_battle_start` 單點判讀，曾在關卡標題卡提早 5 秒放行，逾時也不 raise；目前靠 `AUTO_SHOW_TIMEOUT` 拉長到 20 秒擋住。根治：連續兩次命中才算開戰、逾時 raise，再把 Auto 逾時改回 5 秒（影響所有日常戰鬥，要實機重驗）— `battle.py:wait_until_battle_start` — 2026-12-21
 - [coding] `wait_until_battle_end` 結尾看到 `is_delegated_battle_ok` 就點，但該點在 STAGE CLEAR 也命中「重新」，可能多打一場（2026-12-22 章節關卡點到 (484,425) 未觸發）；`run_goddess_quest`、`run_chain2_quest`、`play_*` 都經過它 — `battle.py:wait_until_battle_end` — 2026-12-22
 - [coding] 目標比對容許數字不同：「使用3連鎖方塊」以 0.86 被認成「使用2連鎖方塊」、標題數字又剛好同為 2，排程跑了 `run_chain2_quest`（2026-12-23 剛好也完成）；3 連鎖任務還沒登記（標題、數量未知）。可考慮目標裡的數字必須相同 — `rank_quest.py:read_quest_detail` — 2026-12-23
+- [架構] 連鎖打法統整：`chain1_battle`、`chain2_battle`、`chain3_battle`（女神任務、使用女神技能、3 連鎖任務都走它）各寫一套，特殊技能（圓形方塊）還沒有打法；整理成同一套「點哪種、點幾次、怎麼數」的邏輯，再對應 1/2/3 連鎖、特殊技能、女神各任務，與下一條 battle.py 拆檔一起做 — `battle.py:chain*_battle`, `rank_quest.py:run_goddess_quest/run_chain2_quest` — 2026-12-23
 - [架構] `battle.py` 614 行超過 600 上限：可依職責拆出「方塊／量表判讀」（read_blocks、pick_target、touch_shown、read_gauges）與「關卡導航＋委託」（goto_*、change_team、select_goddess、delegate_*），先討論再拆 — `tasks/battle.py` — 2026-12-21
 
 - [coding] 選女神改點固定位置、不做模板辨識：選隊伍後預設女神賽拉排第一，其餘照固定順序排（使用者）；目前靠模板＋捲動，曾因捲動未停而找不到克羅諾絲 — `battle.py:select_goddess` — 2026-12-22
@@ -48,15 +49,13 @@
 
 ## B. 等任務（清單出現該任務時順便做）
 
-- 煉金術工房合成（進行煉金術）：`run_alchemy_quest` 第一次實機按完設施→煉金術後仍停在任務面板，等 `is_alchemy` 逾時；同流程的生命淨水剛跑成功，疑似點擊被吞 — `rank_quest.py:run_alchemy_quest`, `misc.py:craft_success_fruit` — 2026-12-23
-- 使用女神技能（與女神同行）：`run_goddess_quest` 不選女神、用隊伍原本的女神未實機 — `rank_quest.py:run_goddess_quest` — 2026-12-23
-- 完成果樹園栽培（果實之王）、使用特殊技能：已登記 done_by_script 但沒有執行器；果樹園要先錄影，特殊技能要能數圓形特殊方塊（`read_blocks` 已能分辨圓形）— `rank_quests.csv` — 2026-12-23
+- 使用特殊技能：已登記 done_by_script 但沒有執行器，要能數圓形特殊方塊（`read_blocks` 已能分辨圓形；打法併入 A 區連鎖統整）— `rank_quests.csv` — 2026-12-23
 - 派遣進化英雄支援領主：接任務後 `run_hero_support_quest` 送出 ★4 英雄、任務計數未實機（流程已分段實機）— `misc.py:support_lord_heroes` — 2026-12-22
 
 ## C. 等狀態（遊戲出現該狀態時順便做）
 
 - 果實超過 300：`prepare_stage` → `sell_fruits` 正常賣出未實機 — `battle.py:prepare_stage`, `inventory.py` — 2026-12-20
-- 已完成組裡有讀成 unknown 的列：`is_quest_done` 重讀與 raise 未實機（離線已驗）— `rank_quest.py:is_quest_done` — 2026-12-20
+- 已完成組裡重讀仍讀不出來的列：`is_quest_done` raise 未實機（重讀成功 2026-12-23 已實機）— `rank_quest.py:is_quest_done` — 2026-12-20
 - 非加倍日：`is_rank_event`（排名分頁上方 EVENT 黃字）應不命中，未實機（加倍日 2026-12-21 已驗命中）— `points.json:is_rank_event` — 2026-12-21
 - 釣魚中跳即興問答：`detect_cast_rod` 跳小窗提醒未實機 — `fishing.py:detect_cast_rod` — 2026-12-20
 

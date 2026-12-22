@@ -36,7 +36,7 @@ GODDESS_TEMPLATES = {  # 任務目標 → data/img/goddess_<name>.png
 }
 GOAL_MIN_RATIO = 0.6  # OCR misreads ~1 char per goal (ratio >= 0.8); an unknown goal scores far lower
 TITLE_THRESHOLD = 140  # drops the title shadow, which Tesseract fills into the strokes; 120-160 all read right
-TITLE_THRESHOLDS = (TITLE_THRESHOLD, 120)  # 140 drops the 1 of 與女神同行 1, 120 keeps it
+TITLE_THRESHOLDS = (TITLE_THRESHOLD, 120, 130, 150)  # the lone 1 of 與女神同行 1 drops out at a different threshold each frame; 100 reads 嗎? as 2
 ROW_PITCH = 62  # px between rank list rows
 ROW_Y = [210 + i * ROW_PITCH for i in range(4)]  # click y of the 4 visible rows; the 5th is clipped
 LAST_ROW_Y = ROW_Y[3] + ROW_PITCH // 2  # lowest clickable row centre; the list is cut off at y ~450
