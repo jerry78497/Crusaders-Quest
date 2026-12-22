@@ -29,3 +29,4 @@ Status: active（2026-12-23，overnight）
 ## 結果
 
 - 步驟 1：`runs/` 全部截圖中，`is_delegated_battle_ok` 單點命中 19 張：14 張是 STAGE CLEAR「重新」或委託對話框「開始」，2 張是其他畫面，3 張是真正的委託結果。加上 `is_delegate_result` 後只剩那 3 張。`run_friend_hero_quest` 原本為了避開這個 bug 不走 `wait_until_battle_end`，這次沒改它。
+- 步驟 2：177 張存檔對話框（`runs/quest_dialogs`、`runs/015-quest-dialogs-10`、`data/screens/rank_*`、`quest_*`）前後比對，只有 2 張「使用1連鎖方塊」改變：原本誤認成 2 連鎖，現在是 unknown。OCR 會把 ★6 讀成「玄6／寓6」，但數字相同，不受影響。

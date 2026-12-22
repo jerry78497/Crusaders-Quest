@@ -36,7 +36,6 @@
 ## A. 隨時可做（不耗 RANK 次數）
 
 - [coding] `wait_until_battle_start` 單點判讀，曾在關卡標題卡提早 5 秒放行，逾時也不 raise；目前靠 `AUTO_SHOW_TIMEOUT` 拉長到 20 秒擋住。根治：連續兩次命中才算開戰、逾時 raise，再把 Auto 逾時改回 5 秒（影響所有日常戰鬥，要實機重驗）— `battle.py:wait_until_battle_start` — 2026-12-21
-- [coding] 目標比對容許數字不同：「使用3連鎖方塊」以 0.86 被認成「使用2連鎖方塊」、標題數字又剛好同為 2，排程跑了 `run_chain2_quest`（2026-12-23 剛好也完成）；3 連鎖任務還沒登記（標題、數量未知）。可考慮目標裡的數字必須相同 — `rank_quest.py:read_quest_detail` — 2026-12-23
 - [架構] 連鎖打法統整：`chain1_battle`、`chain2_battle`、`chain3_battle`（女神任務、使用女神技能、3 連鎖任務都走它）各寫一套，特殊技能（圓形方塊）還沒有打法；整理成同一套「點哪種、點幾次、怎麼數」的邏輯，再對應 1/2/3 連鎖、特殊技能、女神各任務，與下一條 battle.py 拆檔一起做 — `battle.py:chain*_battle`, `rank_quest.py:run_goddess_quest/run_chain2_quest` — 2026-12-23
 - [架構] `battle.py` 610 行超過 600 上限：可依職責拆出「方塊／量表判讀」（read_blocks、pick_target、touch_shown、read_gauges）與「關卡導航＋委託」（goto_*、change_team、select_goddess、delegate_*），先討論再拆 — `tasks/battle.py` — 2026-12-21
 
@@ -50,6 +49,7 @@
 - 使用特殊技能：已登記 done_by_script 但沒有執行器，要能數圓形特殊方塊（`read_blocks` 已能分辨圓形；打法併入 A 區連鎖統整）— `rank_quests.csv` — 2026-12-23
 - 派遣進化英雄支援領主：接任務後 `run_hero_support_quest` 送出 ★4 英雄、任務計數未實機（流程已分段實機）— `misc.py:support_lord_heroes` — 2026-12-22
 - 女神任務／使用2連鎖方塊：`wait_until_battle_end` 結尾改成委託結果才點確認，STAGE CLEAR 不再點「重新」，未實機（離線 `runs/` 截圖已驗）— `battle.py:wait_until_battle_end` — 2026-12-23
+- 使用1連鎖方塊、使用3連鎖方塊：目標數字不同後改認成 unknown（以前會誤認成 2 連鎖），標題與數量未登記；出現時錄製並登記 — `rank_quests.csv` — 2026-12-23
 
 ## C. 等狀態（遊戲出現該狀態時順便做）
 
