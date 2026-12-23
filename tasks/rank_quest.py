@@ -332,11 +332,12 @@ def is_quest_done(quest):
 
 def tidy_rank_list():
     """In the open rank tab: reject plain → claim finished → reject plain again (a rank up resets the reject count)."""
-    capped = reject_plain()
+    # todo: rejecting off, it may drop unregistered or wanted quests → re-enable once the handling matrix is in place
+    # capped = reject_plain()
     ranked_up = complete_all()
     # a second pass helps only if rejects are left, or a rank up reset the reject count
-    if ranked_up or not capped:
-        reject_plain()
+    # if ranked_up or not capped:
+    #     reject_plain()
 
 
 def manage_rank_quests():
