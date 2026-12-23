@@ -79,3 +79,4 @@
 - 📦 整理 `runs/`（輕量，無 note）：note 引用的 13 個時間戳資料夾改名 `<note 編號>-<slug>` 並更新 note 路徑；121 張 `unknown_quest-*.png` 收進 `runs/quest_dialogs/`；沒人引用的 12 個資料夾與舊 log 移到 `runs/_to_delete/`（165M，待使用者確認刪除）。DEV_WORKFLOW 收尾加錄影與截圖整理、精煉加文件同步。
 - 📦 [040 BACKLOG 離線修正](notes/archive/040-backlog-offline-fixes.md)：overnight 不開遊戲修 4 項並拆檔：結算不再誤點「重新」、目標數字要相同、接取後確認生效、開戰要連續兩次命中；`battle.py` 拆出 `battle_view.py`、`stage.py`（1502 張截圖判讀不變）。實機驗證都留在 BACKLOG。
 - 📦 [041 連鎖打法統整](notes/archive/041-chain-battle-unify.md)：chain1/2/3 併成 `chain_battle(window, leader, kind, target)`，計數規則集中在 `CLICK_COUNTS`；1/2/3 連鎖與特殊技能共用 `run_chain_quest`，古代訓練場流程抽 `fight_training_4`；靈魂要塞改讀畫面。女神、特殊、1/2/3 連鎖不接任務實機各一場正常，特殊方塊目視計數一致；靈魂要塞、紅蓮之力留 BACKLOG。
+- 📦 [042 排名任務辨識加標題確認](notes/archive/042-quest-title-goal-match.md)：182 張存檔詳情框離線比較只目標／只標題／兩者一致，再逐張拿掉正解列模擬表外任務：只目標錯配 6、只標題 82、兩者一致漏換行標題；採「目標選列＋標題去尾數也要最接近該列（≥0.5）」，150/150 認得、0 錯配。實機 `scan_rank_quests` 10/10。

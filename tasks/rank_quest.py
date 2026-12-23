@@ -40,6 +40,7 @@ GODDESS_SLOTS = {  # 任務目標 → 女神之屋 slot; the 九尾狐 team rese
     "使用女神席魯尼絲": 8,
 }
 GOAL_MIN_RATIO = 0.6  # OCR misreads ~1 char per goal (ratio >= 0.8); an unknown goal scores far lower
+TITLE_MIN_RATIO = 0.5  # a wrapped title reads half garbled (團長嗎4 0.56); the closest-title check rules out near rows
 TITLE_THRESHOLD = 140  # drops the title shadow, which Tesseract fills into the strokes; 120-160 all read right
 TITLE_THRESHOLDS = (TITLE_THRESHOLD, 120, 130, 150)  # the lone 1 of 與女神同行 1 drops out at a different threshold each frame; 100 reads 嗎? as 2
 ROW_PITCH = 62  # px between rank list rows
@@ -153,6 +154,11 @@ def title_number(title):
     return re.search(r"\d*$", title).group()
 
 
+def title_body(title):
+    """Quest title without its trailing number."""
+    return title[:len(title) - len(title_number(title))]
+
+
 def read_title_number(frame):
     """Trailing number of the dialog title's first line, "" if none."""
     for threshold in TITLE_THRESHOLDS:
@@ -181,10 +187,16 @@ def read_quest_detail(frame):
         if not number and any(title_number(row["title"]) for row in rows) and (top < TITLE_THRESHOLD).any():
             number = vision.read_text(frame, "quest_title_line2", "eng", vision.DIGITS_CONFIG)
         rows = [row for row in rows if title_number(row["title"]) == number]
+    # an unregistered quest can land on a near goal: its title body must also score highest on this row
+    title = vision.read_text(frame, "quest_title", threshold=TITLE_THRESHOLD)
     if len(rows) == 1:
-        return rows[0]
+        scores = {title_body(row["title"]): SequenceMatcher(None, title_body(title), title_body(row["title"])).ratio()
+                  for row in quest_table()}
+        title_score = scores[title_body(rows[0]["title"])]
+        if title_score == max(scores.values()) and title_score >= TITLE_MIN_RATIO:
+            return rows[0]
     path = inp.save_frame("unknown_quest", frame)
-    print(f"unknown quest: goal={goal!r} best={best!r} ({score:.2f}), saved {path}")
+    print(f"unknown quest: title={title!r} goal={goal!r} best={best!r} ({score:.2f}), saved {path}")
     return None
 
 
