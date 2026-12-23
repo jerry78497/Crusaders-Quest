@@ -81,3 +81,4 @@
 - 📦 [041 連鎖打法統整](notes/archive/041-chain-battle-unify.md)：chain1/2/3 併成 `chain_battle(window, leader, kind, target)`，計數規則集中在 `CLICK_COUNTS`；1/2/3 連鎖與特殊技能共用 `run_chain_quest`，古代訓練場流程抽 `fight_training_4`；靈魂要塞改讀畫面。女神、特殊、1/2/3 連鎖不接任務實機各一場正常，特殊方塊目視計數一致；靈魂要塞、紅蓮之力留 BACKLOG。
 - 📦 [042 排名任務辨識加標題確認](notes/archive/042-quest-title-goal-match.md)：182 張存檔詳情框離線比較只目標／只標題／兩者一致，再逐張拿掉正解列模擬表外任務：只目標錯配 6、只標題 82、兩者一致漏換行標題；採「目標選列＋標題去尾數也要最接近該列（≥0.5）」，150/150 認得、0 錯配。實機 `scan_rank_quests` 10/10。
 - 📦 [043 武器改造大成功執行器](notes/archive/043-weapon-mod-quest-runner.md)：新增 `modify_weapon`／`run_weapon_mod_quest`，勾「至大成功為止連續改造」交給遊戲跑，刪掉舊連點函式；不接任務實機一次大成功，接任務計數留 BACKLOG。
+- 📦 刪除接取未生效的防禦碼（輕量，無 note）：接取一定生效、任務欄不會滿（會滿的是回報次數，使用者更正），刪掉 `accept_daily_quests` 的只試一次、`start_quest` 的接取未生效 raise 與「接取時已完成」跳過；017 Decisions 同步更正，BACKLOG 刪兩條。
