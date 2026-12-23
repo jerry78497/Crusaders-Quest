@@ -58,25 +58,6 @@ def auto_battle():
         inp.wait(delay)
 
 
-def chain1_battle(delay):
-    count, count_limit = 0, 200
-    while (vision.see("is_battle_start") or
-        #    vision.see("is_battle_warning")) and count < count_limit:
-           vision.see("is_battle_warning")):
-        time_error = random.uniform(-0.09, 0.09)
-        count += 1
-        inp.click("battle_goddess")
-        inp.wait(SKILL_TAP_GAP)
-
-        # if vision.see("is_lord_ready"):
-        inp.click("battle_lord")
-        inp.wait(SKILL_TAP_GAP)
-
-        inp.click("battle_block0")
-        inp.wait(delay+time_error)
-    print("單消戰鬥結束")
-
-
 CLICK_SETTLE = 0.3  # 0.1~0.3 s after a click the clicked block is a glowing orb that still reads as a block
 UNKNOWN_WAIT = 1.0  # unreadable (glowing) blocks count as not-leader after this
 SKILL_TAP_GAP = 0.1  # s after a goddess/lord tap before the next tap
@@ -102,13 +83,24 @@ def goddess_used():
     return False
 
 
-def chain3_battle(leader_color, goddess_target=0, block_dx=0):
-    """Chain-3 blocks until the battle ends; return goddess uses counted.
+# kind → does the coming click on blocks (first 3 slots) fire what the rank quest counts
+CLICK_COUNTS = {
+    "chain1": lambda blocks, leader: blocks[0] not in ".?s" and blocks[1] not in (blocks[0], "?"),
+    # a third leader block behind the pair makes it a 3-chain, which the quest does not count
+    "chain2": lambda blocks, leader: blocks[:2] == leader * 2 and blocks[2] not in (leader, "?"),
+    "chain3": lambda blocks, leader: blocks == leader * 3,
+    "special": lambda blocks, leader: "s" in blocks,
+}
 
-    goddess_target: hold the lord until the goddess has been used this many times (rank quest 使用女神); 0 = no hold."""
-    leader = leader_color[0]
+
+def chain_battle(window, leader_color=None, kind=None, target=0, block_dx=0):
+    """Click blocks until the battle ends: hold leader blocks in the first `window` slots, fire them once all are leader.
+
+    kind: what is counted toward target, holding the lord until then: "goddess" (taps that took) or a CLICK_COUNTS
+    key ("special" also clicks round blocks first); return the count."""
+    leader = leader_color and leader_color[0]
     unknown_deadline = 0
-    goddess_count = 0
+    counted = 0
     goddess_retry_at = 0
 
     while True:
@@ -116,27 +108,29 @@ def chain3_battle(leader_color, goddess_target=0, block_dx=0):
         if not (vision.match(frame, "is_battle_start") or vision.match(frame, "is_battle_warning")):
             break
         blocks = (battle_view.read_blocks(frame, battle_view.BLOCK0_RIGHT + block_dx) + "...")[:3]
-        target_block = battle_view.pick_target(blocks, leader)
+        target_block = battle_view.pick_target(blocks[:window], leader)
+        if kind == "special" and "s" in blocks:
+            target_block = blocks.index("s")
         if target_block is None:
             if time.monotonic() < unknown_deadline:
                 inp.wait(0.1)
                 continue
             # waited long enough: unreadable blocks count as not-leader
-            target_block = next(k for k, c in enumerate(blocks) if c != leader)
+            target_block = next(k for k, c in enumerate(blocks[:window]) if c != leader)
         goddess_ready, lord_ready = battle_view.read_gauges(frame)
         # a tap followed at once by another is dropped by Vysor; gap each one
         if goddess_ready and time.monotonic() >= goddess_retry_at:
             inp.click("battle_goddess")
             inp.wait(SKILL_TAP_GAP)
-            if goddess_target:
+            if kind == "goddess":
                 # count only taps that took: 3 of 13 taps were dropped in the 018 recording
                 if goddess_used():
-                    goddess_count += 1
-                    print(f"女神 {goddess_count}/{goddess_target}")
+                    counted += 1
+                    print(f"女神 {counted}/{target}")
                 else:
                     goddess_retry_at = time.monotonic() + GODDESS_RETRY_GAP
                 continue  # the poll takes up to 1 s: re-read the blocks before clicking one
-        if lord_ready and goddess_count >= goddess_target:
+        if lord_ready and counted >= target:
             inp.click("battle_lord")
             inp.wait(SKILL_TAP_GAP)
 
@@ -144,53 +138,16 @@ def chain3_battle(leader_color, goddess_target=0, block_dx=0):
         if blocks[target_block] == ".":
             inp.wait(0.1)
             continue
-        print(f"blocks {blocks} -> block{target_block}")
-        inp.click("battle_block" + str(target_block), block_dx)
-        unknown_deadline = time.monotonic() + CLICK_SETTLE + UNKNOWN_WAIT
-        inp.wait(CLICK_SETTLE + random.uniform(0, 0.1))
-    print("三消戰鬥結束")
-    return goddess_count
-
-
-def chain2_battle(leader_color, target, block_dx=0):
-    """Like chain3_battle with a 2-block window: hold one leader block, fire the leader pair; return pairs fired.
-
-    target: hold the lord until this many leader pairs fired (rank quest 使用2連鎖方塊)."""
-    leader = leader_color[0]
-    unknown_deadline = 0
-    fired = 0
-    while True:
-        frame = vision.grab()
-        if not (vision.match(frame, "is_battle_start") or vision.match(frame, "is_battle_warning")):
-            break
-        blocks = (battle_view.read_blocks(frame, battle_view.BLOCK0_RIGHT + block_dx) + "...")[:3]
-        target_block = battle_view.pick_target(blocks[:2], leader)
-        if target_block is None:
-            if time.monotonic() < unknown_deadline:
-                inp.wait(0.1)
-                continue
-            target_block = next(k for k, c in enumerate(blocks[:2]) if c != leader)
-        goddess_ready, lord_ready = battle_view.read_gauges(frame)
-        if goddess_ready:
-            inp.click("battle_goddess")
-            inp.wait(SKILL_TAP_GAP)
-        if lord_ready and fired >= target:
-            inp.click("battle_lord")
-            inp.wait(SKILL_TAP_GAP)
-        if blocks[target_block] == ".":
-            inp.wait(0.1)
-            continue
-        # a third leader block behind the pair makes it a 3-chain, which the quest does not count
-        if blocks[:2] == leader * 2 and blocks[2] not in (leader, "?"):
-            fired += 1
-            print(f"blocks {blocks} -> 2連鎖 ({fired}/{target})")
+        if kind in CLICK_COUNTS and CLICK_COUNTS[kind](blocks, leader):
+            counted += 1
+            print(f"blocks {blocks} -> block{target_block} {kind} {counted}/{target}")
         else:
             print(f"blocks {blocks} -> block{target_block}")
         inp.click("battle_block" + str(target_block), block_dx)
         unknown_deadline = time.monotonic() + CLICK_SETTLE + UNKNOWN_WAIT
         inp.wait(CLICK_SETTLE + random.uniform(0, 0.1))
-    print("二消戰鬥結束")
-    return fired
+    print("連鎖戰鬥結束")
+    return counted
 
 
 def wait_until_battle_end():
@@ -255,7 +212,7 @@ def play_soul_fortress():
     while True:
         check_battle_ready()
         wait_until_battle_start()
-        chain1_battle(0.3)
+        chain_battle(1)
         wait_until_battle_end()
         if not goto_next_stage():
             break
@@ -268,7 +225,7 @@ def play_primal_flames():
         leader_color = get_leader_color()
         check_battle_ready()
         wait_until_battle_start()
-        chain3_battle(leader_color)
+        chain_battle(3, leader_color)
         wait_until_battle_end()
         if not goto_next_stage():
             break
@@ -384,7 +341,7 @@ def play_dungeon(times):
     check_battle_ready()
     for run in range(1, times + 1):
         wait_until_battle_start()
-        chain3_battle(leader_color)
+        chain_battle(3, leader_color)
         wait_until_battle_end()
         if run == times or not restart_battle():
             break

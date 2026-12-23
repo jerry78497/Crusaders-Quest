@@ -18,7 +18,13 @@ QUESTS_PATH = Path("data/rank_quests.csv")
 # todo: fixed margin for an unexplained overcount (席魯尼絲 counted 10, quest got 9) → find what drops TOUCH without a use
 GODDESS_EXTRA_USES = 3
 LORD_USES_PER_RUN = 2  # 最後的審判 STAGE 03 auto battle fires the lord about twice a run (user)
-CHAIN2_TARGET_FACTOR = 1.3  # only leader pairs are counted and teammates add more; ×2 (31 counted) finished at 0:27 of a 1:27 hold
+CHAIN_QUESTS = {  # 任務目標 → (block window, what chain_battle counts, target per quest count)
+    "使用1連鎖方塊": (1, "chain1", 1.0),
+    # only leader pairs are counted and teammates add more; ×2 (31 counted) finished at 0:27 of a 1:27 hold
+    "使用2連鎖方塊": (2, "chain2", 1.3),
+    "使用3連鎖方塊": (3, "chain3", 1.0),
+    "使用特殊技能": (3, "special", 1.0),
+}
 KEYS_PER_TRAINING_RUN = 5  # 古代訓練場 costs 5 dungeon keys a run (user)
 MEAT_PER_JUDGMENT_RUN = 30  # 最後的審判 STAGE 03 costs 30 meat a run (user)
 FRIEND_SLOTS = 5  # a friend hero used within the last few hours cannot join again: try the first row in turn (user)
@@ -477,40 +483,40 @@ def run_shard_quest(row):
     misc.ascend_weapon()
 
 
+def fight_training_4(window, kind, target, goddess_slot=None):
+    """Fight 古代訓練場-4 by hand with team 1, holding the lord until `kind` reaches target; back in town, return the count."""
+    stage.goto_ancient_training_4()
+    stage.change_team(1)
+    if goddess_slot:
+        stage.select_goddess(goddess_slot)
+    battle.check_battle_ready()
+    battle.wait_until_battle_start()
+    battle.set_auto(False)
+    counted = battle.chain_battle(window, "green", kind, target, battle.AUTO_LAYOUT_DX)  # leader 九尾狐 is green
+    battle.wait_until_battle_end()
+    inp.click("battle_return")
+    vision.wait_ready("is_quest_home")
+    return counted
+
+
 @runner(goto=False)
 def run_goddess_quest(row):
     """Rank quest 使用女神○○ / 使用女神技能: use a goddess enough times at 古代訓練場-4, then let the lord clear the stage."""
     count = int(row["count"])
-    stage.goto_ancient_training_4()
-    stage.change_team(1)
-    if row["goal"] in GODDESS_SLOTS:  # 使用女神技能 takes any goddess: keep the team's own
-        stage.select_goddess(GODDESS_SLOTS[row["goal"]])
-    battle.check_battle_ready()
-    battle.wait_until_battle_start()
-    battle.set_auto(False)
-    used = battle.chain3_battle("green", count + GODDESS_EXTRA_USES, battle.AUTO_LAYOUT_DX)  # leader 九尾狐 is green
-    battle.wait_until_battle_end()
+    # 使用女神技能 takes any goddess: keep the team's own
+    used = fight_training_4(3, "goddess", count + GODDESS_EXTRA_USES, GODDESS_SLOTS.get(row["goal"]))
     if used < count:  # the boss died early (some goddesses deal damage): run_until_done fights again, progress adds up
         print(f"戰鬥結束但女神只用 {used}/{count} 次，回城重打")
-    inp.click("battle_return")
-    vision.wait_ready("is_quest_home")
 
 
 @runner(goto=False)
-def run_chain2_quest(row):
-    """Rank quest 使用2連鎖方塊: fire leader 2-chains at 古代訓練場-4, then let the lord clear the stage."""
+def run_chain_quest(row):
+    """Rank quest 使用1/2/3連鎖方塊 / 使用特殊技能: fire enough of them at 古代訓練場-4, then let the lord clear the stage."""
     count = int(row["count"])
-    stage.goto_ancient_training_4()
-    stage.change_team(1)
-    battle.check_battle_ready()
-    battle.wait_until_battle_start()
-    battle.set_auto(False)
-    fired = battle.chain2_battle("green", math.ceil(count * CHAIN2_TARGET_FACTOR), battle.AUTO_LAYOUT_DX)  # leader 九尾狐 is green
-    battle.wait_until_battle_end()
-    if fired < count:
-        raise RuntimeError(f"戰鬥結束但 2 連鎖只點 {fired}/{count} 次，任務未達標")
-    inp.click("battle_return")
-    vision.wait_ready("is_quest_home")
+    window, kind, factor = CHAIN_QUESTS[row["goal"]]
+    fired = fight_training_4(window, kind, math.ceil(count * factor))
+    if fired < count:  # progress adds up: run_until_done fights again
+        print(f"戰鬥結束但 {kind} 只點 {fired}/{count} 次，回城重打")
 
 
 def run_until_done(goal, quest_runner):

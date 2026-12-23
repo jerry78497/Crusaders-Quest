@@ -87,6 +87,7 @@ python -m tools.trace                       手動玩時每次點擊存截圖（
 - **三消（chain3）**：留住隊長色方塊等湊滿 3 連鎖，其他顏色先點掉。前 3 格都是隊長色時，點 block0 發動。
 - **單消（chain1）**：每次只點 block0，不挑顏色。
 - **二消（chain2）**：同三消但只看前 2 格：留 1 個隊長色方塊，前 2 格都是隊長色時點 block0 發動。點掉的其他顏色也常順帶成二消。
+- **三種打法同一套**：差別只在看前幾格（1/2/3），程式是 `battle.chain_battle(window, ...)`。特殊技能任務照三消打，但前 3 格有圓形特殊方塊就先點。
 
 細節：[006](notes/archive/006-leader-color-fail-fast.md)、[008](notes/archive/008-block-queue-reading.md)。
 
@@ -158,7 +159,7 @@ core/          與遊戲無關的底層
   input.py       背景點擊、拖曳、等待、點到有反應為止（click_until）；--record / --step / --show 模式也在這裡
   overlay.py     畫在 Vysor 上的標記圈與倒數（--show 用）
 tasks/         遊戲流程
-  battle.py      戰鬥流程：開戰/結算等待、三消/二消/單消打法、女神/領主、Auto、各戰鬥模式
+  battle.py      戰鬥流程：開戰/結算等待、連鎖打法 chain_battle（1/2/3 格視窗＋任務計數）、女神/領主、Auto、各戰鬥模式
   battle_view.py 戰鬥畫面判讀（純函式）：方塊列顏色、領主量表、女神 TOUCH
   stage.py       選關與準備畫面：前往關卡、換隊、選女神、準備（含果實滿賣出）、委託戰鬥
   daily.py       每日流程：領獎、果樹園、各模式的進場步驟

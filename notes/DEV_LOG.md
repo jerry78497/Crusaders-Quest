@@ -78,3 +78,4 @@
 - 📦 [039 選女神點固定格](notes/archive/039-goddess-fixed-slot.md)：選九尾狐隊會換回賽拉，女神之屋順序固定；`select_goddess(slot)` 改點 `goddess_slot_1`～`8`（5–8 先拉到底），刪 8 張名字模板。實機每輪換隊＋選女神＋重開比對第一格，8/8 正確。
 - 📦 整理 `runs/`（輕量，無 note）：note 引用的 13 個時間戳資料夾改名 `<note 編號>-<slug>` 並更新 note 路徑；121 張 `unknown_quest-*.png` 收進 `runs/quest_dialogs/`；沒人引用的 12 個資料夾與舊 log 移到 `runs/_to_delete/`（165M，待使用者確認刪除）。DEV_WORKFLOW 收尾加錄影與截圖整理、精煉加文件同步。
 - 📦 [040 BACKLOG 離線修正](notes/archive/040-backlog-offline-fixes.md)：overnight 不開遊戲修 4 項並拆檔：結算不再誤點「重新」、目標數字要相同、接取後確認生效、開戰要連續兩次命中；`battle.py` 拆出 `battle_view.py`、`stage.py`（1502 張截圖判讀不變）。實機驗證都留在 BACKLOG。
+- 📦 [041 連鎖打法統整](notes/archive/041-chain-battle-unify.md)：chain1/2/3 併成 `chain_battle(window, leader, kind, target)`，計數規則集中在 `CLICK_COUNTS`；1/2/3 連鎖與特殊技能共用 `run_chain_quest`，古代訓練場流程抽 `fight_training_4`；靈魂要塞改讀畫面。女神、特殊、1/2/3 連鎖不接任務實機各一場正常，特殊方塊目視計數一致；靈魂要塞、原初之火留 BACKLOG。

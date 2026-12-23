@@ -66,7 +66,7 @@ TASKS = {f.__name__: f for f in DAILY} | {
     "fish_from_town": fishing.fish_from_town,
     "run_shard_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_shard_quest),
     "ascend_weapon": misc.ascend_weapon,
-    "run_chain2_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_chain2_quest),
+    "run_chain_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_chain_quest),
     "run_lord_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_lord_quest),
     "run_booster_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_booster_quest),
     "run_dungeon_key_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_dungeon_key_quest),
