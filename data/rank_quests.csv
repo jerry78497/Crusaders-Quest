@@ -74,3 +74,10 @@ title,goal,count,handling,runner
 為了佈置宿舍!3,獲得宿舍裝飾物品,3,too_hard_to_script,
 使用特殊技能3,使用特殊技能,15,done_by_script,run_chain_quest
 競技場金賞等級,達成競技場金賞等級,1,done_by_daily,
+完成第1季森林關卡,完成森林關卡,3,done_by_script,run_stage_quest
+使用特殊技能1,使用特殊技能,5,done_by_script,run_chain_quest
+鬥技場挑戰!3,鬥技場對戰,1,done_by_script,
+席魯尼絲!就決定是你了!1,使用女神席魯尼絲,5,done_by_script,run_goddess_quest
+武器分解。4,武器分解,10,too_hard_to_script,
+遺失物,完成雄偉的皇室,5,done_by_script,run_stage_quest
+完成第2季皇城庭院,完成銅鐵意志,3,done_by_script,run_stage_quest
