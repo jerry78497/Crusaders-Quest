@@ -39,6 +39,7 @@
 - [架構] 連鎖打法統整：`chain1_battle`、`chain2_battle`、`chain3_battle`（女神任務、使用女神技能、3 連鎖任務都走它）各寫一套，特殊技能（圓形方塊）還沒有打法；整理成同一套「點哪種、點幾次、怎麼數」的邏輯，再對應 1/2/3 連鎖、特殊技能、女神各任務，`battle.py` 已拆出 `battle_view.py`／`stage.py`（2026-12-23） — `battle.py:chain*_battle`, `rank_quest.py:run_goddess_quest/run_chain2_quest` — 2026-12-23
 
 - [coding] `is_quest_done` 委託回城後第一次確認回 False，但任務已 30/30；之後連讀 10 次標題都正確，原因未查明（團長嗎5，`run_until_done` 會因此多跑一輪）— `rank_quest.py:is_quest_done` — 2026-12-20
+- [coding] `scan_rank_quests` 同一天兩次掃描結果不同：第一次 8 條，約 10 分鐘後重掃 10 條（多了使用特殊技能3、海瑟拉最佳垂釣者!3，都在清單尾端）。可能是捲動漏讀，也可能是新任務剛好出現；另外掃描結果沒印已完成或未接取 — `rank_quest.py:walk_rank_rows/scan_rank_quests` — 2026-12-23
 - [coding] 點方塊 QTE 未求解，目前只等逾時：題目每次不同，要讀目標組與下排 8 格顏色再搜尋點法；點錯與不點同樣是張力從頭來，解出來拉得比較快（事實與 5 題樣本見 `notes/archive/005-fishing-qte.md`）— `fishing.py:pull_the_fish` — 2026-12-20
 
 ## B. 等任務（清單出現該任務時順便做）

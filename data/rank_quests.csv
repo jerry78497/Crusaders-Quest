@@ -34,6 +34,7 @@ title,goal,count,handling,runner
 火爐就拜託了5,使用神奇火爐,2,done_by_script,run_oven_quest
 逐漸變強的超凡武器1,使用大難的碎片,500,done_by_script,run_shard_quest
 海瑟拉最佳垂釣者!2,捕魚,3,done_by_script,run_fishing_quest
+海瑟拉最佳垂釣者!3,捕魚,5,done_by_script,run_fishing_quest
 海瑟拉最佳垂釣者!4,捕魚,7,done_by_script,run_fishing_quest
 使用生命淨水2,使用生命淨水,10,done_by_script,run_life_water_quest
 每日任務!4,完成每日任務,30,done_by_daily,
