@@ -46,7 +46,7 @@
 
 - 使用特殊技能：已登記 done_by_script 但沒有執行器，要能數圓形特殊方塊（`read_blocks` 已能分辨圓形；打法併入 A 區連鎖統整）— `rank_quests.csv` — 2026-12-23
 - 派遣進化英雄支援領主：接任務後 `run_hero_support_quest` 送出 ★4 英雄、任務計數未實機（流程已分段實機）— `misc.py:support_lord_heroes` — 2026-12-22
-- 女神任務／使用2連鎖方塊：`wait_until_battle_end` 結尾改成委託結果才點確認；STAGE CLEAR 不點已實機（日常 2026-12-23），委託結果點確認未實機— `battle.py:wait_until_battle_end` — 2026-12-23
+- 使用2連鎖方塊：`run_chain2_quest` 結尾的 `wait_until_battle_end` 未實機（同樣結尾的女神戰鬥 2026-12-23 已實機：STAGE CLEAR 不點、按返回回城）— `rank_quest.py:run_chain2_quest` — 2026-12-23
 - 使用1連鎖方塊、使用3連鎖方塊：目標數字不同後改認成 unknown（以前會誤認成 2 連鎖），標題與數量未登記；出現時錄製並登記 — `rank_quests.csv` — 2026-12-23
 
 ## C. 等狀態（遊戲出現該狀態時順便做）
