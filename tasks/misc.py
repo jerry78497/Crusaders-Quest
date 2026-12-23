@@ -8,6 +8,9 @@ ALCHEMY_SCROLL_TRIES = 8  # the fruit list bottoms out after ~3 drags
 ALCHEMY_DRAG = (320, 420, 320, 180)  # x1, y1, x2, y2 over the recipe list
 LEARN_TRY_TIMEOUT = 60  # s per 直到大成功 run before stopping and learning again; one run took ~75 s (150 RANK points + 5,000 gold a try)
 SUPPORT_SLOTS = 5  # only the first row of the 英雄支援 list is registered (user: pick from the left of row 1)
+BINGO_ORANGE = (255, 148, 12)  # prize-line cell background; flipped is green (135,194,87), unflipped grey (128,124,102)
+BINGO_CELL_EDGE = 22  # px up-left of a cell center: plain background, clear of the reward icon
+BINGO_COLOR_TOL = 40  # max per-channel diff; orange vs green differs by 120 in red
 WEAPON_MOD_TIMEOUT = 600  # s for the game's own 至大成功 loop; one run took 11 tries in ~30 s (10,000 gold a try)
 
 
@@ -54,18 +57,17 @@ def bingo(delay):
         inp.click_xy(pos[0], pos[1])
         inp.wait(delay + random.uniform(-0.1, 0.1))
 
-    # 階段二: 等待使用者輸入大獎所在的行號
-    prize_index = 0
-    while True:
-        try:
-            raw_input = input("\n請輸入大獎所在的行號 (0-4): ")
-            prize_index = int(raw_input)
-            if 0 <= prize_index <= 4:
-                break
-            else:
-                print("輸入錯誤，請輸入 0 到 4 之間的數字。")
-        except ValueError:
-            print("輸入無效，請確保您輸入的是一個數字。")
+    # 階段二: 讀橘色線找出大獎 (the prize's row or column turns orange; the prize is always on the diagonal)
+    frame = vision.grab()
+    orange = [[False] * 5 for _ in range(5)]
+    for i in range(5):
+        for j in range(5):
+            rgb = vision.color(frame, int(x1 + j * step_x) - BINGO_CELL_EDGE, int(y1 + i * step_y) - BINGO_CELL_EDGE)
+            orange[i][j] = max(abs(c - t) for c, t in zip(rgb, BINGO_ORANGE)) < BINGO_COLOR_TOL
+    line_counts = [max(sum(orange[k]), sum(row[k] for row in orange)) for k in range(5)]
+    if max(line_counts) == 0:
+        raise RuntimeError("bingo: no orange line after flipping 20 cells")
+    prize_index = line_counts.index(max(line_counts))
 
     # 階段三: 點擊對角線上除了大獎以外的 4 個格子
     print(f"\n--- 階段三：了解，大獎在 {prize_index}。現在開始點擊其餘對角線格子 ---")
@@ -80,6 +82,8 @@ def bingo(delay):
     px = x1 + prize_index * step_x
     py = y1 + prize_index * step_y
     inp.click_xy(int(px), int(py))
+    vision.wait_ready("is_bingo_prize")
+    inp.click("bingo_prize_ok")
 
 
 def get_revive_ring(num, delay_check_ring):

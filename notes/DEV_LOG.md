@@ -82,3 +82,4 @@
 - 📦 [042 排名任務辨識加標題確認](notes/archive/042-quest-title-goal-match.md)：182 張存檔詳情框離線比較只目標／只標題／兩者一致，再逐張拿掉正解列模擬表外任務：只目標錯配 6、只標題 82、兩者一致漏換行標題；採「目標選列＋標題去尾數也要最接近該列（≥0.5）」，150/150 認得、0 錯配。實機 `scan_rank_quests` 10/10。
 - 📦 [043 武器改造大成功執行器](notes/archive/043-weapon-mod-quest-runner.md)：新增 `modify_weapon`／`run_weapon_mod_quest`，勾「至大成功為止連續改造」交給遊戲跑，刪掉舊連點函式；不接任務實機一次大成功，接任務計數留 BACKLOG。
 - 📦 刪除接取未生效的防禦碼（輕量，無 note）：接取一定生效、任務欄不會滿（會滿的是回報次數，使用者更正），刪掉 `accept_daily_quests` 的只試一次、`start_quest` 的接取未生效 raise 與「接取時已完成」跳過；017 Decisions 同步更正，BACKLOG 刪兩條。
+- 📦 [044 bingo 全自動](notes/archive/044-bingo-auto-prize.md)：階段二的手動輸入換成讀橘色線（大獎所在那一行或那一欄的格子會變橘），第 25 格才點大獎，拿完全部獎勵；點完自動按希望獎勵的確認。實機一盤判讀正確、確認鍵單獨驗過，兩者一次跑完的完整流程留在 BACKLOG。

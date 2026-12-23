@@ -927,5 +927,6 @@
     ],
     "tolerance": 0.95,
     "comment": "改造完成普勾斯對話（藍色確認）"
-  }
+  },
+  "is_bingo_prize": {"x": 430, "y": 400, "target_rgb": [58, 199, 229], "tolerance": 0.95, "comment": "賓果-獲得希望獎勵-確認按鈕"}
 }

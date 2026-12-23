@@ -39,6 +39,7 @@
 
 - [coding] `is_quest_done` 委託回城後第一次確認回 False，但任務已 30/30；之後連讀 10 次標題都正確，原因未查明（團長嗎5，`run_until_done` 會因此多跑一輪）— `rank_quest.py:is_quest_done` — 2026-12-20
 - [coding] 點方塊 QTE 未求解，目前只等逾時：題目每次不同，要讀目標組與下排 8 格顏色再搜尋點法；點錯與不點同樣是張力從頭來，解出來拉得比較快（事實與 5 題樣本見 `notes/archive/005-fishing-qte.md`）— `fishing.py:pull_the_fish` — 2026-12-20
+- [coding] bingo 點完大獎後自動按確認的完整流程未一次實機（判讀與確認鍵已分開實機）；下次開盤跑 `python main.py bingo 1.5` — `misc.py:bingo` — 2026-12-24
 - [coding] 靈魂要塞、紅蓮之力改走 `chain_battle` 未實機（靈魂要塞從盲點改成讀畫面，方塊列位置是否要 `block_dx` 沒確認過，讀成全空格就會一直不點；當天已打過），下次日常確認正常 — `battle.py:play_soul_fortress/play_primal_flames` — 2026-12-23
 
 ## B. 等任務（清單出現該任務時順便做）
