@@ -39,6 +39,7 @@
 
 - [coding] `is_quest_done` 委託回城後第一次確認回 False，但任務已 30/30；之後連讀 10 次標題都正確，原因未查明（團長嗎5，`run_until_done` 會因此多跑一輪）— `rank_quest.py:is_quest_done` — 2026-12-20
 - [coding] `scan_rank_quests` 同一天兩次掃描結果不同：第一次 8 條，約 10 分鐘後重掃 10 條（多了使用特殊技能3、海瑟拉最佳垂釣者!3，都在清單尾端）。可能是捲動漏讀，也可能是新任務剛好出現；另外掃描結果沒印已完成或未接取 — `rank_quest.py:walk_rank_rows/scan_rank_quests` — 2026-12-23
+- [coding] 目標模糊比對門檻 0.6 太寬：「使用女神迪歐奈」對「使用女神技能」得 0.615，與女神同行1 換成指定女神時會配到不指定女神的列、不換女神；不同女神互比約 0.57，OCR 錯一字就會配錯女神 — `rank_quest.py:read_quest_detail, GOAL_MIN_RATIO` — 2026-12-23
 - [coding] 點方塊 QTE 未求解，目前只等逾時：題目每次不同，要讀目標組與下排 8 格顏色再搜尋點法；點錯與不點同樣是張力從頭來，解出來拉得比較快（事實與 5 題樣本見 `notes/archive/005-fishing-qte.md`）— `fishing.py:pull_the_fish` — 2026-12-20
 - [coding] 靈魂要塞、紅蓮之力改走 `chain_battle` 未實機（靈魂要塞從盲點改成讀畫面，方塊列位置是否要 `block_dx` 沒確認過，讀成全空格就會一直不點；當天已打過），下次日常確認正常 — `battle.py:play_soul_fortress/play_primal_flames` — 2026-12-23
 
