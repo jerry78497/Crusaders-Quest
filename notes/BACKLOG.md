@@ -36,8 +36,7 @@
 ## A. 隨時可做（不耗 RANK 次數）
 
 - [coding] `is_battle_start` 曾在關卡標題卡命中、提早 5 秒放行：門檻 0.85 偏寬（存檔截圖戰鬥中 ≥0.94、非戰鬥最高 0.86），但沒有標題卡截圖。已改連續兩次命中（間隔 0.5 秒）＋30 秒逾時 raise（未實機，影響所有日常戰鬥）；標題卡停超過 0.5 秒仍擋不住。下一步：`tools.snap` 存一張標題卡，再決定提高門檻或換點，之後把 `AUTO_SHOW_TIMEOUT` 改回 5 秒 — `battle.py:wait_until_battle_start`, `points.json:is_battle_start` — 2026-12-23
-- [架構] 連鎖打法統整：`chain1_battle`、`chain2_battle`、`chain3_battle`（女神任務、使用女神技能、3 連鎖任務都走它）各寫一套，特殊技能（圓形方塊）還沒有打法；整理成同一套「點哪種、點幾次、怎麼數」的邏輯，再對應 1/2/3 連鎖、特殊技能、女神各任務，與下一條 battle.py 拆檔一起做 — `battle.py:chain*_battle`, `rank_quest.py:run_goddess_quest/run_chain2_quest` — 2026-12-23
-- [架構] `battle.py` 610 行超過 600 上限：可依職責拆出「方塊／量表判讀」（read_blocks、pick_target、touch_shown、read_gauges）與「關卡導航＋委託」（goto_*、change_team、select_goddess、delegate_*），先討論再拆 — `tasks/battle.py` — 2026-12-21
+- [架構] 連鎖打法統整：`chain1_battle`、`chain2_battle`、`chain3_battle`（女神任務、使用女神技能、3 連鎖任務都走它）各寫一套，特殊技能（圓形方塊）還沒有打法；整理成同一套「點哪種、點幾次、怎麼數」的邏輯，再對應 1/2/3 連鎖、特殊技能、女神各任務，`battle.py` 已拆出 `battle_view.py`／`stage.py`（2026-12-23） — `battle.py:chain*_battle`, `rank_quest.py:run_goddess_quest/run_chain2_quest` — 2026-12-23
 
 - [coding] `is_quest_done` 委託回城後第一次確認回 False，但任務已 30/30；之後連讀 10 次標題都正確，原因未查明（團長嗎5，`run_until_done` 會因此多跑一輪）— `rank_quest.py:is_quest_done` — 2026-12-20
 - [coding] 點方塊 QTE 未求解，目前只等逾時：題目每次不同，要讀目標組與下排 8 格顏色再搜尋點法；點錯與不點同樣是張力從頭來，解出來拉得比較快（事實與 5 題樣本見 `notes/archive/005-fishing-qte.md`）— `fishing.py:pull_the_fish` — 2026-12-20
@@ -51,7 +50,7 @@
 
 ## C. 等狀態（遊戲出現該狀態時順便做）
 
-- 果實超過 300：`prepare_stage` → `sell_fruits` 正常賣出未實機 — `battle.py:prepare_stage`, `inventory.py` — 2026-12-20
+- 果實超過 300：`prepare_stage` → `sell_fruits` 正常賣出未實機 — `stage.py:prepare_stage`, `inventory.py` — 2026-12-20
 - 已完成組裡重讀仍讀不出來的列：`is_quest_done` raise 未實機（重讀成功 2026-12-23 已實機）— `rank_quest.py:is_quest_done` — 2026-12-20
 - 非加倍日：`is_rank_event`（排名分頁上方 EVENT 黃字）應不命中，未實機（加倍日 2026-12-21 已驗命中）— `points.json:is_rank_event` — 2026-12-21
 - 任務欄滿時接取：`accept_daily_quests` 每個標題只試一次、`start_quest` 重開仍是接取鈕就 raise，未實機；被拒時跳什麼畫面未知，`wait_ready("is_quest_panel")` 可能先卡住 — `rank_quest.py:accept_daily_quests/start_quest` — 2026-12-23

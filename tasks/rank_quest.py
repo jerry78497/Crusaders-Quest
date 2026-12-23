@@ -12,7 +12,7 @@ import cv2
 
 from core import input as inp
 from core import vision
-from tasks import battle, daily, fishing, misc
+from tasks import battle, daily, fishing, misc, stage
 
 QUESTS_PATH = Path("data/rank_quests.csv")
 # todo: fixed margin for an unexplained overcount (席魯尼絲 counted 10, quest got 9) → find what drops TOUCH without a use
@@ -362,14 +362,14 @@ def runner(goto):
 def run_stage_quest(row):
     """Rank quest 完成某副本: the goal arrow opens the stage select; delegate the required runs."""
     vision.wait_ready("is_stage_boss_header", "is_stage_list_btn")
-    battle.delegate_battle(int(row["count"]))
+    stage.delegate_battle(int(row["count"]))
 
 
 @runner(goto=True)
 def run_chapter_quest(row):
     """Rank quest 完成章節關卡: the goal arrow opens 冒險; delegate the required runs at the 1-meat stage."""
-    battle.goto_cheapest_chapter_stage()
-    battle.delegate_battle(int(row["count"]))
+    stage.goto_cheapest_chapter_stage()
+    stage.delegate_battle(int(row["count"]))
 
 
 @runner(goto=False)
@@ -411,22 +411,22 @@ def run_fishing_quest(row):
 @runner(goto=False)
 def run_lord_quest(row):
     """Rank quest 使用領主技能: delegate 最後的審判 STAGE 03, whose auto battle fires the lord."""
-    battle.goto_judgment_stage3()
-    battle.delegate_battle(math.ceil(int(row["count"]) / LORD_USES_PER_RUN))
+    stage.goto_judgment_stage3()
+    stage.delegate_battle(math.ceil(int(row["count"]) / LORD_USES_PER_RUN))
 
 
 @runner(goto=False)
 def run_booster_quest(row):
     """Rank quest 使用加速器: delegate 最後的審判 STAGE 03 with 使用推助器 on, one run per use."""
-    battle.goto_judgment_stage3()
-    battle.delegate_battle(int(row["count"]), booster=True)
+    stage.goto_judgment_stage3()
+    stage.delegate_battle(int(row["count"]), booster=True)
 
 
 @runner(goto=False)
 def run_meat_quest(row):
     """Rank quest 使用肉: delegate 最後的審判 STAGE 03 until the meat spent covers the goal."""
-    battle.goto_judgment_stage3()
-    battle.delegate_battle(math.ceil(int(row["count"]) / MEAT_PER_JUDGMENT_RUN))
+    stage.goto_judgment_stage3()
+    stage.delegate_battle(math.ceil(int(row["count"]) / MEAT_PER_JUDGMENT_RUN))
 
 
 @runner(goto=False)
@@ -440,9 +440,9 @@ def run_friend_hero_quest(row):
     """Rank quest 使用好友的英雄: clear the 1-meat chapter stage once with a friend hero in place of member 1, on Auto."""
     inp.click_until("adventure", "is_adventure_portal")
     inp.click("adventure_portal_adventure")
-    battle.goto_cheapest_chapter_stage()
-    battle.prepare_stage()
-    battle.change_team(2)
+    stage.goto_cheapest_chapter_stage()
+    stage.prepare_stage()
+    stage.change_team(2)
     inp.click("prepare_member1")
     vision.wait_ready("is_prepare_member1_empty")
     inp.click_until("prepare_friend_tab", "is_friend_tab_sel")  # a first tap here was lost once (2026-12-22)
@@ -466,9 +466,9 @@ def run_friend_hero_quest(row):
 @runner(goto=False)
 def run_dungeon_key_quest(row):
     """Rank quest 使用地牢鑰匙: delegate 古代訓練場-4 with the 全自動 team (tab 1, second slot)."""
-    battle.goto_ancient_training_4()
-    battle.change_team(1, "second")
-    battle.delegate_runs(math.ceil(int(row["count"]) / KEYS_PER_TRAINING_RUN), dialog="delegate_training")
+    stage.goto_ancient_training_4()
+    stage.change_team(1, "second")
+    stage.delegate_runs(math.ceil(int(row["count"]) / KEYS_PER_TRAINING_RUN), dialog="delegate_training")
 
 
 @runner(goto=False)
@@ -481,10 +481,10 @@ def run_shard_quest(row):
 def run_goddess_quest(row):
     """Rank quest 使用女神○○ / 使用女神技能: use a goddess enough times at 古代訓練場-4, then let the lord clear the stage."""
     count = int(row["count"])
-    battle.goto_ancient_training_4()
-    battle.change_team(1)
+    stage.goto_ancient_training_4()
+    stage.change_team(1)
     if row["goal"] in GODDESS_SLOTS:  # 使用女神技能 takes any goddess: keep the team's own
-        battle.select_goddess(GODDESS_SLOTS[row["goal"]])
+        stage.select_goddess(GODDESS_SLOTS[row["goal"]])
     battle.check_battle_ready()
     battle.wait_until_battle_start()
     battle.set_auto(False)
@@ -500,8 +500,8 @@ def run_goddess_quest(row):
 def run_chain2_quest(row):
     """Rank quest 使用2連鎖方塊: fire leader 2-chains at 古代訓練場-4, then let the lord clear the stage."""
     count = int(row["count"])
-    battle.goto_ancient_training_4()
-    battle.change_team(1)
+    stage.goto_ancient_training_4()
+    stage.change_team(1)
     battle.check_battle_ready()
     battle.wait_until_battle_start()
     battle.set_auto(False)

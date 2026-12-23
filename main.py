@@ -10,7 +10,7 @@ import keyboard
 
 from core import input as inp
 from core import window
-from tasks import battle, daily, fishing, inventory, misc, rank_quest
+from tasks import battle, daily, fishing, inventory, misc, rank_quest, stage
 
 MODE_FLAGS = {"--record": "record", "--step": "step", "--show": "show"}
 SHOW = True  # True: magenta ring on each click + countdown on each wait, on Vysor (same as --show)
@@ -46,7 +46,7 @@ TASKS = {f.__name__: f for f in DAILY} | {
     "weapon_modification": misc.click_until_weapon_modification_seccess,
     "play_dungeon": battle.play_dungeon,
     "sell_fruits": inventory.sell_fruits,
-    "delegate_battle": battle.delegate_battle,
+    "delegate_battle": stage.delegate_battle,
     "run_goddess_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_goddess_quest),
     "run_stage_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_stage_quest),
     "run_chapter_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_chapter_quest),

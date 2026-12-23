@@ -77,3 +77,4 @@
 - 📦 [038 進化英雄支援＋好友英雄等執行器](notes/archive/038-hero-support-quest.md)：登記 18 條排名任務；新增 `run_hero_support_quest`（★4 篩選，試跑到送出前）、`run_friend_hero_quest`（實機完成）、`run_meat_quest`、`run_alchemy_quest`；`disable_auto` 改 `set_auto(on)`。順修接取對話框誤判成可領取、章節清單頂端判讀、陣容有空位時 `prepare_stage` 卡住。daily 實機驗過總力戰回城開面板、`accept_daily_quests` 捲動列接取。
 - 📦 [039 選女神點固定格](notes/archive/039-goddess-fixed-slot.md)：選九尾狐隊會換回賽拉，女神之屋順序固定；`select_goddess(slot)` 改點 `goddess_slot_1`～`8`（5–8 先拉到底），刪 8 張名字模板。實機每輪換隊＋選女神＋重開比對第一格，8/8 正確。
 - 📦 整理 `runs/`（輕量，無 note）：note 引用的 13 個時間戳資料夾改名 `<note 編號>-<slug>` 並更新 note 路徑；121 張 `unknown_quest-*.png` 收進 `runs/quest_dialogs/`；沒人引用的 12 個資料夾與舊 log 移到 `runs/_to_delete/`（165M，待使用者確認刪除）。DEV_WORKFLOW 收尾加錄影與截圖整理、精煉加文件同步。
+- 📦 [040 BACKLOG 離線修正](notes/archive/040-backlog-offline-fixes.md)：overnight 不開遊戲修 4 項並拆檔：結算不再誤點「重新」、目標數字要相同、接取後確認生效、開戰要連續兩次命中；`battle.py` 拆出 `battle_view.py`、`stage.py`（1502 張截圖判讀不變）。實機驗證都留在 BACKLOG。

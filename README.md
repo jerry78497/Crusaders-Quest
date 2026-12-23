@@ -158,7 +158,9 @@ core/          與遊戲無關的底層
   input.py       背景點擊、拖曳、等待、點到有反應為止（click_until）；--record / --step / --show 模式也在這裡
   overlay.py     畫在 Vysor 上的標記圈與倒數（--show 用）
 tasks/         遊戲流程
-  battle.py      戰鬥：方塊判讀、三消/單消、女神/領主、各戰鬥模式
+  battle.py      戰鬥流程：開戰/結算等待、三消/二消/單消打法、女神/領主、Auto、各戰鬥模式
+  battle_view.py 戰鬥畫面判讀（純函式）：方塊列顏色、領主量表、女神 TOUCH
+  stage.py       選關與準備畫面：前往關卡、換隊、選女神、準備（含果實滿賣出）、委託戰鬥
   daily.py       每日流程：領獎、果樹園、各模式的進場步驟
   fishing.py     釣魚
   inventory.py   倉庫整理：持有上限時賣果實
