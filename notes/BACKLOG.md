@@ -38,14 +38,13 @@
 - [coding] `is_battle_start` 曾在關卡標題卡命中、提早 5 秒放行：門檻 0.85 偏寬（存檔截圖戰鬥中 ≥0.94、非戰鬥最高 0.86），但沒有標題卡截圖。已改連續兩次命中（間隔 0.5 秒）＋30 秒逾時 raise（日常靈魂要塞、紅蓮之力 2026-12-23 實機正常放行、沒逾時；有沒有擋掉標題卡看不出來）；標題卡停超過 0.5 秒仍擋不住。下一步：`tools.snap` 存一張標題卡，再決定提高門檻或換點，之後把 `AUTO_SHOW_TIMEOUT` 改回 5 秒 — `battle.py:wait_until_battle_start`, `points.json:is_battle_start` — 2026-12-23
 
 - [coding] `is_quest_done` 委託回城後第一次確認回 False，但任務已 30/30；之後連讀 10 次標題都正確，原因未查明（團長嗎5，`run_until_done` 會因此多跑一輪）— `rank_quest.py:is_quest_done` — 2026-12-20
-- [coding] `scan_rank_quests` 同一天兩次掃描結果不同：第一次 8 條，約 10 分鐘後重掃 10 條（多了使用特殊技能3、海瑟拉最佳垂釣者!3，都在清單尾端）。可能是捲動漏讀，也可能是新任務剛好出現；另外掃描結果沒印已完成或未接取 — `rank_quest.py:walk_rank_rows/scan_rank_quests` — 2026-12-23
 - [coding] 點方塊 QTE 未求解，目前只等逾時：題目每次不同，要讀目標組與下排 8 格顏色再搜尋點法；點錯與不點同樣是張力從頭來，解出來拉得比較快（事實與 5 題樣本見 `notes/archive/005-fishing-qte.md`）— `fishing.py:pull_the_fish` — 2026-12-20
 - [coding] 靈魂要塞、紅蓮之力改走 `chain_battle` 未實機（靈魂要塞從盲點改成讀畫面，方塊列位置是否要 `block_dx` 沒確認過，讀成全空格就會一直不點；當天已打過），下次日常確認正常 — `battle.py:play_soul_fortress/play_primal_flames` — 2026-12-23
 
 ## B. 等任務（清單出現該任務時順便做）
 
 - 派遣進化英雄支援領主：接任務後 `run_hero_support_quest` 送出 ★4 英雄、任務計數未實機（流程已分段實機）— `misc.py:support_lord_heroes` — 2026-12-22
-- 使用1連鎖方塊、使用3連鎖方塊：`run_chain_quest` 已接上（`CHAIN_QUESTS`，戰鬥流程 2026-12-23 不接任務實機正常），任務標題與數量未登記、計數規則沒和遊戲對過；出現時登記 csv（「1連鎖方塊的基本功很重要2／使用1連鎖方塊／15」原本在表上，`3777dc3` 被改成 2連鎖那列，截圖 `data/screens/rank_detail_08.png` 進度 0/15），接任務跑一次看 `is_quest_done` — `rank_quests.csv`, `battle.py:CLICK_COUNTS` — 2026-12-23
+- 使用1連鎖方塊、使用3連鎖方塊：`run_chain_quest` 已接上（`CHAIN_QUESTS`，戰鬥流程 2026-12-23 不接任務實機正常），計數規則沒和遊戲對過；3連鎖的任務標題與數量未登記，出現時登記 csv（1連鎖方塊的基本功很重要2 已登記，依截圖 `data/screens/rank_detail_08.png`），接任務跑一次看 `is_quest_done` — `rank_quests.csv`, `battle.py:CLICK_COUNTS` — 2026-12-23
 
 ## C. 等狀態（遊戲出現該狀態時順便做）
 

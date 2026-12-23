@@ -25,6 +25,7 @@ title,goal,count,handling,runner
 我問你，你就是我的團長嗎?4,使用領主技能,25,done_by_script,run_lord_quest
 我問你，你就是我的團長嗎?5,使用領主技能,30,done_by_script,run_lord_quest
 2連鎖方塊的基本功很重要2,使用2連鎖方塊,15,done_by_script,run_chain_quest
+1連鎖方塊的基本功很重要2,使用1連鎖方塊,15,done_by_script,run_chain_quest
 唉唷…不小心手滑了,改造武器大成功,1,done_by_script,
 為了強大的技能,學習技能大成功,1,done_by_script,run_skill_quest
 更加強大的超凡武器3,於超凡武器上新增欄位,1,too_hard_to_script,
