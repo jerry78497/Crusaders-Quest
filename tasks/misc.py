@@ -1,7 +1,5 @@
 import random
 
-import keyboard
-
 from core import input as inp
 from core import vision
 
@@ -10,6 +8,7 @@ ALCHEMY_SCROLL_TRIES = 8  # the fruit list bottoms out after ~3 drags
 ALCHEMY_DRAG = (320, 420, 320, 180)  # x1, y1, x2, y2 over the recipe list
 LEARN_TRY_TIMEOUT = 60  # s per 直到大成功 run before stopping and learning again; one run took ~75 s (150 RANK points + 5,000 gold a try)
 SUPPORT_SLOTS = 5  # only the first row of the 英雄支援 list is registered (user: pick from the left of row 1)
+WEAPON_MOD_TIMEOUT = 600  # s for the game's own 至大成功 loop; one run took 11 tries in ~30 s (10,000 gold a try)
 
 
 def choose_fruit():
@@ -30,20 +29,6 @@ def detected_pause():
         print("暫停")
         return True
     return False
-
-
-def click_until_weapon_modification_seccess():
-    while not vision.see("is_weapon_modification_seccess"):
-        if keyboard.is_pressed("esc"):
-            print("偵測到中斷指令，退出點擊循環！")
-            break
-        r_s = random.uniform(-0.1, 0.1)
-        inp.click("weapon_modification_newWeapon")
-        inp.wait(0.3+r_s)
-    inp.wait(1.0)
-    inp.click("weapon_modification_newWeapon")
-    inp.wait(1.0)
-    inp.click("weapon_modification_ok")
 
 
 def bingo(delay):
@@ -178,6 +163,36 @@ def convert_ring_option():
     inp.click("RingOption_Convert_Retry_End")
     vision.wait_ready("is_ring_convert_dialog")
     inp.click("ring_convert_close")
+    vision.wait_ready("is_equip_list")
+    inp.click("quest_close")  # the 裝備 X sits where the quest panel X is
+    vision.wait_ready("is_quest_home")
+
+
+def modify_weapon():
+    """From town: 一般改造 the attack option of the first 4★ weapon until 大成功 (the game loops itself), keep it; back to town."""
+    inp.click_until("equip_btn", "is_equip_list")
+    inp.click("equip_filter_menu")  # the filter resets on every visit
+    vision.wait_ready("is_weapon_filter_menu")
+    inp.click("weapon_filter_star4")
+    vision.wait_ready("is_weapon_star4_on")
+    inp.click_until("equip_list_first", "is_weapon_upgrade_btn")
+    inp.click("weapon_mod_btn")
+    vision.wait_ready("is_weapon_mod_dialog")
+    inp.click("weapon_mod_attack")
+    vision.wait_ready("is_weapon_mod_method")
+    inp.click("weapon_mod_method_confirm")
+    vision.wait_ready("is_weapon_mod_until")
+    inp.click("weapon_mod_until_success")  # not remembered between runs (user)
+    vision.wait_ready("is_weapon_mod_until_on")
+    inp.click("weapon_mod_confirm")
+    vision.wait_ready("is_weapon_modification_seccess", timeout=WEAPON_MOD_TIMEOUT)
+    inp.click("weapon_modification_newWeapon")
+    vision.wait_ready("is_weapon_mod_after_sel")
+    inp.click("weapon_modification_ok")
+    vision.wait_ready("is_weapon_mod_result")
+    inp.click("weapon_mod_result_ok")
+    vision.wait_ready("is_weapon_mod_dialog")
+    inp.click("weapon_mod_close")
     vision.wait_ready("is_equip_list")
     inp.click("quest_close")  # the 裝備 X sits where the quest panel X is
     vision.wait_ready("is_quest_home")

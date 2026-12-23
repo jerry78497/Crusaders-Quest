@@ -861,5 +861,71 @@
   "is_support_filter_hero_off": {"x": 366, "y": 400, "target_rgb": [84, 72, 58], "tolerance": 0.95, "comment": "英雄支援-篩選「支援英雄」暗（關）"},
   "is_support_filter_star4_on": {"x": 302, "y": 374, "target_rgb": [118, 162, 62], "tolerance": 0.95, "comment": "英雄支援-篩選★4亮（綠）＝進化英雄；狀態會保留到下次"},
   "is_prepare_member1_empty": {"x": 225, "y": 150, "target_rgb": [48, 35, 30], "tolerance": 0.95, "comment": "戰鬥準備-隊伍第1格空（點頭像拿掉隊員後的剪影）"},
-  "is_friend_tab_sel": {"x": 700, "y": 212, "target_rgb": [213, 193, 156], "tolerance": 0.95, "comment": "戰鬥準備-好友分頁選中（亮米色）"}
+  "is_friend_tab_sel": {"x": 700, "y": 212, "target_rgb": [213, 193, 156], "tolerance": 0.95, "comment": "戰鬥準備-好友分頁選中（亮米色）"},
+  "is_weapon_mod_dialog": {
+    "x": 620,
+    "y": 290,
+    "target_rgb": [
+      201,
+      231,
+      232
+    ],
+    "tolerance": 0.95,
+    "comment": "武器改造視窗（攻擊改造的藍色武器改造鈕）"
+  },
+  "is_weapon_mod_method": {
+    "x": 310,
+    "y": 280,
+    "target_rgb": [
+      77,
+      183,
+      191
+    ],
+    "tolerance": 0.95,
+    "comment": "選擇改造方式（一般改造卡片已選，青綠）"
+  },
+  "is_weapon_mod_until": {
+    "x": 520,
+    "y": 203,
+    "target_rgb": [
+      221,
+      229,
+      185
+    ],
+    "tolerance": 0.95,
+    "comment": "一般改造確認框（至大成功為止連續改造 綠條）"
+  },
+  "is_weapon_mod_until_on": {
+    "x": 652,
+    "y": 205,
+    "target_rgb": [
+      157,
+      255,
+      90
+    ],
+    "tolerance": 0.95,
+    "comment": "至大成功為止連續改造 已勾（綠勾）"
+  },
+  "is_weapon_mod_after_sel": {
+    "x": 600,
+    "y": 450,
+    "target_rgb": [
+      157,
+      216,
+      84
+    ],
+    "tolerance": 0.95,
+    "comment": "選擇改造選項-已選改造後（確認變綠）"
+  },
+  "is_weapon_mod_result": {
+    "x": 790,
+    "y": 440,
+    "target_rgb": [
+      59,
+      200,
+      229
+    ],
+    "tolerance": 0.95,
+    "comment": "改造完成普勾斯對話（藍色確認）"
+  }
 }

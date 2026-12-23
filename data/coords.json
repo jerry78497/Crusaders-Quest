@@ -1002,5 +1002,40 @@
   "friend_slot2": {"x": 280, "y": 290, "comment": "戰鬥準備-好友分頁第一排第2格"},
   "friend_slot3": {"x": 346, "y": 290, "comment": "戰鬥準備-好友分頁第一排第3格"},
   "friend_slot4": {"x": 412, "y": 290, "comment": "戰鬥準備-好友分頁第一排第4格"},
-  "friend_slot5": {"x": 479, "y": 290, "comment": "戰鬥準備-好友分頁第一排第5格"}
+  "friend_slot5": {"x": 479, "y": 290, "comment": "戰鬥準備-好友分頁第一排第5格"},
+  "weapon_mod_btn": {
+    "x": 706,
+    "y": 331,
+    "comment": "武器展開-武器改造"
+  },
+  "weapon_mod_attack": {
+    "x": 601,
+    "y": 280,
+    "comment": "武器改造-攻擊改造的武器改造鈕"
+  },
+  "weapon_mod_method_confirm": {
+    "x": 546,
+    "y": 416,
+    "comment": "選擇改造方式-確認（預設一般改造）"
+  },
+  "weapon_mod_until_success": {
+    "x": 649,
+    "y": 198,
+    "comment": "一般改造-至大成功為止連續改造 勾選框"
+  },
+  "weapon_mod_confirm": {
+    "x": 549,
+    "y": 421,
+    "comment": "一般改造-確認"
+  },
+  "weapon_mod_result_ok": {
+    "x": 763,
+    "y": 433,
+    "comment": "改造完成普勾斯對話-確認"
+  },
+  "weapon_mod_close": {
+    "x": 655,
+    "y": 106,
+    "comment": "武器改造-X"
+  }
 }

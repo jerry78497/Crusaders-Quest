@@ -43,6 +43,7 @@
 
 ## B. 等任務（清單出現該任務時順便做）
 
+- 唉唷…不小心手滑了：接任務後 `run_weapon_mod_quest` 任務計數與 `is_quest_done` 未實機（`modify_weapon` 不接任務 2026-12-24 實機正常）— `rank_quest.py:run_weapon_mod_quest` — 2026-12-24
 - 派遣進化英雄支援領主：接任務後 `run_hero_support_quest` 送出 ★4 英雄、任務計數未實機（流程已分段實機）— `misc.py:support_lord_heroes` — 2026-12-22
 - 使用1連鎖方塊、使用3連鎖方塊：`run_chain_quest` 已接上（`CHAIN_QUESTS`，戰鬥流程 2026-12-23 不接任務實機正常），計數規則沒和遊戲對過；3連鎖的任務標題與數量未登記，出現時登記 csv（1連鎖方塊的基本功很重要2 已登記，依截圖 `data/screens/rank_detail_08.png`；1、3、4 照 wiki 補，未實機），接任務跑一次看 `is_quest_done` — `rank_quests.csv`, `battle.py:CLICK_COUNTS` — 2026-12-23
 

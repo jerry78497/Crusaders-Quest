@@ -30,7 +30,6 @@ RUN = [
     # lambda: fishing.fishing(50),
     # lambda: misc.bingo(1.5),
     # lambda: misc.get_revive_ring(100, 2),
-    # misc.click_until_weapon_modification_seccess,
     # lambda: battle.play_dungeon(6),
 ]
 
@@ -43,7 +42,6 @@ TASKS = {f.__name__: f for f in DAILY} | {
     "fishing": fishing.fishing,
     "bingo": misc.bingo,
     "get_revive_ring": misc.get_revive_ring,
-    "weapon_modification": misc.click_until_weapon_modification_seccess,
     "play_dungeon": battle.play_dungeon,
     "sell_fruits": inventory.sell_fruits,
     "delegate_battle": stage.delegate_battle,
@@ -60,6 +58,8 @@ TASKS = {f.__name__: f for f in DAILY} | {
     "run_hero_support_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_hero_support_quest),
     "run_ring_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_ring_quest),
     "convert_ring_option": misc.convert_ring_option,
+    "run_weapon_mod_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_weapon_mod_quest),
+    "modify_weapon": misc.modify_weapon,
     "run_life_water_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_life_water_quest),
     "craft_success_fruit": misc.craft_success_fruit,
     "run_fishing_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_fishing_quest),

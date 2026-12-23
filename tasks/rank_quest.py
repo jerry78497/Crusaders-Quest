@@ -410,6 +410,12 @@ def run_ring_quest(row):
 
 
 @runner(goto=False)
+def run_weapon_mod_quest(row):
+    """Rank quest 改造武器大成功: modify the first 4★ weapon from town until 大成功; the goal arrow is not needed."""
+    misc.modify_weapon()
+
+
+@runner(goto=False)
 def run_life_water_quest(row):
     """Rank quest 使用生命淨水: craft enough 成功的果實 from town; the goal arrow is not needed."""
     misc.craft_success_fruit(math.ceil(int(row["count"]) / misc.LIFE_WATER_PER_FRUIT))
