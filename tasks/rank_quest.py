@@ -87,9 +87,33 @@ def scroll_list(rows):
 
 
 def claim_first():
-    """Claim the top quest; return "cap" if the daily count is used up, "rank_up" if RANK went up, else "claimed"."""
+    """Claim the top quest if finished; return None if it is not, else what claim_open returns."""
+    if not vision.match(vision.wait_ready("is_quest_panel", "is_rank_normal"), "is_rank_first_done"):
+        return None
     inp.click("rank_first_row")
-    if vision.wait_any("is_rank_claim_dialog", "is_rank_claim_grey") == "is_rank_claim_grey":
+    return claim_open(vision.wait_any("is_rank_claim_dialog", "is_rank_claim_grey"))
+
+
+def claim_first_common():
+    """Claim the topmost finished blue or plain quest, keeping purple and gold for an EVENT day; None if there is none."""
+    for y in walk_rank_rows():
+        dialog, row = open_row(y)
+        if dialog not in FINISHED_DIALOGS:
+            close_dialog()
+            return None
+        title = row["title"] if row else "unknown quest"
+        frame = vision.grab()
+        if not (vision.match(frame, "is_rank_badge_legend") or vision.match(frame, "is_rank_badge_hero")):
+            print(f"claim {title}")
+            return claim_open(dialog)
+        print(f"keep {title} for an EVENT day")
+        close_dialog()
+    return None  # every quest finished and rare
+
+
+def claim_open(dialog):
+    """Claim the quest whose finished dialog is open; return "cap" if the daily count is used up, "rank_up" if RANK went up, else "claimed"."""
+    if dialog == "is_rank_claim_grey":
         inp.click("quest_close")  # the dialog X sits where the panel X is
         vision.wait_ready("is_quest_panel")
         return "cap"
@@ -108,11 +132,14 @@ def claim_first():
 
 
 def complete_all():
-    """Claim finished quests from the top of the default-sorted list until none left or cap; return True if RANK went up."""
+    """Claim finished quests until none left or cap: all on an EVENT day, else only blue and plain; return True if RANK went up."""
     sort_list(reverse=False)
+    # EVENT doubles the quest exp of a claim, so purple and gold wait for it
+    event = vision.see("is_rank_event")
+    print(f"rank event: {'yes' if event else 'no'}")
+    claim_next = claim_first if event else claim_first_common
     ranked_up = False
-    while vision.match(vision.wait_ready("is_quest_panel", "is_rank_normal"), "is_rank_first_done"):
-        result = claim_first()
+    while result := claim_next():
         if result == "cap":
             print("daily completion cap reached")
             break

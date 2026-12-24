@@ -48,6 +48,7 @@
 
 ## C. 等狀態（遊戲出現該狀態時順便做）
 
+- 加倍日：`complete_all` 加倍日分支（紫金一起領）未實機；非加倍日留紫金已實機（046）— `rank_quest.py:complete_all` — 2026-12-25
 - 換行標題（團長嗎4）出現時：實機標題分數若低於 0.5 會變 unknown（表外任務擋下回 unknown 已於 2026-12-24 實機正常）— `rank_quest.py:read_quest_detail, TITLE_MIN_RATIO` — 2026-12-24
 
 - 果實超過 300：`prepare_stage` → `sell_fruits` 正常賣出未實機 — `stage.py:prepare_stage`, `inventory.py` — 2026-12-20
@@ -59,5 +60,4 @@
 > 來源：013 大框架、017 處理矩陣。
 
 - 放棄照處理矩陣擴大：`too_hard_to_script` 藍、無框放棄，紫金留著；目前 `reject_plain` 只看無框 — `rank_quest.py:reject_plain` — 2026-12-20
-- 紫金任務留到加倍日才領：目前 `complete_all` 非加倍日也全領（`is_rank_event` 已能判斷加倍日）— `rank_quest.py:complete_all` — 2026-12-22
 - 無人值守復原：任何一步卡住都要能回主畫面，目前 `wait_ready`/`wait_any` 只會逾時 raise — `core/vision.py` — 2026-12-20
