@@ -232,6 +232,37 @@ def craft_success_fruit(count):
     vision.wait_ready("is_quest_home")
 
 
+def feed_success_fruits(count):
+    """From town, feed count 成功的果實 to the first hero of 成長's fruit tab in one 食用, then return to town."""
+    inp.click_until("home_warehouse", "is_warehouse_menu")
+    inp.click("warehouse_growth")
+    # the tab may be remembered from the last visit
+    if vision.wait_any("is_growth_bread_tab", "is_growth_fruit_tab") == "is_growth_bread_tab":
+        inp.click("growth_fruit_tab")
+        vision.wait_ready("is_growth_fruit_tab")
+    inp.click("fruit_hero_first")
+    vision.wait_ready("is_fruit_detail")
+    # filter 大成功 + 普通 so 成功的果實 is the only card
+    inp.click("fruit_filter_menu")
+    vision.wait_ready("is_fruit_filter_menu")
+    inp.click("fruit_filter_big_success")
+    vision.wait_ready("is_fruit_big_success_on")
+    inp.click("fruit_filter_normal")
+    vision.wait_ready("is_fruit_normal_on")
+    inp.click("fruit_filter_menu")
+    vision.wait_ready("is_fruit_detail")
+    inp.click("fruit_card_first")
+    vision.wait_ready("is_fruit_eat_ready")
+    for _ in range(count - 1):  # each click adds one fruit
+        inp.wait(vision.MIN_CLICK_GAP)
+        inp.click("fruit_card_first")
+    inp.wait(vision.MIN_CLICK_GAP)
+    inp.click("fruit_eat")
+    vision.wait_ready("is_fruit_eat_idle")
+    inp.click("growth_close")
+    vision.wait_ready("is_quest_home")
+
+
 def ascend_weapon():
     """From town: identify one 陳舊 weapon, then ascend the first unequipped 4★ 超凡 weapon to 6★ (1,500 大難的碎片 in all); back to town."""
     inp.click_until("equip_btn", "is_equip_list")

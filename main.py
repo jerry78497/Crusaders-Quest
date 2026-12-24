@@ -58,6 +58,8 @@ TASKS = {f.__name__: f for f in DAILY} | {
     "run_hero_support_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_hero_support_quest),
     "run_ring_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_ring_quest),
     "convert_ring_option": misc.convert_ring_option,
+    "run_fruit_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_fruit_quest),
+    "feed_success_fruits": misc.feed_success_fruits,
     "run_weapon_mod_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_weapon_mod_quest),
     "modify_weapon": misc.modify_weapon,
     "run_life_water_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_life_water_quest),

@@ -1038,5 +1038,14 @@
     "y": 106,
     "comment": "武器改造-X"
   },
-  "bingo_prize_ok": {"x": 480, "y": 390, "comment": "賓果-獲得希望獎勵-確認"}
+  "bingo_prize_ok": {"x": 480, "y": 390, "comment": "賓果-獲得希望獎勵-確認"},
+  "home_warehouse": {"x": 446, "y": 425, "comment": "主畫面-倉庫"},
+  "warehouse_growth": {"x": 517, "y": 274, "comment": "倉庫選單-成長"},
+  "growth_fruit_tab": {"x": 545, "y": 118, "comment": "成長-果實分頁"},
+  "fruit_hero_first": {"x": 160, "y": 191, "comment": "成長-果實分頁-英雄清單第一隻"},
+  "fruit_filter_menu": {"x": 472, "y": 428, "comment": "成長-果實清單-篩選鈕（開關）"},
+  "fruit_filter_big_success": {"x": 380, "y": 272, "comment": "成長-果實篩選-大成功"},
+  "fruit_filter_normal": {"x": 239, "y": 228, "comment": "成長-果實篩選-普通"},
+  "fruit_card_first": {"x": 545, "y": 172, "comment": "成長-果實清單第一張卡（篩選後只剩成功的果實）"},
+  "fruit_eat": {"x": 783, "y": 425, "comment": "成長-果實-食用"}
 }

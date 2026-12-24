@@ -109,9 +109,9 @@ title,goal,count,handling,runner
 進化英雄前往支援1,派遣進化英雄支援領主,1,done_by_script,run_hero_support_quest
 進化英雄前往支援2,派遣進化英雄支援領主,2,done_by_script,run_hero_support_quest
 我朋友很多4,使用好友的英雄,1,done_by_script,run_friend_hero_quest
-神秘果實1,餵食果實,2,done_by_script,
-神秘果實2,餵食果實,3,done_by_script,
-神秘果實3,餵食果實,5,done_by_script,
+神秘果實1,餵食果實,2,done_by_script,run_fruit_quest
+神秘果實2,餵食果實,3,done_by_script,run_fruit_quest
+神秘果實3,餵食果實,5,done_by_script,run_fruit_quest
 唉唷…不小心手滑了,改造武器大成功,1,done_by_script,run_weapon_mod_quest
 變更戒指副選項1,轉換戒指選項,1,done_by_script,run_ring_quest
 變更戒指副選項2,轉換戒指選項,2,done_by_script,run_ring_quest

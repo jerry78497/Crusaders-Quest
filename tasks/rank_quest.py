@@ -395,6 +395,12 @@ def run_ring_quest(row):
 
 
 @runner(goto=False)
+def run_fruit_quest(row):
+    """Rank quest 餵食果實: feed 成功的果實 from town; the goal arrow is not needed."""
+    misc.feed_success_fruits(int(row["count"]))
+
+
+@runner(goto=False)
 def run_weapon_mod_quest(row):
     """Rank quest 改造武器大成功: modify the first 4★ weapon from town until 大成功; the goal arrow is not needed."""
     misc.modify_weapon()

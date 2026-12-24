@@ -84,3 +84,4 @@
 - 📦 刪除接取未生效的防禦碼（輕量，無 note）：接取一定生效、任務欄不會滿（會滿的是回報次數，使用者更正），刪掉 `accept_daily_quests` 的只試一次、`start_quest` 的接取未生效 raise 與「接取時已完成」跳過；017 Decisions 同步更正，BACKLOG 刪兩條。
 - 📦 [044 bingo 全自動](notes/archive/044-bingo-auto-prize.md)：階段二的手動輸入換成讀橘色線（大獎所在那一行或那一欄的格子會變橘），第 25 格才點大獎，拿完全部獎勵；點完自動按希望獎勵的確認。實機一盤判讀正確、確認鍵單獨驗過，兩者一次跑完的完整流程留在 BACKLOG。
 - 📦 [045 連鎖戰鬥結束判定加 1 秒寬限](notes/archive/045-chain-battle-end-grace.md)：`chain_battle` 改成連續 1 秒（`BATTLE_END_GRACE`）都沒看到暫停鍵才結束，原本一幀沒對到就結束。實機紅蓮之力 3（第六天魔王）打到 Boss 倒下才結束；靈魂要塞留在 BACKLOG。
+- 📦 神秘果實執行器（輕量，無 note）：新增 `feed_success_fruits`／`run_fruit_quest`，倉庫→成長→第一隻英雄，篩「大成功＋普通」只剩成功的果實，點 N 次後食用。登記 4 個表外 RANK 任務（雪原、阿修羅場、低劣的萬神殿、果實MAX）、戒指副選項接上 `run_ring_quest`。神秘果實1 接任務實機完成，3、5 顆留 BACKLOG。

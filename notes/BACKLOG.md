@@ -44,6 +44,8 @@
 - 派遣進化英雄支援領主：接任務後 `run_hero_support_quest` 送出 ★4 英雄、任務計數未實機（流程已分段實機）— `misc.py:support_lord_heroes` — 2026-12-22
 - 使用1連鎖方塊：`run_chain_quest` 計數規則沒和遊戲對過（3連鎖 2026-12-24 接任務實機完成）；1連鎖方塊的基本功很重要1、3、4 照 wiki 補，未實機，接任務跑一次看 `is_quest_done` — `rank_quests.csv`, `battle.py:CLICK_COUNTS` — 2026-12-23
 
+- 神秘果實1–3：`run_fruit_quest` 神秘果實1（2 顆）接任務實機完成（2026-12-25），3、5 顆未實機 — `misc.py:feed_success_fruits` — 2026-12-25
+
 ## C. 等狀態（遊戲出現該狀態時順便做）
 
 - 換行標題（團長嗎4）出現時：實機標題分數若低於 0.5 會變 unknown（表外任務擋下回 unknown 已於 2026-12-24 實機正常）— `rank_quest.py:read_quest_detail, TITLE_MIN_RATIO` — 2026-12-24

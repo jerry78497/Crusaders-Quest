@@ -928,5 +928,14 @@
     "tolerance": 0.95,
     "comment": "改造完成普勾斯對話（藍色確認）"
   },
-  "is_bingo_prize": {"x": 430, "y": 400, "target_rgb": [58, 199, 229], "tolerance": 0.95, "comment": "賓果-獲得希望獎勵-確認按鈕"}
+  "is_bingo_prize": {"x": 430, "y": 400, "target_rgb": [58, 199, 229], "tolerance": 0.95, "comment": "賓果-獲得希望獎勵-確認按鈕"},
+  "is_warehouse_menu": {"x": 560, "y": 243, "target_rgb": [40, 38, 38], "tolerance": 0.95, "comment": "倉庫選單（成長／物品／造型）展開"},
+  "is_growth_bread_tab": {"x": 470, "y": 108, "target_rgb": [243, 239, 217], "tolerance": 0.95, "comment": "成長-麵包分頁已選（分頁米白底）"},
+  "is_growth_fruit_tab": {"x": 520, "y": 106, "target_rgb": [243, 239, 217], "tolerance": 0.95, "comment": "成長-果實分頁已選（分頁米白底）"},
+  "is_fruit_detail": {"x": 300, "y": 213, "target_rgb": [41, 35, 20], "tolerance": 0.95, "comment": "成長-已選英雄（大成功率列深底；篩選選單開著時變更深）"},
+  "is_fruit_filter_menu": {"x": 268, "y": 130, "target_rgb": [245, 180, 89], "tolerance": 0.95, "comment": "成長-果實篩選選單開著（星級橘鈕）"},
+  "is_fruit_big_success_on": {"x": 410, "y": 262, "target_rgb": [252, 182, 84], "tolerance": 0.95, "comment": "成長-果實篩選-大成功已選（橘）"},
+  "is_fruit_normal_on": {"x": 225, "y": 222, "target_rgb": [253, 179, 81], "tolerance": 0.95, "comment": "成長-果實篩選-普通已選（橘）"},
+  "is_fruit_eat_ready": {"x": 800, "y": 430, "target_rgb": [59, 199, 230], "tolerance": 0.95, "comment": "成長-食用鈕藍（已選果實）"},
+  "is_fruit_eat_idle": {"x": 800, "y": 430, "target_rgb": [154, 151, 141], "tolerance": 0.95, "comment": "成長-食用鈕灰（未選果實）"}
 }
