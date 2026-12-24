@@ -71,6 +71,7 @@ title,goal,count,handling,runner
 2連鎖方塊的基本功很重要2,使用2連鎖方塊,15,done_by_script,run_chain_quest
 2連鎖方塊的基本功很重要3,使用2連鎖方塊,20,done_by_script,run_chain_quest
 2連鎖方塊的基本功很重要4,使用2連鎖方塊,50,done_by_script,run_chain_quest
+3連鎖方塊的基本功很重要1,使用3連鎖方塊,10,done_by_script,run_chain_quest
 使用特殊技能1,使用特殊技能,5,done_by_script,run_chain_quest
 使用特殊技能2,使用特殊技能,10,done_by_script,run_chain_quest
 使用特殊技能3,使用特殊技能,15,done_by_script,run_chain_quest
@@ -88,6 +89,7 @@ title,goal,count,handling,runner
 進入地牢!5,使用地牢鑰匙,30,done_by_script,run_dungeon_key_quest
 進入地牢!6,使用地牢鑰匙,100,done_by_script,run_dungeon_key_quest
 進入地牢!7,使用地牢鑰匙,150,done_by_script,run_dungeon_key_quest
+使用加速器1,使用加速器,1,done_by_script,run_booster_quest
 使用加速器!4,使用加速器,5,done_by_script,run_booster_quest
 使用生命淨水1,使用生命淨水,5,done_by_script,run_life_water_quest
 使用生命淨水2,使用生命淨水,10,done_by_script,run_life_water_quest
