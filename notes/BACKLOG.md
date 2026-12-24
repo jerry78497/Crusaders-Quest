@@ -51,7 +51,6 @@
 - 換行標題（團長嗎4）出現時：實機標題分數若低於 0.5 會變 unknown（表外任務擋下回 unknown 已於 2026-12-24 實機正常）— `rank_quest.py:read_quest_detail, TITLE_MIN_RATIO` — 2026-12-24
 
 - 果實超過 300：`prepare_stage` → `sell_fruits` 正常賣出未實機 — `stage.py:prepare_stage`, `inventory.py` — 2026-12-20
-- 非加倍日：`is_rank_event`（排名分頁上方 EVENT 黃字）應不命中，未實機（加倍日 2026-12-21 已驗命中）— `points.json:is_rank_event` — 2026-12-21
 - 靈魂要塞次數重置後：`chain_battle` 改 1 秒寬限（045）後，`play_soul_fortress` 照常打完未實機 — `battle.py:chain_battle` — 2026-12-25
 - 釣魚中跳即興問答：`detect_cast_rod` 跳小窗提醒未實機 — `fishing.py:detect_cast_rod` — 2026-12-20
 
