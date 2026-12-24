@@ -792,7 +792,7 @@
   "is_team_second_sel": {"x": 342, "y": 200, "target_rgb": [125, 187, 85], "tolerance": 0.95, "comment": "選擇隊伍-第二格選中（綠框）"},
   "is_delegate_dialog": {"x": 308, "y": 230, "target_rgb": [242, 239, 217], "tolerance": 0.95, "comment": "委託戰鬥對話框（次數 - 鈕）"},
   "is_delegate_training_dialog": {"x": 308, "y": 271, "target_rgb": [245, 240, 217], "tolerance": 0.95, "comment": "古代訓練場委託戰鬥對話框（次數 - 鈕，沒有推助器）"},
-  "is_booster_on": {"x": 404, "y": 343, "target_rgb": [197, 225, 164], "tolerance": 0.95, "comment": "委託戰鬥-使用推助器已勾（綠勾）"},
+  "is_booster_on": {"x": 400, "y": 350, "target_rgb": [162, 255, 92], "tolerance": 0.95, "comment": "委託戰鬥-使用推助器已勾（綠勾中段實心綠；舊點 (404,343) 在勾邊緣，2026-12-25 只剩 0.894）"},
   "is_delegate_result": {"x": 425, "y": 91, "target_rgb": [178, 149, 52], "tolerance": 0.95, "comment": "委託戰鬥結果視窗（標題金字）"},
   "is_adventure_menu": {"x": 89, "y": 71, "target_rgb": [189, 186, 174], "tolerance": 0.95, "comment": "冒險畫面（標題「冒險」白字）"},
   "is_chapter_list": {"x": 57, "y": 55, "target_rgb": [222, 227, 217], "tolerance": 0.95, "comment": "章節清單畫面（標題「章節」白字）"},
