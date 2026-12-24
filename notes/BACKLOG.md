@@ -1,4 +1,4 @@
-# Backlog（待處理的專案問題）
+﻿# Backlog（待處理的專案問題）
 
 > **只收 coding 過程中發現、當下無法馬上解決的專案問題（架構、程式碼）。** 其他問題不放這裡。
 > 問題解決或移進 note 後就刪掉；一個問題只放在一個地方（見 `DOC_COLLABORATION.md` §原則 1）。
@@ -41,10 +41,8 @@
 
 ## B. 等任務（清單出現該任務時順便做）
 
-- 派遣進化英雄支援領主：接任務後 `run_hero_support_quest` 送出 ★4 英雄、任務計數未實機（流程已分段實機）— `misc.py:support_lord_heroes` — 2026-12-22
+- ⚠ 派遣進化英雄支援領主：接任務後 `run_hero_support_quest` 送出 ★4 英雄、任務計數未實機；047 起篩選依 `evolved` 切換並改排序 ▲，篩選與排序的點擊都沒實機（專業支援英雄1 跑時狀態已對，沒點到）。跑過進化英雄後，下次專業支援英雄也要看切回支援英雄篩選 — `misc.py:support_lord_heroes` — 2026-12-25
 - 使用1連鎖方塊：`run_chain_quest` 計數規則沒和遊戲對過（3連鎖 2026-12-24 接任務實機完成）；1連鎖方塊的基本功很重要1、3、4 照 wiki 補，未實機，接任務跑一次看 `is_quest_done` — `rank_quests.csv`, `battle.py:CLICK_COUNTS` — 2026-12-23
-
-- 神秘果實1–3：`run_fruit_quest` 神秘果實1（2 顆）接任務實機完成（2026-12-25），3、5 顆未實機 — `misc.py:feed_success_fruits` — 2026-12-25
 
 ## C. 等狀態（遊戲出現該狀態時順便做）
 

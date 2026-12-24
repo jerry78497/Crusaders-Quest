@@ -356,8 +356,9 @@ def learn_skill():
     vision.wait_ready("is_quest_home")
 
 
-def support_lord_heroes(count):
-    """From town: send the first `count` 進化英雄 (★4 filter) to 領主支援, then back to town."""
+def support_lord_heroes(count, evolved):
+    """From town: send `count` heroes, fewest ★ first, to 領主支援, then back to town.
+    evolved=True sends 進化英雄 (★4 filter alone), False sends 支援英雄 (支援英雄 filter alone)."""
     if count > SUPPORT_SLOTS:
         raise RuntimeError(f"支援英雄要 {count} 隻，只登記了第一排 {SUPPORT_SLOTS} 格")
     inp.click_until("home_lord", "is_lord_panel")
@@ -369,16 +370,18 @@ def support_lord_heroes(count):
         inp.click("support_reward_ok")
         vision.wait_ready("is_hero_support_panel")
     inp.click("support_filter_menu")
-    # filters stay as last left and stack: 進化英雄 are the ★4 filter alone (user); a blind click can toggle one off
+    # filters stay as last left and stack, so set each one; a blind click can toggle one off
     frame = vision.wait_ready("is_support_filter_menu")
-    if vision.match(frame, "is_support_filter_on"):
-        inp.click("support_filter_hero")
-        vision.wait_ready("is_support_filter_hero_off")
-    if not vision.match(frame, "is_support_filter_star4_on"):
-        inp.click("support_filter_star4")
-        vision.wait_ready("is_support_filter_star4_on")
+    for toggle, on, off, want_on in (("support_filter_hero", "is_support_filter_on", "is_support_filter_hero_off", not evolved),
+                                     ("support_filter_star4", "is_support_filter_star4_on", "is_support_filter_star4_off", evolved)):
+        if vision.match(frame, on) != want_on:
+            inp.click(toggle)
+            frame = vision.wait_ready(on if want_on else off)
     inp.click("support_slot1")  # with the menu open, a hero click only closes the menu
-    vision.wait_ready("is_support_filter_closed")
+    # the sort direction is kept too; ascending puts the fewest ★ first (user: send the lowest first)
+    if not vision.match(vision.wait_ready("is_support_filter_closed"), "is_support_sort_asc"):
+        inp.click("support_sort_dir")
+        vision.wait_ready("is_support_sort_asc")
     for i in range(1, count + 1):
         inp.click(f"support_slot{i}")
         vision.wait_ready(f"is_support_slot{i}_sel")

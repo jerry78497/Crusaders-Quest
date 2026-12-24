@@ -996,6 +996,7 @@
   "support_reward": {"x": 293, "y": 337, "comment": "英雄支援-追加支援獎勵"},
   "support_reward_ok": {"x": 762, "y": 435, "comment": "英雄支援-獲得獎勵-確認"},
   "support_filter_star4": {"x": 311, "y": 366, "comment": "英雄支援-篩選面板-★4"},
+  "support_sort_dir": {"x": 508, "y": 421, "comment": "英雄支援-排序方向鈕（▼/▲ 切換）"},
   "prepare_member1": {"x": 225, "y": 147, "comment": "戰鬥準備-隊伍第1格頭像（點一下拿掉隊員）"},
   "prepare_friend_tab": {"x": 735, "y": 218, "comment": "戰鬥準備-好友分頁"},
   "friend_slot1": {"x": 213, "y": 290, "comment": "戰鬥準備-好友分頁第一排第1格"},

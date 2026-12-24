@@ -862,6 +862,9 @@
   "is_support_reward_popup": {"x": 740, "y": 430, "target_rgb": [60, 198, 229], "tolerance": 0.95, "comment": "英雄支援-獲得獎勵視窗（確認鈕藍）"},
   "is_support_filter_hero_off": {"x": 366, "y": 400, "target_rgb": [84, 72, 58], "tolerance": 0.95, "comment": "英雄支援-篩選「支援英雄」暗（關）"},
   "is_support_filter_star4_on": {"x": 302, "y": 374, "target_rgb": [118, 162, 62], "tolerance": 0.95, "comment": "英雄支援-篩選★4亮（綠）＝進化英雄；狀態會保留到下次"},
+  "is_support_filter_star4_off": {"x": 302, "y": 374, "target_rgb": [84, 71, 59], "tolerance": 0.95, "comment": "英雄支援-篩選★4暗（關）"},
+  "is_support_sort_desc": {"x": 504, "y": 418, "target_rgb": [231, 193, 51], "tolerance": 0.95, "comment": "英雄支援-排序 ▼ 降冪（黃）；▲ 時這點是暗底"},
+  "is_support_sort_asc": {"x": 504, "y": 422, "target_rgb": [226, 192, 45], "tolerance": 0.95, "comment": "英雄支援-排序 ▲ 升冪（黃）；▼ 時這點是暗底"},
   "is_prepare_member1_empty": {"x": 225, "y": 150, "target_rgb": [48, 35, 30], "tolerance": 0.95, "comment": "戰鬥準備-隊伍第1格空（點頭像拿掉隊員後的剪影）"},
   "is_friend_tab_sel": {"x": 700, "y": 212, "target_rgb": [213, 193, 156], "tolerance": 0.95, "comment": "戰鬥準備-好友分頁選中（亮米色）"},
   "is_weapon_mod_dialog": {

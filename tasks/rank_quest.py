@@ -474,8 +474,8 @@ def run_meat_quest(row):
 
 @runner(goto=False)
 def run_hero_support_quest(row):
-    """Rank quest 派遣進化英雄支援領主: send support heroes to the lord from town; the goal arrow is not needed."""
-    misc.support_lord_heroes(int(row["count"]))
+    """Rank quests 派遣進化/支援英雄支援領主: send heroes to the lord from town; the goal arrow is not needed."""
+    misc.support_lord_heroes(int(row["count"]), evolved="進化" in row["goal"])
 
 
 @runner(goto=False)
