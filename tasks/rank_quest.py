@@ -417,8 +417,8 @@ def run_skill_quest(row):
 
 @runner(goto=True)
 def run_ring_quest(row):
-    """Rank quest 轉換戒指選項: the goal arrow opens 裝備's ring tab; convert one ring option."""
-    misc.convert_ring_option()
+    """Rank quest 轉換戒指選項: the goal arrow opens 裝備's ring tab; convert a ring option count times."""
+    misc.convert_ring_option(int(row["count"]))
 
 
 @runner(goto=False)

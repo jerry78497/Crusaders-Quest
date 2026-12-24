@@ -86,3 +86,4 @@
 - 📦 [045 連鎖戰鬥結束判定加 1 秒寬限](notes/archive/045-chain-battle-end-grace.md)：`chain_battle` 改成連續 1 秒（`BATTLE_END_GRACE`）都沒看到暫停鍵才結束，原本一幀沒對到就結束。實機紅蓮之力 3（第六天魔王）打到 Boss 倒下才結束；靈魂要塞留在 BACKLOG。
 - 📦 神秘果實執行器（輕量，無 note）：新增 `feed_success_fruits`／`run_fruit_quest`，倉庫→成長→第一隻英雄，篩「大成功＋普通」只剩成功的果實，點 N 次後食用。登記 4 個表外 RANK 任務（雪原、阿修羅場、低劣的萬神殿、果實MAX）、戒指副選項接上 `run_ring_quest`。神秘果實1 接任務實機完成，3、5 顆留 BACKLOG。
 - 📦 [046 紫金任務留到加倍日才領](notes/archive/046-hold-rare-claims.md)：`complete_all` 先看 `is_rank_event`，非加倍日開對話框看徽章字條，跳過紫金、只領藍與無框；加倍日照舊全領。非加倍日實機紫色萬神殿留著、無框神秘果實1 被領；加倍日分支留 BACKLOG。
+- 📦 戒指轉換照任務次數連轉（輕量，無 note）：`convert_ring_option(times)` 在同一轉換框連轉，用滿次數那次只有「確認」也能接；`run_ring_quest` 傳 `count`。`is_ring_convert_dialog` 換到標題列右側米白底（舊點只剩 0.947）。登記完成阿修羅場!2、完成第2季宮廷城門前。實機從戒指分頁轉 3 次（含初始化）正常；`run_script_quests` 跑完戒指2、阿修羅場!2、宮廷城門前。

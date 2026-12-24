@@ -6,6 +6,7 @@ title,goal,count,handling,runner
 完成第2季陳國街市,完成第2季陳國街市,3,done_by_script,run_stage_quest
 完成第2季皇帝的居所,完成格蘭賈帝國的皇帝,3,done_by_script,run_stage_quest
 完成第2季皇城庭院,完成銅鐵意志,3,done_by_script,run_stage_quest
+完成第2季宮廷城門前,完成忠誠的形態,3,done_by_script,run_stage_quest
 完成天空的實驗船!1,完成天界外圍,1,done_by_script,run_stage_quest
 完成伊甸瓦克舊城!1,完成伊甸瓦克舊城,1,done_by_script,run_stage_quest
 完成雄偉的皇城！1,完成雄偉的皇室,1,done_by_script,run_stage_quest
@@ -22,6 +23,7 @@ title,goal,count,handling,runner
 完成莊嚴的庭院!2,完成莊嚴的庭院,3,done_by_script,run_stage_quest
 完成疊疊山中!2,完成疊疊山中,3,done_by_script,run_stage_quest
 完成阿修羅場!1,完成阿修羅場,1,done_by_script,run_stage_quest
+完成阿修羅場!2,完成阿修羅場,3,done_by_script,run_stage_quest
 完成低劣的萬神殿!2,完成低劣的萬神殿,3,done_by_script,run_stage_quest
 打敗使徒L·塔羅斯1,打敗L·塔羅斯,3,done_by_script,run_stage_quest
 章節完成1,完成章節關卡,3,done_by_script,run_chapter_quest

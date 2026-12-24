@@ -135,8 +135,8 @@ def bake_magic_oven():
     vision.wait_ready("is_quest_home")
 
 
-def convert_ring_option():
-    """From 裝備's ring tab (the 轉換戒指選項 quest arrow's target): convert option 1 of the first unequipped 5★ ring, then back to town."""
+def convert_ring_option(times=1):
+    """From 裝備's ring tab (the 轉換戒指選項 quest arrow's target): convert option 1 of the first unequipped 5★ ring times times, then back to town."""
     vision.wait_ready("is_equip_list")
     inp.click("equip_filter_menu")  # the filter resets on every visit
     vision.wait_ready("is_ring_filter_menu")
@@ -147,24 +147,28 @@ def convert_ring_option():
     # a click on the list sometimes only closes the filter menu, sometimes also opens the ring
     inp.click_until("equip_list_first", "is_ring_detail")
     inp.click("ring_detail_convert")
-    # 轉換初始化 turns blue only when the ring's conversions are used up; it costs 3 普勾斯點數
-    if vision.match(vision.wait_ready("is_ring_convert_dialog"), "is_ring_initailize_blue"):
-        inp.click("RingOption_Convert_Initailze")
-        vision.wait_ready("is_ring_reset_confirm")
+    for _ in range(times):
+        # 轉換初始化 turns blue only when the ring's conversions are used up; it costs 3 普勾斯點數
+        if vision.match(vision.wait_ready("is_ring_convert_dialog"), "is_ring_initailize_blue"):
+            inp.click("RingOption_Convert_Initailze")
+            vision.wait_ready("is_ring_reset_confirm")
+            inp.click("ring_option_confirm")
+            vision.wait_ready("is_ring_option_retry_finish")
+            inp.click("RingOption_Convert_Initailze_ok")
+            vision.wait_ready("is_ring_convert_dialog")
+        inp.click("RingOption1_Convert")
+        # 品質轉換 costs 5 red items instead of 2,000 blue, so make sure 選項轉換 is the one selected
+        if not vision.match(vision.wait_ready("is_ring_mode_dialog"), "is_ring_mode_option_sel"):
+            inp.click("ring_mode_option")
+            vision.wait_ready("is_ring_mode_option_sel")
+        inp.click("ring_mode_confirm")
+        vision.wait_ready("is_ring_option_confirm")
         inp.click("ring_option_confirm")
-        vision.wait_ready("is_ring_option_retry_finish")
-        inp.click("RingOption_Convert_Initailze_ok")
-        vision.wait_ready("is_ring_convert_dialog")
-    inp.click("RingOption1_Convert")
-    # 品質轉換 costs 5 red items instead of 2,000 blue, so make sure 選項轉換 is the one selected
-    if not vision.match(vision.wait_ready("is_ring_mode_dialog"), "is_ring_mode_option_sel"):
-        inp.click("ring_mode_option")
-        vision.wait_ready("is_ring_mode_option_sel")
-    inp.click("ring_mode_confirm")
-    vision.wait_ready("is_ring_option_confirm")
-    inp.click("ring_option_confirm")
-    vision.wait_ready("is_ring_option_retry_green")
-    inp.click("RingOption_Convert_Retry_End")
+        # the conversion that uses up the ring's count shows only 確認, no 重新嘗試/結束
+        if vision.wait_any("is_ring_option_retry_green", "is_ring_option_retry_finish") == "is_ring_option_retry_green":
+            inp.click("RingOption_Convert_Retry_End")
+        else:
+            inp.click("RingOption_Convert_Initailze_ok")  # same 確認 button as the reset result
     vision.wait_ready("is_ring_convert_dialog")
     inp.click("ring_convert_close")
     vision.wait_ready("is_equip_list")

@@ -806,7 +806,7 @@
   "is_ring_unequipped_on": {"x": 444, "y": 148, "target_rgb": [124, 82, 25], "tolerance": 0.95, "comment": "戒指篩選-未裝備已選（橘）"},
   "is_ring_star5_on": {"x": 425, "y": 190, "target_rgb": [255, 181, 84], "tolerance": 0.95, "comment": "戒指篩選-★5已選（橘）"},
   "is_ring_detail": {"x": 790, "y": 318, "target_rgb": [82, 144, 147], "tolerance": 0.95, "comment": "戒指展開-轉換鈕（藍）"},
-  "is_ring_convert_dialog": {"x": 330, "y": 135, "target_rgb": [171, 163, 143], "tolerance": 0.95, "comment": "戒指轉換對話框（戒指選項 標題列）"},
+  "is_ring_convert_dialog": {"x": 470, "y": 135, "target_rgb": [243, 239, 217], "tolerance": 0.95, "comment": "戒指轉換對話框（戒指選項 標題列右側米白底；舊點 (330,135) 2026-12-25 只剩 0.947）"},
   "is_ring_mode_dialog": {"x": 420, "y": 415, "target_rgb": [251, 241, 236], "tolerance": 0.95, "comment": "選擇轉換方式（取消 橘鈕）"},
   "is_ring_mode_option_sel": {"x": 360, "y": 260, "target_rgb": [78, 183, 191], "tolerance": 0.95, "comment": "選擇轉換方式-選項轉換已選（藍卡）"},
   "is_ring_option_confirm": {"x": 500, "y": 380, "target_rgb": [198, 223, 224], "tolerance": 0.95, "comment": "選項轉換／初始化確認框-確認鈕（藍）"},
