@@ -1,6 +1,7 @@
 title,goal,count,handling,runner
 完成第1季森林關卡,完成森林關卡,3,done_by_script,run_stage_quest
 完成第1季火山關卡,完成火山關卡,3,done_by_script,run_stage_quest
+完成第1季雪原關卡,完成雪原普通關卡,3,done_by_script,run_stage_quest
 完成第2季皇宮,完成第2季皇宮,3,done_by_script,run_stage_quest
 完成第2季陳國街市,完成第2季陳國街市,3,done_by_script,run_stage_quest
 完成第2季皇帝的居所,完成格蘭賈帝國的皇帝,3,done_by_script,run_stage_quest
@@ -20,6 +21,8 @@ title,goal,count,handling,runner
 完成莊嚴的庭院!1,完成莊嚴的庭院,1,done_by_script,run_stage_quest
 完成莊嚴的庭院!2,完成莊嚴的庭院,3,done_by_script,run_stage_quest
 完成疊疊山中!2,完成疊疊山中,3,done_by_script,run_stage_quest
+完成阿修羅場!1,完成阿修羅場,1,done_by_script,run_stage_quest
+完成低劣的萬神殿!2,完成低劣的萬神殿,3,done_by_script,run_stage_quest
 打敗使徒L·塔羅斯1,打敗L·塔羅斯,3,done_by_script,run_stage_quest
 章節完成1,完成章節關卡,3,done_by_script,run_chapter_quest
 章節完成4,完成章節關卡,7,done_by_script,run_chapter_quest
@@ -110,9 +113,9 @@ title,goal,count,handling,runner
 神秘果實2,餵食果實,3,done_by_script,
 神秘果實3,餵食果實,5,done_by_script,
 唉唷…不小心手滑了,改造武器大成功,1,done_by_script,run_weapon_mod_quest
-變更戒指副選項1,轉換戒指選項,1,done_by_script,
-變更戒指副選項2,轉換戒指選項,2,done_by_script,
-變更戒指副選項3,轉換戒指選項,3,done_by_script,
+變更戒指副選項1,轉換戒指選項,1,done_by_script,run_ring_quest
+變更戒指副選項2,轉換戒指選項,2,done_by_script,run_ring_quest
+變更戒指副選項3,轉換戒指選項,3,done_by_script,run_ring_quest
 鬥技場挑戰!1,鬥技場對戰,1,done_by_script,
 鬥技場挑戰!3,鬥技場對戰,1,done_by_script,
 鬥技場熟客,鬥技場對戰,1,done_by_script,
@@ -165,4 +168,5 @@ title,goal,count,handling,runner
 具強大力量的石頭3,獲得刻印石,3,too_hard_to_script,
 英雄淨化!4,英雄淨化,1,too_hard_to_script,
 我試一次英雄訓練。,★6英雄訓練達MAX,1,too_hard_to_script,
+英雄!你變強了!,達成果實MAX,1,too_hard_to_script,
 更加強大的超凡武器3,於超凡武器上新增欄位,1,too_hard_to_script,
