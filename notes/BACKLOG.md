@@ -38,7 +38,6 @@
 - [coding] `is_battle_start` 曾在關卡標題卡命中、提早 5 秒放行：門檻 0.85 偏寬（存檔截圖戰鬥中 ≥0.94、非戰鬥最高 0.86），但沒有標題卡截圖。已改連續兩次命中（間隔 0.5 秒）＋30 秒逾時 raise（日常靈魂要塞、紅蓮之力 2026-12-23 實機正常放行、沒逾時；有沒有擋掉標題卡看不出來）；標題卡停超過 0.5 秒仍擋不住。下一步：`tools.snap` 存一張標題卡，再決定提高門檻或換點，之後把 `AUTO_SHOW_TIMEOUT` 改回 5 秒 — `battle.py:wait_until_battle_start`, `points.json:is_battle_start` — 2026-12-23
 
 - [coding] 點方塊 QTE 未求解，目前只等逾時：題目每次不同，要讀目標組與下排 8 格顏色再搜尋點法；點錯與不點同樣是張力從頭來，解出來拉得比較快（事實與 5 題樣本見 `notes/archive/005-fishing-qte.md`）— `fishing.py:pull_the_fish` — 2026-12-20
-- [coding] `chain_battle` 戰鬥中一幀沒對到暫停鍵就跳出：紅蓮之力 3（Boss 第六天魔王，火焰特效）Boss 剩 301K/380K 就印「連鎖戰鬥結束」，之後不點方塊也不放領主，戰鬥逾時失敗、回城失敗讓 `play_JJC` 的 adventure 點 8 次都沒反應。修法：連續約 1 秒都沒看到暫停鍵才判定結束 — `battle.py:chain_battle`, `points.json:is_battle_start` — 2026-12-24
 
 ## B. 等任務（清單出現該任務時順便做）
 
@@ -51,6 +50,7 @@
 
 - 果實超過 300：`prepare_stage` → `sell_fruits` 正常賣出未實機 — `stage.py:prepare_stage`, `inventory.py` — 2026-12-20
 - 非加倍日：`is_rank_event`（排名分頁上方 EVENT 黃字）應不命中，未實機（加倍日 2026-12-21 已驗命中）— `points.json:is_rank_event` — 2026-12-21
+- 靈魂要塞次數重置後：`chain_battle` 改 1 秒寬限（045）後，`play_soul_fortress` 照常打完未實機 — `battle.py:chain_battle` — 2026-12-25
 - 釣魚中跳即興問答：`detect_cast_rod` 跳小窗提醒未實機 — `fishing.py:detect_cast_rod` — 2026-12-20
 
 ## D. 排程框架（設計題，先對齊大方向再開 note）

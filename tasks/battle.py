@@ -70,6 +70,8 @@ GODDESS_RETRY_GAP = 2.0
 AUTO_SHOW_TIMEOUT = 20.0
 BATTLE_START_TIMEOUT = 30.0  # the old 20 × 1 s loop went on silently when it ran out; keep margin over it
 BATTLE_START_POLL = 0.5
+# s without the pause button before the battle counts as over: one missed frame (紅蓮之力 3 boss fire) ended it at 301K/380K
+BATTLE_END_GRACE = 1.0
 AUTO_TOGGLE_TIMEOUT = 3.0  # Auto turns brown well within this after a tap
 
 
@@ -102,11 +104,16 @@ def chain_battle(window, leader_color=None, kind=None, target=0, block_dx=0):
     unknown_deadline = 0
     counted = 0
     goddess_retry_at = 0
+    pause_seen_at = time.monotonic()
 
     while True:
         frame = vision.grab()
         if not (vision.match(frame, "is_battle_start") or vision.match(frame, "is_battle_warning")):
-            break
+            if time.monotonic() - pause_seen_at > BATTLE_END_GRACE:
+                break
+            inp.wait(0.1)
+            continue
+        pause_seen_at = time.monotonic()
         blocks = (battle_view.read_blocks(frame, battle_view.BLOCK0_RIGHT + block_dx) + "...")[:3]
         target_block = battle_view.pick_target(blocks[:window], leader)
         if kind == "special" and "s" in blocks:

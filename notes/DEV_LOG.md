@@ -83,3 +83,4 @@
 - 📦 [043 武器改造大成功執行器](notes/archive/043-weapon-mod-quest-runner.md)：新增 `modify_weapon`／`run_weapon_mod_quest`，勾「至大成功為止連續改造」交給遊戲跑，刪掉舊連點函式；不接任務實機一次大成功，接任務計數留 BACKLOG。
 - 📦 刪除接取未生效的防禦碼（輕量，無 note）：接取一定生效、任務欄不會滿（會滿的是回報次數，使用者更正），刪掉 `accept_daily_quests` 的只試一次、`start_quest` 的接取未生效 raise 與「接取時已完成」跳過；017 Decisions 同步更正，BACKLOG 刪兩條。
 - 📦 [044 bingo 全自動](notes/archive/044-bingo-auto-prize.md)：階段二的手動輸入換成讀橘色線（大獎所在那一行或那一欄的格子會變橘），第 25 格才點大獎，拿完全部獎勵；點完自動按希望獎勵的確認。實機一盤判讀正確、確認鍵單獨驗過，兩者一次跑完的完整流程留在 BACKLOG。
+- 📦 [045 連鎖戰鬥結束判定加 1 秒寬限](notes/archive/045-chain-battle-end-grace.md)：`chain_battle` 改成連續 1 秒（`BATTLE_END_GRACE`）都沒看到暫停鍵才結束，原本一幀沒對到就結束。實機紅蓮之力 3（第六天魔王）打到 Boss 倒下才結束；靈魂要塞留在 BACKLOG。
