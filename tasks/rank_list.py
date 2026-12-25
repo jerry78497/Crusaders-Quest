@@ -14,6 +14,7 @@ from tasks import daily
 QUESTS_PATH = Path("data/rank_quests.csv")
 GOAL_MIN_RATIO = 0.6  # OCR misreads ~1 char per goal (ratio >= 0.8); an unknown goal scores far lower
 TITLE_MIN_RATIO = 0.5  # a wrapped title reads half garbled (團長嗎4 0.56); the closest-title check rules out near rows
+LOOKALIKE_NAMES = ("賽拉", "貝拉")  # one character apart: with one unregistered, its quest fuzzy-matches the other's row
 TITLE_THRESHOLD = 140  # drops the title shadow, which Tesseract fills into the strokes; 120-160 all read right
 TITLE_THRESHOLDS = (TITLE_THRESHOLD, 120, 130, 150)  # the lone 1 of 與女神同行 1 drops out at a different threshold each frame; 100 reads 嗎? as 2
 ROW_PITCH = 62  # px between rank list rows
@@ -210,7 +211,9 @@ def read_quest_detail(frame):
         scores = {title_body(row["title"]): SequenceMatcher(None, title_body(title), title_body(row["title"])).ratio()
                   for row in quest_table()}
         title_score = scores[title_body(rows[0]["title"])]
-        if title_score == max(scores.values()) and title_score >= TITLE_MIN_RATIO:
+        # "in", not equality: OCR adds stray characters around the name (上貝拉, 使用女神貝拉%)
+        names_read = all(name in title and name in goal for name in LOOKALIKE_NAMES if name in best)
+        if names_read and title_score == max(scores.values()) and title_score >= TITLE_MIN_RATIO:
             return rows[0]
     path = inp.save_frame("unknown_quest", frame)
     print(f"unknown quest: title={title!r} goal={goal!r} best={best!r} ({score:.2f}), saved {path}")
