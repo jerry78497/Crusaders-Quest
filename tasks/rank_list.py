@@ -22,8 +22,8 @@ LAST_ROW_Y = ROW_Y[3] + ROW_PITCH // 2  # lowest clickable row centre; the list 
 SCROLL_X = 640
 SCROLL_HOLD = 0.8  # hold before release: the list lags while 任務完成! banners flash (user); 0.4 matched slightly worse
 SCROLL_PRESS_HOLD = 0.3  # wait after pressing, same reason
-BADGE_AREA = (slice(170, 460), slice(430, 536))  # RANK badge and portrait: differ per row, unlike the 任務完成! banner
-SCROLL_STRIP = 150  # px of BADGE_AREA matched after a scroll; 100 was off by a whole row. Caps the shift at 140 (113-129 seen)
+BADGE_AREA = (slice(176, 444), slice(430, 536))  # RANK badge and portrait: differ per row, unlike the 任務完成! banner; inside the fixed panel border
+MAX_SHIFT = 138  # px, 113-129 seen; a larger shift overlaps under 2 rows and look-alike rows score close to the right one
 UNMOVED_MIN = 0.95  # BADGE_AREA before vs after a drag: unmoved >= 0.9997, moved <= 0.725
 SCROLL_TOP_TRIES = 5  # each drag moves ~3.5 rows; a 20-row list is back at the top in 5
 FINISHED_DIALOGS = ("is_rank_claim_dialog", "is_rank_claim_grey")  # grey 結束 = RANK daily cap, still finished
@@ -55,14 +55,20 @@ def scroll_to_top():
     raise RuntimeError(f"排名清單拖了 {SCROLL_TOP_TRIES} 次仍在移動，回不到頂端")
 
 
+def find_shift(before, after):
+    """Return how many px the list moved up between two BADGE_AREA crops."""
+    # score every row both crops show: the bottom two alone can look like the two next to them
+    return max(range(MAX_SHIFT + 1), key=lambda shift: cv2.matchTemplate(
+        after[:len(after) - shift], before[shift:], cv2.TM_CCOEFF_NORMED)[0, 0])
+
+
 def scroll_list():
     """Scroll the rank list down by about 2 rows; return how far it moved in px, 0 at the bottom.
 
     The drag lands short and uneven (113-129 px), so place rows by the returned shift."""
     before = vision.grab()[BADGE_AREA]
     drag_list(ROW_Y[3], ROW_Y[1])
-    found = cv2.matchTemplate(vision.grab()[BADGE_AREA], before[-SCROLL_STRIP:], cv2.TM_CCOEFF_NORMED)
-    return len(before) - SCROLL_STRIP - cv2.minMaxLoc(found)[3][1]
+    return find_shift(before, vision.grab()[BADGE_AREA])
 
 
 def claim_first():

@@ -41,7 +41,6 @@
 
 - [coding] 賽拉／貝拉任務名只差一字，模糊比對可能互認：缺賽拉 4 列時「賽拉4」認成「貝拉4」，打了 3 場沒進度（已補列，實機讀對）。只需針對這一組防範（例：兩者要求名字完全相符，否則回 unknown），其他任務不改 — `rank_list.py:read_quest_detail` — 2026-12-25
 
-- [coding] `scroll_list` 位移仍會差一列而靜默漏掉任務（048 修過但沒根治）：實際 128 px 算成 66（分數 0.798 對 0.854），跳過準備戰鬥2，`is_quest_done` 因此把已完成判成沒完成；漏列也可能讓 `accept_daily_quests` 少接任務。樣本 `runs/scroll_shift/before.png`、`after.png` — `rank_list.py:scroll_list` — 2026-12-25
 
 ## B. 等任務（清單出現該任務時順便做）
 
