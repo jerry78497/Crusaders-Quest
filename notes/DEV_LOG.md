@@ -88,3 +88,4 @@
 - 📦 [046 紫金任務留到加倍日才領](notes/archive/046-hold-rare-claims.md)：`complete_all` 先看 `is_rank_event`，非加倍日開對話框看徽章字條，跳過紫金、只領藍與無框；加倍日照舊全領。非加倍日實機紫色萬神殿留著、無框神秘果實1 被領；加倍日分支留 BACKLOG。
 - 📦 戒指轉換照任務次數連轉（輕量，無 note）：`convert_ring_option(times)` 在同一轉換框連轉，用滿次數那次只有「確認」也能接；`run_ring_quest` 傳 `count`。`is_ring_convert_dialog` 換到標題列右側米白底（舊點只剩 0.947）。登記完成阿修羅場!2、完成第2季宮廷城門前。實機從戒指分頁轉 3 次（含初始化）正常；`run_script_quests` 跑完戒指2、阿修羅場!2、宮廷城門前。
 - 📦 [047 專業支援英雄](notes/archive/047-pro-support-quest.md)：`support_lord_heroes` 加 `evolved` 切篩選、排序一律 ▲ 先送低星，與進化英雄共用流程。專業支援英雄1 實機完成；篩選／排序切換點擊留 BACKLOG。
+- 📦 `DAILY` 補上排名任務（輕量，無 note）：`python main.py all` 開頭跑 `manage_rank_quests`、結尾跑 `run_script_quests`。登記賽拉 4 列（缺列時被認成貝拉）、禮尚往來3；煉金術!3 改為 7 個。靈魂要塞 1 秒寬限實機通過。

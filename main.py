@@ -33,9 +33,9 @@ RUN = [
     # lambda: battle.play_dungeon(6),
 ]
 
-DAILY = [rank_quest.accept_daily_quests, daily.collect_friends_reward, daily.collect_shop_reward, daily.orchard_harvest,
-         daily.play_soul_fortress, daily.play_primal_flames, daily.play_JJC, daily.play_MaximumAttack,
-         daily.collect_quest_reward]
+DAILY = [rank_quest.manage_rank_quests, rank_quest.accept_daily_quests, daily.collect_friends_reward,
+         daily.collect_shop_reward, daily.orchard_harvest, daily.play_soul_fortress, daily.play_primal_flames,
+         daily.play_JJC, daily.play_MaximumAttack, daily.collect_quest_reward, rank_quest.run_script_quests]
 
 TASKS = {f.__name__: f for f in DAILY} | {
     "all": lambda: [f() for f in DAILY],

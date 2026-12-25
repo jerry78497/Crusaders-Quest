@@ -39,6 +39,10 @@
 
 - [coding] 點方塊 QTE 未求解，目前只等逾時：題目每次不同，要讀目標組與下排 8 格顏色再搜尋點法；點錯與不點同樣是張力從頭來，解出來拉得比較快（事實與 5 題樣本見 `notes/archive/005-fishing-qte.md`）— `fishing.py:pull_the_fish` — 2026-12-20
 
+- [coding] 賽拉／貝拉任務名只差一字，模糊比對可能互認：缺賽拉 4 列時「賽拉4」認成「貝拉4」，打了 3 場沒進度（已補列，實機讀對）。只需針對這一組防範（例：兩者要求名字完全相符，否則回 unknown），其他任務不改 — `rank_quest.py:read_quest_detail` — 2026-12-25
+
+- [架構] 留到加倍日的紫金已完成任務堆在清單上方，每輪掃描／接取／回報都重點一遍，效率低。初步想法（使用者，細節未討論）：記「跳過前 N 格」，接取與回報直接略過；新增一個留置就 N+1，重跑 `run_script_quests` 歸零重算 — `rank_quest.py:tidy_rank_list, claim_first_common, start_quest` — 2026-12-25
+
 ## B. 等任務（清單出現該任務時順便做）
 
 - ⚠ 派遣進化英雄支援領主：接任務後 `run_hero_support_quest` 送出 ★4 英雄、任務計數未實機；047 起篩選依 `evolved` 切換並改排序 ▲，篩選與排序的點擊都沒實機（專業支援英雄1 跑時狀態已對，沒點到）。跑過進化英雄後，下次專業支援英雄也要看切回支援英雄篩選 — `misc.py:support_lord_heroes` — 2026-12-25
@@ -50,7 +54,6 @@
 - 換行標題（團長嗎4）出現時：實機標題分數若低於 0.5 會變 unknown（表外任務擋下回 unknown 已於 2026-12-24 實機正常）— `rank_quest.py:read_quest_detail, TITLE_MIN_RATIO` — 2026-12-24
 
 - 果實超過 300：`prepare_stage` → `sell_fruits` 正常賣出未實機 — `stage.py:prepare_stage`, `inventory.py` — 2026-12-20
-- 靈魂要塞次數重置後：`chain_battle` 改 1 秒寬限（045）後，`play_soul_fortress` 照常打完未實機 — `battle.py:chain_battle` — 2026-12-25
 - 釣魚中跳即興問答：`detect_cast_rod` 跳小窗提醒未實機 — `fishing.py:detect_cast_rod` — 2026-12-20
 
 ## D. 排程框架（設計題，先對齊大方向再開 note）

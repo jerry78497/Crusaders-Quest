@@ -35,6 +35,10 @@ title,goal,count,handling,runner
 與女神同行3,使用女神技能,15,done_by_script,run_goddess_quest
 與女神同行4,使用女神技能,20,done_by_script,run_goddess_quest
 與女神同行5,使用女神技能,50,done_by_script,run_goddess_quest
+賽拉!就決定是你了!1,使用女神賽拉,5,done_by_script,run_goddess_quest
+賽拉!就決定是你了!2,使用女神賽拉,10,done_by_script,run_goddess_quest
+賽拉!就決定是你了!3,使用女神賽拉,15,done_by_script,run_goddess_quest
+賽拉!就決定是你了!4,使用女神賽拉,30,done_by_script,run_goddess_quest
 菲蕾絲蒂娜!就決定是你了!1,使用女神菲蕾絲蒂娜,5,done_by_script,run_goddess_quest
 菲蕾絲蒂娜!就決定是你了!2,使用女神菲蕾絲蒂娜,10,done_by_script,run_goddess_quest
 菲蕾絲蒂娜!就決定是你了!3,使用女神菲蕾絲蒂娜,15,done_by_script,run_goddess_quest
@@ -103,7 +107,7 @@ title,goal,count,handling,runner
 麵包店修老師,使用火爐,1,done_by_script,run_oven_quest
 火爐就拜託了4,使用神奇火爐,1,done_by_script,run_oven_quest
 火爐就拜託了5,使用神奇火爐,2,done_by_script,run_oven_quest
-進行煉金術!3,煉金術工房合成,3,done_by_script,run_alchemy_quest
+進行煉金術!3,煉金術工房合成,7,done_by_script,run_alchemy_quest
 為了強大的技能,學習技能大成功,1,done_by_script,run_skill_quest
 海瑟拉最佳垂釣者!2,捕魚,3,done_by_script,run_fishing_quest
 海瑟拉最佳垂釣者!3,捕魚,5,done_by_script,run_fishing_quest
@@ -122,6 +126,7 @@ title,goal,count,handling,runner
 鬥技場挑戰!1,鬥技場對戰,1,done_by_script,
 鬥技場挑戰!3,鬥技場對戰,1,done_by_script,
 鬥技場熟客,鬥技場對戰,1,done_by_script,
+禮尚往來3,贈予好友榮譽,15,done_by_daily,
 每日任務!1,完成每日任務,3,done_by_daily,
 每日任務!2,完成每日任務,4,done_by_daily,
 每日任務!3,完成每日任務,5,done_by_daily,
