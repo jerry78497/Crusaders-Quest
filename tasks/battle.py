@@ -6,7 +6,6 @@ import keyboard
 from core import input as inp
 from core import vision
 from tasks import battle_view
-from tasks.misc import detected_question
 
 
 def get_leader_color():
@@ -24,6 +23,7 @@ def get_leader_color():
 
 def check_battle_ready():
     inp.wait(3.0)
+    vision.wait_ready()  # no point named: only waits out loading and the 即興問答 popup, which would swallow 開始
     print("偵測戰鬥準備介面")
     if vision.see("is_blue_ready_btn"):
         inp.click("battle_start")
@@ -242,8 +242,7 @@ def check_JJC_tickets():
     if vision.see("having_JJC_ticket"):
         inp.click("JJC_enter_fight")
         inp.wait(2.0)
-        if detected_question():
-            return False
+        vision.wait_ready()  # pauses on the 即興問答 popup until the user answers it
         inp.click("JJC_enter_fight")
         inp.wait(2.0)
         return True

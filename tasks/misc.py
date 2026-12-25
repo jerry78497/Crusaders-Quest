@@ -20,13 +20,6 @@ def choose_fruit():
     inp.click(fruit)
 
 
-def detected_question():
-    if vision.see(*vision.QUIZ_POINTS):
-        print("隨機問答!!")
-        return True
-    return False
-
-
 def detected_pause():
     if vision.see("is_pause0", "is_pause1", "is_pause2", "is_pause3"):
         print("暫停")

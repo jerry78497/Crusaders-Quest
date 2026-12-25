@@ -89,3 +89,4 @@
 - 📦 戒指轉換照任務次數連轉（輕量，無 note）：`convert_ring_option(times)` 在同一轉換框連轉，用滿次數那次只有「確認」也能接；`run_ring_quest` 傳 `count`。`is_ring_convert_dialog` 換到標題列右側米白底（舊點只剩 0.947）。登記完成阿修羅場!2、完成第2季宮廷城門前。實機從戒指分頁轉 3 次（含初始化）正常；`run_script_quests` 跑完戒指2、阿修羅場!2、宮廷城門前。
 - 📦 [047 專業支援英雄](notes/archive/047-pro-support-quest.md)：`support_lord_heroes` 加 `evolved` 切篩選、排序一律 ▲ 先送低星，與進化英雄共用流程。專業支援英雄1 實機完成；篩選／排序切換點擊留 BACKLOG。
 - 📦 `DAILY` 補上排名任務（輕量，無 note）：`python main.py all` 開頭跑 `manage_rank_quests`、結尾跑 `run_script_quests`。登記賽拉 4 列（缺列時被認成貝拉）、禮尚往來3；煉金術!3 改為 7 個。靈魂要塞 1 秒寬限實機通過。
+- 📦 進關卡前的即興問答偵測（輕量，無 note）：古代訓練場點完「戰鬥準備」改等 `is_prepare_vs`；`check_battle_ready` 按「開始」前先偵測；競技場遇問答改暫停等作答，不再結束任務。古代訓練場實機跳出問答、暫停後續跑成功。

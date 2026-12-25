@@ -18,7 +18,7 @@ def goto_ancient_training_4():
         inp.click(name)
         inp.wait(2.0)
     inp.click("ancient_battle_prepare")
-    inp.wait(2.0)
+    vision.wait_ready("is_prepare_vs")  # the 即興問答 popup can show here and would swallow the next click
 
 
 def change_team(tab, slot="first"):
