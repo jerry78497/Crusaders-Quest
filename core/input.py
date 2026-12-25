@@ -134,12 +134,12 @@ def release(x, y):
     _send(win32con.WM_LBUTTONUP, 0, x, y)
 
 
-def drag(x1, y1, x2, y2, duration, hold=0.0):
-    """Background-drag from (x1, y1) to (x2, y2) over duration seconds, then hold hold seconds before release (kills list inertia)."""
+def drag(x1, y1, x2, y2, duration, hold=0.0, press_hold=0.05):
+    """Background-drag from (x1, y1) to (x2, y2) over duration seconds: wait press_hold before moving, hold before release (kills list inertia)."""
     if not _checkpoint("drag", (x1, y1), (x2, y2)):
         return
     press(x1, y1)
-    time.sleep(0.05)
+    time.sleep(press_hold)
     for i in range(DRAG_STEPS + 1):
         xi = x1 + (x2 - x1) * i / DRAG_STEPS
         yi = y1 + (y2 - y1) * i / DRAG_STEPS

@@ -12,7 +12,7 @@ Status: active（2026-12-12）
 - 排名分頁頂端：每日完成數 x/10、每日拒絕數 x/8。清單可往下捲。
 - 預設排序：已完成 → 已接受 → 未接受；每組內稀有度高到低（任務框顏色不同），同稀有度再按任務 RANK 高到低。拒絕數右邊 ▼ 只會把整個順序倒過來。
   - 預設順序下，已完成的一定在最上面；按 ▼ 倒序後，價值最低的未接受任務在最上面。
-  - 排序會保留：關掉任務欄再打開，維持上次的順序或倒序（`rank_open_reversed`）。程式每次先看排序再決定要不要按 ▼（`rank_quest.sort_list`）。
+  - 排序會保留：關掉任務欄再打開，維持上次的順序或倒序（`rank_open_reversed`）。程式每次先看排序再決定要不要按 ▼（`rank_list.sort_list`）。
 - 每日完成上限、拒絕上限會隨 RANK 提升，程式不可寫死數字。
 - 用詞：**完成** = 已完成任務按「結束」；**接取** = 未接受任務按「接受」；**放棄** = 按「拒絕」。
 - 每條任務有三種狀態，看圖示就能分，不用讀字：
@@ -42,8 +42,8 @@ Status: active（2026-12-12）
 ## 階段規劃
 | 階段 | 內容 | 需要讀字？ | 狀態 |
 |---|---|---|---|
-| 1 | 清單整理：放棄無框 → 完成已完成 → 再放棄無框 | 否 | ✅ [014](archive/014-rank-list-cleanup.md) `rank_quest.manage_rank_quests` |
-| 2 | 任務辨識：在詳情框認出任務是什麼、要做幾次 | 是（OCR + 查表） | ✅ [015](archive/015-rank-quest-recognition.md) `rank_quest.read_quest_detail` |
+| 1 | 清單整理：放棄無框 → 完成已完成 → 再放棄無框 | 否 | ✅ [014](archive/014-rank-list-cleanup.md) `rank_list.manage_rank_quests` |
+| 2 | 任務辨識：在詳情框認出任務是什麼、要做幾次 | 是（OCR + 查表） | ✅ [015](archive/015-rank-quest-recognition.md) `rank_list.read_quest_detail` |
 | 3 | 接取 + 執行：先接 DAILY 順帶完成的任務，再錄製執行器 | 否 | **進行中**：[017](017-rank-quest-accept.md) 接取順帶任務；執行器 1 女神任務 ✅ [018](archive/018-goddess-quest-runner.md) `rank_quest.run_goddess_quest`；執行器跑完確認與重跑 ✅ [019](archive/019-quest-done-check.md) `rank_quest.run_until_done`；執行器 2 完成副本／章節 ✅ [021](archive/021-clear-stage-quest-runner.md) `run_stage_quest`、`run_chapter_quest`；辨識修正（確認比標題、標題二值化）✅ [023](archive/023-quest-recognition-fix.md) |
 | 4 | 難的部分：委託戰鬥、選女神/英雄 | 依情況 | 未開始 |
 
@@ -67,7 +67,7 @@ Status: active（2026-12-12）
 
 ## 下一步（給新對話）
 - 開 017：階段 3，先對齊上面三點的大方向。
-- 可用的既有零件：`rank_quest.read_quest_detail`、`rank_quest.sort_list`、`vision.wait_ready/wait_any`、`rank_accept`／`is_rank_accept_dialog`（接取用，尚未使用）、`tools.trace`。
+- 可用的既有零件：`rank_list.read_quest_detail`、`rank_list.sort_list`、`vision.wait_ready/wait_any`、`rank_accept`／`is_rank_accept_dialog`（接取用，尚未使用）、`tools.trace`。
 
 ## Decisions
 - 架構：本檔當總覽，每階段開子 note，一個子 note = 一個開發循環（2026-12-12 使用者同意）。

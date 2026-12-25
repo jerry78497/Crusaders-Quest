@@ -90,3 +90,4 @@
 - 📦 [047 專業支援英雄](notes/archive/047-pro-support-quest.md)：`support_lord_heroes` 加 `evolved` 切篩選、排序一律 ▲ 先送低星，與進化英雄共用流程。專業支援英雄1 實機完成；篩選／排序切換點擊留 BACKLOG。
 - 📦 `DAILY` 補上排名任務（輕量，無 note）：`python main.py all` 開頭跑 `manage_rank_quests`、結尾跑 `run_script_quests`。登記賽拉 4 列（缺列時被認成貝拉）、禮尚往來3；煉金術!3 改為 7 個。靈魂要塞 1 秒寬限實機通過。
 - 📦 進關卡前的即興問答偵測（輕量，無 note）：古代訓練場點完「戰鬥準備」改等 `is_prepare_vs`；`check_battle_ready` 按「開始」前先偵測；競技場遇問答改暫停等作答，不再結束任務。古代訓練場實機跳出問答、暫停後續跑成功。
+- 🔥 [048 看底色略過已完成的排名任務](notes/048-skip-finished-rows.md)：接取略過底色暗的列，回報只開已完成組最下面一條，排程不再逐條確認；清單操作拆到 `rank_list.py`。修正捲動位移差一列會漏任務（改比對徽章欄）。實機神秘果實3 故意餵 2/5 會重跑，深海關卡一次跑完；實際領取待回報次數重置。

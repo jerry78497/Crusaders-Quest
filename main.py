@@ -10,14 +10,14 @@ import keyboard
 
 from core import input as inp
 from core import window
-from tasks import battle, daily, fishing, inventory, misc, rank_quest, stage
+from tasks import battle, daily, fishing, inventory, misc, rank_list, rank_quest, stage
 
 MODE_FLAGS = {"--record": "record", "--step": "step", "--show": "show"}
 SHOW = True  # True: magenta ring on each click + countdown on each wait, on Vysor (same as --show)
 
 # Edit this list, then press Run. Comment out what you don't want; use lambda for arguments.
 RUN = [
-    rank_quest.manage_rank_quests,  # claim finished + reject plain, frees slots before accepting
+    rank_list.manage_rank_quests,  # claim finished + reject plain, frees slots before accepting
     rank_quest.accept_daily_quests,
     daily.collect_friends_reward,
     daily.collect_shop_reward,
@@ -33,7 +33,7 @@ RUN = [
     # lambda: battle.play_dungeon(6),
 ]
 
-DAILY = [rank_quest.manage_rank_quests, rank_quest.accept_daily_quests, daily.collect_friends_reward,
+DAILY = [rank_list.manage_rank_quests, rank_quest.accept_daily_quests, daily.collect_friends_reward,
          daily.collect_shop_reward, daily.orchard_harvest, daily.play_soul_fortress, daily.play_primal_flames,
          daily.play_JJC, daily.play_MaximumAttack, daily.collect_quest_reward, rank_quest.run_script_quests]
 
@@ -72,8 +72,8 @@ TASKS = {f.__name__: f for f in DAILY} | {
     "run_lord_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_lord_quest),
     "run_booster_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_booster_quest),
     "run_dungeon_key_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_dungeon_key_quest),
-    "manage_rank_quests": rank_quest.manage_rank_quests,
-    "scan_rank_quests": rank_quest.scan_rank_quests,
+    "manage_rank_quests": rank_list.manage_rank_quests,
+    "scan_rank_quests": rank_list.scan_rank_quests,
     "run_script_quests": rank_quest.run_script_quests,
 }
 
