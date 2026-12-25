@@ -942,5 +942,8 @@
   "is_fruit_big_success_on": {"x": 410, "y": 262, "target_rgb": [252, 182, 84], "tolerance": 0.95, "comment": "成長-果實篩選-大成功已選（橘）"},
   "is_fruit_normal_on": {"x": 225, "y": 222, "target_rgb": [253, 179, 81], "tolerance": 0.95, "comment": "成長-果實篩選-普通已選（橘）"},
   "is_fruit_eat_ready": {"x": 800, "y": 430, "target_rgb": [59, 199, 230], "tolerance": 0.95, "comment": "成長-食用鈕藍（已選果實）"},
-  "is_fruit_eat_idle": {"x": 800, "y": 430, "target_rgb": [154, 151, 141], "tolerance": 0.95, "comment": "成長-食用鈕灰（未選果實）"}
+  "is_fruit_eat_idle": {"x": 800, "y": 430, "target_rgb": [154, 151, 141], "tolerance": 0.95, "comment": "成長-食用鈕灰（未選果實）"},
+  "is_JJC_add_block_on": {"x": 330, "y": 314, "target_rgb": [58, 199, 228], "tolerance": 0.95, "comment": "競技場-Buff-增加方塊 已選（底色變藍，未選為灰）"},
+  "is_JJC_block_create_speedup_on": {"x": 387, "y": 314, "target_rgb": [58, 199, 228], "tolerance": 0.95, "comment": "競技場-Buff-加速方塊 已選（底色變藍，未選為灰）"},
+  "is_JJC_SP_recover_on": {"x": 445, "y": 314, "target_rgb": [58, 199, 228], "tolerance": 0.95, "comment": "競技場-Buff-SP恢復 已選（底色變藍，未選為灰）"}
 }

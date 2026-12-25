@@ -37,6 +37,9 @@ def accept_daily_quests():
     """接取 DAILY 會順手完成的排名任務（done_by_daily）"""
     def accept_row(y):
         dialog, row = rank_list.open_row(y)
+        # before the filter below: a quest accepted earlier but unfinished needs the buffs too
+        if row and "競技場額外增加效果" in row["goal"]:
+            battle.want_JJC_buffs = True
         if dialog != "is_rank_accept_dialog" or not row or row["handling"] != "done_by_daily":
             rank_list.close_dialog()
             return False

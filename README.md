@@ -124,7 +124,7 @@ python -m tools.trace                       手動玩時每次點擊存截圖（
 | 靈魂要塞 | `play_soul_fortress` | 單消 | 打完自動進下一區 |
 | 紅蓮之力 | `play_primal_flames` | 三消 | 每日有次數上限 |
 | 一般地城 | `play_dungeon N` | 三消 | 結算畫面按「重新戰鬥」連打 |
-| 競技場（JJC） | `play_JJC` | 單消 + 女神 | 消耗競技場票，沒票就停 |
+| 競技場（JJC） | `play_JJC` | 單消 + 女神 | 消耗競技場票，沒票就停。額外效果 3 種（增加方塊 500、加速方塊 500、SP 恢復 300 榮譽），只在下一場有效；清單有未完成的準備戰鬥任務時，第一場全買 |
 | 總力戰 | `play_MaximumAttack` | 不戰鬥 | 反覆點「使用軍隊」到完成 |
 | 每日領獎 | `collect_friends_reward`、`collect_shop_reward`、`orchard_harvest` | — | 好友獎勵、商店獎勵、果樹園收成 |
 

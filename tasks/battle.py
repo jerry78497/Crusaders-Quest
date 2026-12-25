@@ -238,8 +238,23 @@ def play_primal_flames():
             break
 
 
+JJC_BUFFS = ("JJC_add_block", "JJC_block_create_speedup", "JJC_SP_recover")
+want_JJC_buffs = False  # set by rank_quest.accept_daily_quests when a 準備戰鬥 quest is open
+
+
+def select_JJC_buffs():
+    """In the arena panel: select all 3 buffs (1,300 honor in total, they last one battle)."""
+    for buff in JJC_BUFFS:
+        if not vision.see(f"is_{buff}_on"):  # tapping a selected buff may unselect it
+            inp.click_until(buff, f"is_{buff}_on")
+
+
 def check_JJC_tickets():
+    global want_JJC_buffs
     if vision.see("having_JJC_ticket"):
+        if want_JJC_buffs:
+            select_JJC_buffs()
+            want_JJC_buffs = False  # one battle covers the largest quest (準備戰鬥3)
         inp.click("JJC_enter_fight")
         inp.wait(2.0)
         vision.wait_ready()  # pauses on the 即興問答 popup until the user answers it

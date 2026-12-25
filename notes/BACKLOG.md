@@ -41,6 +41,8 @@
 
 - [coding] 賽拉／貝拉任務名只差一字，模糊比對可能互認：缺賽拉 4 列時「賽拉4」認成「貝拉4」，打了 3 場沒進度（已補列，實機讀對）。只需針對這一組防範（例：兩者要求名字完全相符，否則回 unknown），其他任務不改 — `rank_list.py:read_quest_detail` — 2026-12-25
 
+- [coding] `scroll_list` 位移仍會差一列而靜默漏掉任務（048 修過但沒根治）：實際 128 px 算成 66（分數 0.798 對 0.854），跳過準備戰鬥2，`is_quest_done` 因此把已完成判成沒完成；漏列也可能讓 `accept_daily_quests` 少接任務。樣本 `runs/scroll_shift/before.png`、`after.png` — `rank_list.py:scroll_list` — 2026-12-25
+
 ## B. 等任務（清單出現該任務時順便做）
 
 - ⚠ 派遣進化英雄支援領主：接任務後 `run_hero_support_quest` 送出 ★4 英雄、任務計數未實機；047 起篩選依 `evolved` 切換並改排序 ▲，篩選與排序的點擊都沒實機（專業支援英雄1 跑時狀態已對，沒點到）。跑過進化英雄後，下次專業支援英雄也要看切回支援英雄篩選 — `misc.py:support_lord_heroes` — 2026-12-25
