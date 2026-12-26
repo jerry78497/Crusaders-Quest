@@ -105,7 +105,9 @@ title,goal,count,handling,runner
 使用生命淨水2,使用生命淨水,10,done_by_script,run_life_water_quest
 使用生命淨水4,使用生命淨水,20,done_by_script,run_life_water_quest
 逐漸變強的超凡武器1,使用大難的碎片,500,done_by_script,run_shard_quest
+逐漸變強的超凡武器2,使用大難的碎片,750,done_by_script,run_shard_quest
 麵包店修老師,使用火爐,1,done_by_script,run_oven_quest
+火爐就拜託了3,使用神奇火爐,3,done_by_script,run_oven_quest
 火爐就拜託了4,使用神奇火爐,1,done_by_script,run_oven_quest
 火爐就拜託了5,使用神奇火爐,2,done_by_script,run_oven_quest
 進行煉金術!3,煉金術工房合成,7,done_by_script,run_alchemy_quest
@@ -117,6 +119,7 @@ title,goal,count,handling,runner
 進化英雄前往支援2,派遣進化英雄支援領主,2,done_by_script,run_hero_support_quest
 專業支援英雄1,派遣支援英雄支援領主,1,done_by_script,run_hero_support_quest
 我朋友很多4,使用好友的英雄,1,done_by_script,run_friend_hero_quest
+訓練英雄3,英雄訓練,5,done_by_script,
 神秘果實1,餵食果實,2,done_by_script,run_fruit_quest
 神秘果實2,餵食果實,3,done_by_script,run_fruit_quest
 神秘果實3,餵食果實,5,done_by_script,run_fruit_quest
@@ -177,6 +180,7 @@ title,goal,count,handling,runner
 具強大力量的石頭3,獲得刻印石,3,too_hard_to_script,
 英雄淨化!4,英雄淨化,1,too_hard_to_script,
 ★3英雄進化,★3英雄進化,1,too_hard_to_script,
+★5英雄進化,★5英雄進化,1,too_hard_to_script,
 我試一次英雄訓練。,★6英雄訓練達MAX,1,too_hard_to_script,
 英雄!你變強了!,達成果實MAX,1,too_hard_to_script,
 更加強大的超凡武器3,於超凡武器上新增欄位,1,too_hard_to_script,
