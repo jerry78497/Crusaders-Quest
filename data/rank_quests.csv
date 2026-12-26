@@ -26,8 +26,11 @@ title,goal,count,handling,runner
 完成阿修羅場!1,完成阿修羅場,1,done_by_script,run_stage_quest
 完成阿修羅場!2,完成阿修羅場,3,done_by_script,run_stage_quest
 完成低劣的萬神殿!2,完成低劣的萬神殿,3,done_by_script,run_stage_quest
+完成陵谷之變!1,完成陵谷之變,1,done_by_script,run_stage_quest
+完成NMT-廢棄研究棟!2,完成NMT-廢棄研究棟,3,done_by_script,run_stage_quest
 打敗使徒L·塔羅斯1,打敗L·塔羅斯,3,done_by_script,run_stage_quest
 章節完成1,完成章節關卡,3,done_by_script,run_chapter_quest
+章節完成2,完成章節關卡,4,done_by_script,run_chapter_quest
 章節完成4,完成章節關卡,7,done_by_script,run_chapter_quest
 章節完成5,完成章節關卡,9,done_by_script,run_chapter_quest
 章節完成8,完成章節關卡,20,done_by_script,run_chapter_quest
@@ -167,6 +170,7 @@ title,goal,count,handling,runner
 勇士團團長!金幣夠用嗎?4,使用金幣,50000,too_hard_to_script,
 勇士團團長!金幣夠用嗎?5,使用金幣,200000,too_hard_to_script,
 勇士團團長!金幣夠用嗎?6,使用金幣,300000,too_hard_to_script,
+貓咪與海4,使用釣魚金幣,10000,too_hard_to_script,
 武器分解1,武器分解,1,too_hard_to_script,
 武器分解2,武器分解,2,too_hard_to_script,
 武器分解3,武器分解,3,too_hard_to_script,
