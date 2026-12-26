@@ -36,7 +36,6 @@
 ## A. 隨時可做（不耗 RANK 次數）
 
 - [coding] 點方塊 QTE 未求解，目前只等逾時：題目每次不同，要讀目標組與下排 8 格顏色再搜尋點法；點錯與不點同樣是張力從頭來，解出來拉得比較快（事實與 5 題樣本見 `notes/archive/005-fishing-qte.md`）— `fishing.py:pull_the_fish` — 2026-12-20
-- [coding] 花費不能復原的任務，判定未完成時仍會重跑最多 3 次（釣魚金幣最多花 36,000）；可讓 `runner` 自訂重跑上限 — `rank_quest.py:run_until_done, run_script_quests` — 2026-12-26
 - [coding] 煉金術工房自己寫了一份按 + 的迴圈，且沒核對數量，點擊被吞會少做；改用 `inp.set_count`，要先截圖定出數量的 OCR 範圍 — `misc.py:craft_success_fruit` — 2026-12-26
 
 ## B. 等任務（清單出現該任務時順便做）

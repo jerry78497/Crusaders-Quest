@@ -95,3 +95,4 @@
 - 📦 [050 捲動位移比對整段重疊區](notes/archive/050-scroll-shift-overlap.md)：`scroll_list` 原本只比對底部兩列，遇到相似列會差一列而漏任務；改由 `find_shift` 比對所有重疊的列。離線 11 組全對（舊法錯 2），實機連走 3 次都是 10 條。
 - 📦 [051 賽拉、貝拉名字完全相符才認](notes/archive/051-sera-bella-exact-name.md)：兩者只差一字，缺列時會互認而帶錯女神；改成標題與目標都要讀到該名字，否則 unknown。合成圖缺列時 0 錯認（改前 28/32），既有 174 張截圖判讀不變；真實詳情框留 BACKLOG。
 - 📦 [052 使用釣魚金幣任務](notes/archive/052-fishing-coin-quest.md)：「使用釣魚金幣」任務改由執行器到釣魚商店買金幣（22,500 金幣 ×4，花 12,000）；付款前核對份數、品名、花費。調次數的邏輯與委託戰鬥共用 `inp.set_count`。實機購買成功、任務判定完成。
+- 📦 [053 執行器自訂重跑上限](notes/archive/053-runner-max-tries.md)：`@runner` 加 `max_tries`（預設 3），`run_until_done` 與 `run_script_quests` 都讀它；釣魚金幣設 1，判定未完成時最多花 12,000（原 36,000）。離線假物件測試通過，未實機。

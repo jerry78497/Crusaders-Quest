@@ -94,9 +94,10 @@ def reopen_row(title):
     raise RuntimeError(f"排名清單找不到剛接取的 {title}")
 
 
-def runner(goto):
+def runner(goto, max_tries=RUN_TRIES):
     """Turn body(row), which starts at the goal arrow's target (goto) or in town, into a runner(goal) that accepts the quest itself.
 
+    max_tries: runs allowed while the quest stays unfinished.
     run_script_quests starts the quest inside its own panel visit and calls runner.body(row) instead."""
     def wrap(body):
         @functools.wraps(body)
@@ -107,7 +108,7 @@ def runner(goto):
                 raise RuntimeError(f"排名清單找不到可執行的任務 {goal!r}")
             body(row)
             return row
-        run.body, run.goto = body, goto
+        run.body, run.goto, run.max_tries = body, goto, max_tries
         return run
     return wrap
 
@@ -174,7 +175,7 @@ def run_fishing_quest(row):
     fishing.fish_from_town(int(row["count"]))
 
 
-@runner(goto=False)
+@runner(goto=False, max_tries=1)  # spent coins cannot be recovered: a misread finish must not pay again
 def run_fishing_coin_quest(row):
     """Rank quest 使用釣魚金幣: buy 金幣 in the fishing shop from town; the goal arrow's target is untested."""
     fishing.spend_fishing_coins(int(row["count"]))
@@ -287,8 +288,8 @@ def run_chain_quest(row):
 
 
 def run_until_done(goal, quest_runner):
-    """Run quest_runner(goal) until the quest it ran is finished, at most RUN_TRIES times; it returns its rank_quests.csv row."""
-    for _ in range(RUN_TRIES):
+    """Run quest_runner(goal) until the quest it ran is finished, at most its max_tries times; it returns its rank_quests.csv row."""
+    for _ in range(quest_runner.max_tries):
         row = quest_runner(goal)
         rank_list.open_rank_tab()
         done = rank_list.is_quest_done(row)
@@ -296,7 +297,7 @@ def run_until_done(goal, quest_runner):
         if done:
             print(f"{goal} 已完成")
             return
-    raise RuntimeError(f"{goal} 跑了 {RUN_TRIES} 次仍未完成")
+    raise RuntimeError(f"{goal} 跑了 {quest_runner.max_tries} 次仍未完成")
 
 
 def run_script_quests():
@@ -310,13 +311,14 @@ def run_script_quests():
         quest = start_quest(lambda row: row["runner"])
         if not quest:
             break
+        quest_runner = globals()[quest["runner"]]
+        if tries[quest["title"]] >= quest_runner.max_tries:
+            raise RuntimeError(f"{quest['title']} 跑了 {quest_runner.max_tries} 次仍未完成")
         if tries[quest["title"]]:  # a finished quest is never picked again
             print(f"{quest['title']} 未完成，重跑")
         tries[quest["title"]] += 1
-        if tries[quest["title"]] > RUN_TRIES:
-            raise RuntimeError(f"{quest['title']} 跑了 {RUN_TRIES} 次仍未完成")
         try:
-            globals()[quest["runner"]].body(quest)
+            quest_runner.body(quest)
         except Exception as e:
             raise RuntimeError(f"排程停在 {quest['title']}（{quest['runner']}）") from e
     print("沒有可執行的任務")
