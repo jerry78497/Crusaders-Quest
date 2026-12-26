@@ -18,7 +18,7 @@ CHAIN_QUESTS = {  # 任務目標 → (block window, what chain_battle counts, ta
     "使用特殊技能": (3, "special", 1.0),
 }
 KEYS_PER_TRAINING_RUN = 5  # 古代訓練場 costs 5 dungeon keys a run (user)
-MEAT_PER_JUDGMENT_RUN = 30  # 最後的審判 STAGE 03 costs 30 meat a run (user)
+MEAT_PER_JUDGMENT_RUN = 30  # 最後的審判 STAGE 03 costs 30 meat a run with 使用推助器 on (user)
 FRIEND_SLOTS = 5  # a friend hero used within the last few hours cannot join again: try the first row in turn (user)
 RUN_TRIES = 3  # reruns when the game counted fewer uses than the runner, or the boss died before the goddess count (user)
 GODDESS_SLOTS = {  # 任務目標 → 女神之屋 slot; the 九尾狐 team resets to 賽拉, so the order never changes (user)
@@ -192,7 +192,8 @@ def run_booster_quest(row):
 def run_meat_quest(row):
     """Rank quest 使用肉: delegate 最後的審判 STAGE 03 until the meat spent covers the goal."""
     stage.goto_judgment_stage3()
-    stage.delegate_battle(math.ceil(int(row["count"]) / MEAT_PER_JUDGMENT_RUN))
+    # a run costs MEAT_PER_JUDGMENT_RUN only with 使用推助器 on (user)
+    stage.delegate_battle(math.ceil(int(row["count"]) / MEAT_PER_JUDGMENT_RUN), booster=True)
 
 
 @runner(goto=False)
