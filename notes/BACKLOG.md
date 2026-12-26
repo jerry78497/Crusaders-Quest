@@ -40,7 +40,6 @@
 ## B. 等任務（清單出現該任務時順便做）
 
 - ⚠ 派遣進化英雄支援領主：接任務後 `run_hero_support_quest` 送出 ★4 英雄、任務計數未實機；047 起篩選依 `evolved` 切換並改排序 ▲，篩選與排序的點擊都沒實機（專業支援英雄1 跑時狀態已對，沒點到）。跑過進化英雄後，下次專業支援英雄也要看切回支援英雄篩選 — `misc.py:support_lord_heroes` — 2026-12-25
-- 使用肉：`run_meat_quest` 改開推助器委託，未實機；清單出現時看算出的場數一次就完成 — `rank_quest.py:run_meat_quest` — 2026-12-26
 - 使用1連鎖方塊：`run_chain_quest` 計數規則沒和遊戲對過（3連鎖 2026-12-24 接任務實機完成）；1連鎖方塊的基本功很重要1、3、4 照 wiki 補，未實機，接任務跑一次看 `is_quest_done` — `rank_quests.csv`, `battle.py:CLICK_COUNTS` — 2026-12-23
 - 賽拉／貝拉任務：名字完全相符的判斷只用合成圖驗過（051），清單出現時看真實詳情框有沒有讀對 — `rank_list.py:read_quest_detail` — 2026-12-25
 
