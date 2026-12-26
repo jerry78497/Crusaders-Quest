@@ -157,6 +157,12 @@ def run_weapon_mod_quest(row):
     misc.modify_weapon()
 
 
+@runner(goto=False, max_tries=1)  # dismantled weapons cannot be recovered: a misread finish must not dismantle again
+def run_weapon_dismantle_quest(row):
+    """Rank quest 武器分解: dismantle the lowest-★ weapons from town; the goal arrow is not needed."""
+    misc.dismantle_weapons(int(row["count"]))
+
+
 @runner(goto=False)
 def run_life_water_quest(row):
     """Rank quest 使用生命淨水: craft enough 成功的果實 from town; the goal arrow is not needed."""

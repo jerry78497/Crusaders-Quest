@@ -1054,5 +1054,16 @@
   "fishing_buy_plus": {"x": 476, "y": 374, "comment": "釣魚商店-購買框-數量 +"},
   "fishing_buy_pay": {"x": 643, "y": 375, "comment": "釣魚商店-購買框-價格鈕（按下直接付款，沒有確認框）"},
   "fishing_shop_close": {"x": 931, "y": 63, "comment": "釣魚商店-X"},
-  "fishing_map_close": {"x": 929, "y": 65, "comment": "釣魚地圖-X（回冒險入口）"}
+  "fishing_map_close": {"x": 929, "y": 65, "comment": "釣魚地圖-X（回冒險入口）"},
+  "weapon_filter_normal": {"x": 398, "y": 233, "comment": "武器篩選-一般"},
+  "equip_sort_dir": {"x": 613, "y": 431, "comment": "裝備-排序方向（▼ 高到低／▲ 低到高）"},
+  "dismantle_mode": {"x": 799, "y": 436, "comment": "裝備-選擇分解"},
+  "dismantle_row1": {"x": 662, "y": 184, "comment": "選擇分解-清單第 1 列"},
+  "dismantle_row2": {"x": 662, "y": 248, "comment": "選擇分解-清單第 2 列"},
+  "dismantle_row3": {"x": 662, "y": 317, "comment": "選擇分解-清單第 3 列"},
+  "dismantle_row4": {"x": 662, "y": 379, "comment": "選擇分解-清單第 4 列"},
+  "dismantle_btn": {"x": 794, "y": 440, "comment": "選擇分解-分解（和「選擇分解」同位置）"},
+  "dismantle_confirm": {"x": 552, "y": 420, "comment": "選擇分解方式-確認"},
+  "dismantle_skip": {"x": 499, "y": 284, "comment": "分解動畫-點一下跳過"},
+  "dismantle_result_ok": {"x": 480, "y": 397, "comment": "分解成功-確認"}
 }

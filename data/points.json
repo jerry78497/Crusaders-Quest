@@ -948,5 +948,16 @@
   "is_JJC_SP_recover_on": {"x": 445, "y": 314, "target_rgb": [58, 199, 228], "tolerance": 0.95, "comment": "競技場-Buff-SP恢復 已選（底色變藍，未選為灰）"},
   "is_fishing_shop": {"x": 700, "y": 104, "target_rgb": [244, 239, 216], "tolerance": 0.95, "comment": "釣魚商店-米色底紙（購買框開著時變暗）"},
   "is_fishing_buy_dialog": {"x": 582, "y": 375, "target_rgb": [255, 240, 219], "tolerance": 0.95, "comment": "釣魚商店-購買框價格鈕左框"},
-  "is_town": {"x": 551, "y": 58, "target_rgb": [0, 130, 199], "tolerance": 0.95, "comment": "城鎮-上方藍鑽圖示（冒險入口沒有；is_quest_home 兩邊都命中）"}
+  "is_town": {"x": 551, "y": 58, "target_rgb": [0, 130, 199], "tolerance": 0.95, "comment": "城鎮-上方藍鑽圖示（冒險入口沒有；is_quest_home 兩邊都命中）"},
+  "is_weapon_normal_on": {"x": 411, "y": 226, "target_rgb": [255, 181, 83], "tolerance": 0.95, "comment": "武器篩選-一般已選（橘）"},
+  "is_equip_filter_closed": {"x": 327, "y": 118, "target_rgb": [53, 43, 32], "tolerance": 0.95, "comment": "裝備-篩選選單已關（開著時是「星級」橘底）"},
+  "is_equip_sort_asc": {"x": 616, "y": 437, "target_rgb": [226, 191, 57], "tolerance": 0.95, "comment": "裝備-排序 ▲（低到高）"},
+  "is_dismantle_mode": {"x": 732, "y": 436, "target_rgb": [255, 126, 77], "tolerance": 0.95, "comment": "選擇分解模式（取消 橘鈕）"},
+  "is_dismantle_row1_sel": {"x": 661, "y": 157, "target_rgb": [24, 149, 174], "tolerance": 0.95, "comment": "選擇分解-第 1 列已選（藍底）"},
+  "is_dismantle_row2_sel": {"x": 568, "y": 243, "target_rgb": [22, 149, 173], "tolerance": 0.95, "comment": "選擇分解-第 2 列已選（藍底）"},
+  "is_dismantle_row3_sel": {"x": 661, "y": 296, "target_rgb": [23, 150, 176], "tolerance": 0.95, "comment": "選擇分解-第 3 列已選（藍底）"},
+  "is_dismantle_row4_sel": {"x": 659, "y": 377, "target_rgb": [23, 148, 173], "tolerance": 0.95, "comment": "選擇分解-第 4 列已選（藍底）"},
+  "is_dismantle_method": {"x": 522, "y": 424, "target_rgb": [60, 199, 230], "tolerance": 0.95, "comment": "選擇分解方式-確認鈕（藍）"},
+  "is_dismantle_normal_sel": {"x": 457, "y": 211, "target_rgb": [77, 184, 191], "tolerance": 0.95, "comment": "選擇分解方式-普通分解已選（藍卡，免費）"},
+  "is_dismantle_result": {"x": 461, "y": 415, "target_rgb": [59, 200, 230], "tolerance": 0.95, "comment": "分解成功-確認鈕（藍）"}
 }

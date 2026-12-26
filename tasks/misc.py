@@ -11,6 +11,7 @@ SUPPORT_SLOTS = 5  # only the first row of the 英雄支援 list is registered (
 BINGO_ORANGE = (255, 148, 12)  # prize-line cell background; flipped is green (135,194,87), unflipped grey (128,124,102)
 BINGO_CELL_EDGE = 22  # px up-left of a cell center: plain background, clear of the reward icon
 BINGO_COLOR_TOL = 40  # max per-channel diff; orange vs green differs by 120 in red
+DISMANTLE_ROWS = 4  # list rows on screen; picking more would need an unreliable scroll (user)
 WEAPON_MOD_TIMEOUT = 600  # s for the game's own 至大成功 loop; one run took 11 tries in ~30 s (10,000 gold a try)
 
 
@@ -195,6 +196,37 @@ def modify_weapon():
     vision.wait_ready("is_weapon_mod_dialog")
     inp.click("weapon_mod_close")
     vision.wait_ready("is_equip_list")
+    inp.click("quest_close")  # the 裝備 X sits where the quest panel X is
+    vision.wait_ready("is_quest_home")
+
+
+def dismantle_weapons(count):
+    """From town: 普通分解 count unequipped 一般 weapons, lowest ★ first, then back to town. The weapons are gone for good."""
+    inp.click_until("equip_btn", "is_equip_list")
+    inp.click("equip_filter_menu")  # the filter resets on every visit, but stays through the dismantles below
+    vision.wait_ready("is_weapon_filter_menu")
+    inp.click("weapon_filter_unequipped")
+    vision.wait_ready("is_weapon_unequipped_on")
+    inp.click("weapon_filter_normal")
+    vision.wait_ready("is_weapon_normal_on")
+    inp.click("equip_filter_menu")
+    if not vision.match(vision.wait_ready("is_equip_filter_closed"), "is_equip_sort_asc"):
+        inp.click("equip_sort_dir")
+        vision.wait_ready("is_equip_sort_asc")
+    for done in range(0, count, DISMANTLE_ROWS):
+        inp.click("dismantle_mode")
+        vision.wait_ready("is_dismantle_mode")
+        # the list moves up after each dismantle, so the next weapons are always in the top rows
+        for i in range(1, min(DISMANTLE_ROWS, count - done) + 1):
+            inp.click(f"dismantle_row{i}")
+            vision.wait_ready(f"is_dismantle_row{i}_sel")
+        inp.click("dismantle_btn")
+        # 中級分解 costs 2,500 gold: only go on with the free one selected
+        vision.wait_ready("is_dismantle_method", "is_dismantle_normal_sel")
+        inp.click("dismantle_confirm")
+        inp.click_until("dismantle_skip", "is_dismantle_result")
+        inp.click("dismantle_result_ok")
+        vision.wait_ready("is_equip_list")
     inp.click("quest_close")  # the 裝備 X sits where the quest panel X is
     vision.wait_ready("is_quest_home")
 

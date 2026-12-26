@@ -171,10 +171,10 @@ title,goal,count,handling,runner
 勇士團團長!金幣夠用嗎?5,使用金幣,200000,too_hard_to_script,
 勇士團團長!金幣夠用嗎?6,使用金幣,300000,too_hard_to_script,
 貓咪與海4,使用釣魚金幣,10000,done_by_script,run_fishing_coin_quest
-武器分解1,武器分解,1,too_hard_to_script,
-武器分解2,武器分解,2,too_hard_to_script,
-武器分解3,武器分解,3,too_hard_to_script,
-武器分解4,武器分解,10,too_hard_to_script,
+武器分解1,武器分解,1,done_by_script,run_weapon_dismantle_quest
+武器分解2,武器分解,2,done_by_script,run_weapon_dismantle_quest
+武器分解3,武器分解,3,done_by_script,run_weapon_dismantle_quest
+武器分解4,武器分解,10,done_by_script,run_weapon_dismantle_quest
 為了佈置宿舍!1,獲得宿舍裝飾物品,1,too_hard_to_script,
 為了佈置宿舍!2,獲得宿舍裝飾物品,2,too_hard_to_script,
 為了佈置宿舍!3,獲得宿舍裝飾物品,3,too_hard_to_script,
