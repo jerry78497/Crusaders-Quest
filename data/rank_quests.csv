@@ -8,6 +8,7 @@ title,goal,count,handling,runner
 完成第2季皇帝的居所,完成格蘭賈帝國的皇帝,3,done_by_script,run_stage_quest
 完成第2季皇城庭院,完成銅鐵意志,3,done_by_script,run_stage_quest
 完成第2季宮廷城門前,完成忠誠的形態,3,done_by_script,run_stage_quest
+完成第2季斯諾里艾塔,完成第2季斯諾里艾塔,3,done_by_script,run_stage_quest
 完成天空的實驗船!1,完成天界外圍,1,done_by_script,run_stage_quest
 完成伊甸瓦克舊城!1,完成伊甸瓦克舊城,1,done_by_script,run_stage_quest
 完成雄偉的皇城！1,完成雄偉的皇室,1,done_by_script,run_stage_quest
@@ -28,6 +29,7 @@ title,goal,count,handling,runner
 完成低劣的萬神殿!2,完成低劣的萬神殿,3,done_by_script,run_stage_quest
 完成陵谷之變!1,完成陵谷之變,1,done_by_script,run_stage_quest
 完成NMT-廢棄研究棟!2,完成NMT-廢棄研究棟,3,done_by_script,run_stage_quest
+完成哥布林激戰地關卡1,完成哥布林激戰地,1,done_by_script,run_stage_quest
 打敗使徒L·塔羅斯1,打敗L·塔羅斯,3,done_by_script,run_stage_quest
 章節完成1,完成章節關卡,3,done_by_script,run_chapter_quest
 章節完成2,完成章節關卡,4,done_by_script,run_chapter_quest
@@ -118,6 +120,7 @@ title,goal,count,handling,runner
 海瑟拉最佳垂釣者!2,捕魚,3,done_by_script,run_fishing_quest
 海瑟拉最佳垂釣者!3,捕魚,5,done_by_script,run_fishing_quest
 海瑟拉最佳垂釣者!4,捕魚,7,done_by_script,run_fishing_quest
+海瑟拉最佳姜太公!1,捕魚,15,done_by_script,run_fishing_quest
 進化英雄前往支援1,派遣進化英雄支援領主,1,done_by_script,run_hero_support_quest
 進化英雄前往支援2,派遣進化英雄支援領主,2,done_by_script,run_hero_support_quest
 專業支援英雄1,派遣支援英雄支援領主,1,done_by_script,run_hero_support_quest
