@@ -44,7 +44,6 @@
 - 使用1連鎖方塊：`run_chain_quest` 計數規則沒和遊戲對過（3連鎖 2026-12-24 接任務實機完成）；1連鎖方塊的基本功很重要1、3、4 照 wiki 補，未實機，接任務跑一次看 `is_quest_done` — `rank_quests.csv`, `battle.py:CLICK_COUNTS` — 2026-12-23
 - 賽拉任務：名字完全相符的判斷只用合成圖驗過（051；貝拉3 已於 2026-12-26 實機讀對並完成），清單出現時看真實詳情框有沒有讀對 — `rank_list.py:read_quest_detail` — 2026-12-25
 - 委託戰鬥改用共用的 `set_count`（052）後未實機，下次跑任何委託任務時看次數有沒有設對 — `input.py:set_count`, `stage.py:delegate_runs` — 2026-12-26
-- 武器分解：接任務後 `run_weapon_dismantle_quest` 的任務計數與判定未實機（分解 5 把已實機）；`max_tries` 是 1，未完成會直接停 — `rank_quest.py:run_weapon_dismantle_quest` — 2026-12-26
 
 ## C. 等狀態（遊戲出現該狀態時順便做）
 
