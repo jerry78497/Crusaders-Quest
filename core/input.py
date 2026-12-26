@@ -115,6 +115,17 @@ def click_until(name, *ready):
     raise TimeoutError(f"{name} 點了 {RETRY_TRIES} 次，{ready} 都沒出現")
 
 
+def set_count(name, count):
+    """In a dialog that opens at 1: click <name>_plus up to count, then check the number shown in region <name>_count."""
+    for _ in range(count - 1):
+        click(f"{name}_plus")
+        wait(vision.MIN_CLICK_GAP)
+    # a dropped click or too little of the resource would set a smaller number without any error
+    shown = vision.read_text(vision.grab(), f"{name}_count", "eng", vision.DIGITS_CONFIG)
+    if shown != str(count):
+        raise RuntimeError(f"{name} 次數要 {count}，畫面是 {shown!r}（資源不夠或點擊被吞）")
+
+
 def click_xy(x, y):
     """Background-click a client coordinate with a short human-like press."""
     x, y = _jitter(x), _jitter(y)

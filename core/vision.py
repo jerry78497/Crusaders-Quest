@@ -19,6 +19,7 @@ SCREENS_DIR = Path("data/screens")
 TESSERACT_PATH = r"C:/Program Files/Tesseract-OCR/tesseract.exe"
 OCR_SCALE = 3  # upscale the pixel font before OCR
 DIGITS_CONFIG = "--psm 7 -c tessedit_char_whitelist=0123456789"
+PIXEL_DIGITS_CONFIG = "--psm 8 -c tessedit_char_whitelist=0123456789"
 TEMPLATE_THRESHOLD = 0.01  # TM_SQDIFF_NORMED: lower is better
 LOADING_BOX = (slice(225, 295), slice(445, 515))  # y, x: center spinner box
 LOADING_RING = (17, 28)  # px from box center: every spinner arc pixel lies in this band
@@ -176,3 +177,14 @@ def read_text(frame, region_name, lang="chi_tra", config="--psm 6", threshold=No
     if threshold:
         roi = cv2.threshold(cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY), threshold, 255, cv2.THRESH_BINARY)[1]
     return "".join(pytesseract.image_to_string(roi, lang=lang, config=config).split())
+
+
+def read_pixel_number(frame, region_name):
+    """OCR a number in the game's light pixel font (prices, balances), which read_text misreads; return its digits.
+
+    Shifting the region by 1-2 px can turn 9 into 3, so check it on saved frames after any change."""
+    r = regions()[region_name]
+    roi = 255 - cv2.cvtColor(frame[r["y"]:r["y"] + r["h"], r["x"]:r["x"] + r["w"]], cv2.COLOR_BGR2GRAY)
+    roi = cv2.resize(roi, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
+    roi = cv2.copyMakeBorder(roi, 20, 20, 20, 20, cv2.BORDER_REPLICATE)  # digits touching the edge get dropped
+    return pytesseract.image_to_string(roi, lang="eng", config=PIXEL_DIGITS_CONFIG).strip()

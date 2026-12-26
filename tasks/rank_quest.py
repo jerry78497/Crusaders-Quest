@@ -175,6 +175,12 @@ def run_fishing_quest(row):
 
 
 @runner(goto=False)
+def run_fishing_coin_quest(row):
+    """Rank quest 使用釣魚金幣: buy 金幣 in the fishing shop from town; the goal arrow's target is untested."""
+    fishing.spend_fishing_coins(int(row["count"]))
+
+
+@runner(goto=False)
 def run_lord_quest(row):
     """Rank quest 使用領主技能: delegate 最後的審判 STAGE 03, whose auto battle fires the lord."""
     stage.goto_judgment_stage3()

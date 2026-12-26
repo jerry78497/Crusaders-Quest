@@ -121,13 +121,7 @@ def delegate_runs(count, booster=False, dialog="delegate"):
     vision.wait_ready("is_battle_prepare")
     inp.click("delegate_battle")
     vision.wait_ready(f"is_{dialog}_dialog")
-    for _ in range(count - 1):  # the dialog opens at 1 run
-        inp.click(f"{dialog}_plus")
-        inp.wait(vision.MIN_CLICK_GAP)
-    # a dropped click or too little meat would set fewer runs without any error
-    shown = vision.read_text(vision.grab(), f"{dialog}_count", "eng", vision.DIGITS_CONFIG)
-    if shown != str(count):
-        raise RuntimeError(f"委託次數要 {count}，畫面是 {shown!r}（肉不夠或點擊被吞）")
+    inp.set_count(dialog, count)
     if vision.see("is_booster_on") != booster:
         inp.click("delegate_booster")
         inp.wait(vision.MIN_CLICK_GAP)

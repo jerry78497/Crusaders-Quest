@@ -1048,5 +1048,11 @@
   "fruit_filter_big_success": {"x": 380, "y": 272, "comment": "成長-果實篩選-大成功"},
   "fruit_filter_normal": {"x": 239, "y": 228, "comment": "成長-果實篩選-普通"},
   "fruit_card_first": {"x": 545, "y": 172, "comment": "成長-果實清單第一張卡（篩選後只剩成功的果實）"},
-  "fruit_eat": {"x": 783, "y": 425, "comment": "成長-果實-食用"}
+  "fruit_eat": {"x": 783, "y": 425, "comment": "成長-果實-食用"},
+  "fishing_shop": {"x": 614, "y": 443, "comment": "釣魚地圖-商店"},
+  "fishing_shop_coins": {"x": 170, "y": 217, "comment": "釣魚商店-左上第一格 22,500金幣"},
+  "fishing_buy_plus": {"x": 476, "y": 374, "comment": "釣魚商店-購買框-數量 +"},
+  "fishing_buy_pay": {"x": 643, "y": 375, "comment": "釣魚商店-購買框-價格鈕（按下直接付款，沒有確認框）"},
+  "fishing_shop_close": {"x": 931, "y": 63, "comment": "釣魚商店-X"},
+  "fishing_map_close": {"x": 929, "y": 65, "comment": "釣魚地圖-X（回冒險入口）"}
 }

@@ -1,3 +1,4 @@
+import math
 import time
 
 import numpy as np
@@ -19,6 +20,7 @@ PENALTY_TAP_HOLD = 0.2  # s each tap stays down; long enough for the bar to ligh
 PENALTY_TAP_GAP = 0.1  # s between taps; a human mashes a few times a second
 FREEZE_JITTER = 2  # px; a frozen bar reads the same level every frame
 QTE_FROZEN = -1  # freeze_level placeholder: QTE seen, frozen level not read yet
+COINS_PRICE = 3000  # 釣魚金幣 for one 22,500 金幣 in the fishing shop, 50 a day (user)
 QTE_GRACE = 2.0  # s; the fade into the block QTE misses both the bar and is_fishing_QTE for 1~2 frames
 
 
@@ -176,11 +178,43 @@ def fishing(fishing_times):
         if detected_pause(): return
 
 
-def fish_from_town(count):
-    """Enter the last chosen fishing spot from town, catch count fish, then leave back to town."""
+def goto_fishing_map():
+    """Town -> fishing map."""
     inp.click_until("adventure", "is_adventure_portal")
     inp.click("adventure_fishing")
     vision.wait_ready("is_fishing_map")
+
+
+def spend_fishing_coins(amount):
+    """From town, buy 金幣 in the fishing shop until at least amount 釣魚金幣 is spent, then go back to town."""
+    count = math.ceil(amount / COINS_PRICE)
+    want_cost = str(count * COINS_PRICE)
+    goto_fishing_map()
+    inp.click("fishing_shop")
+    vision.wait_ready("is_fishing_shop")
+    inp.click("fishing_shop_coins")
+    vision.wait_ready("is_fishing_buy_dialog")
+    inp.set_count("fishing_buy", count)
+    # paying cannot be undone and has no confirm box: check the item and the cost first
+    frame = vision.grab()
+    name = vision.read_text(frame, "fishing_buy_name")
+    cost = vision.read_pixel_number(frame, "fishing_buy_cost")
+    if "金幣" not in name or cost != want_cost:
+        raise RuntimeError(f"要買金幣、花 {want_cost} 釣魚金幣，畫面是 {name!r}、{cost!r}")
+    print(f"購買 {name}，花 {cost} 釣魚金幣")
+    inp.click("fishing_buy_pay")  # no retry: a second tap could pay twice
+    vision.wait_ready("is_fishing_shop")  # too few 釣魚金幣 never gets back here and times out
+    inp.click("fishing_shop_close")
+    vision.wait_ready("is_fishing_map")
+    inp.click("fishing_map_close")
+    vision.wait_ready("is_adventure_portal")
+    inp.click("hometown")
+    vision.wait_ready("is_town")
+
+
+def fish_from_town(count):
+    """Enter the last chosen fishing spot from town, catch count fish, then leave back to town."""
+    goto_fishing_map()
     inp.click("fishing_enter")
     vision.wait_ready("is_waiting_fishing", "is_fishing_spot")
     inp.wait(vision.MIN_CLICK_GAP)  # the spot ignores 開始釣魚 until its UI settles, a moment after it draws

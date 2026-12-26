@@ -36,12 +36,15 @@
 ## A. 隨時可做（不耗 RANK 次數）
 
 - [coding] 點方塊 QTE 未求解，目前只等逾時：題目每次不同，要讀目標組與下排 8 格顏色再搜尋點法；點錯與不點同樣是張力從頭來，解出來拉得比較快（事實與 5 題樣本見 `notes/archive/005-fishing-qte.md`）— `fishing.py:pull_the_fish` — 2026-12-20
+- [coding] 花費不能復原的任務，判定未完成時仍會重跑最多 3 次（釣魚金幣最多花 36,000）；可讓 `runner` 自訂重跑上限 — `rank_quest.py:run_until_done, run_script_quests` — 2026-12-26
+- [coding] 煉金術工房自己寫了一份按 + 的迴圈，且沒核對數量，點擊被吞會少做；改用 `inp.set_count`，要先截圖定出數量的 OCR 範圍 — `misc.py:craft_success_fruit` — 2026-12-26
 
 ## B. 等任務（清單出現該任務時順便做）
 
 - ⚠ 派遣進化英雄支援領主：接任務後 `run_hero_support_quest` 送出 ★4 英雄、任務計數未實機；047 起篩選依 `evolved` 切換並改排序 ▲，篩選與排序的點擊都沒實機（專業支援英雄1 跑時狀態已對，沒點到）。跑過進化英雄後，下次專業支援英雄也要看切回支援英雄篩選 — `misc.py:support_lord_heroes` — 2026-12-25
 - 使用1連鎖方塊：`run_chain_quest` 計數規則沒和遊戲對過（3連鎖 2026-12-24 接任務實機完成）；1連鎖方塊的基本功很重要1、3、4 照 wiki 補，未實機，接任務跑一次看 `is_quest_done` — `rank_quests.csv`, `battle.py:CLICK_COUNTS` — 2026-12-23
 - 賽拉任務：名字完全相符的判斷只用合成圖驗過（051；貝拉3 已於 2026-12-26 實機讀對並完成），清單出現時看真實詳情框有沒有讀對 — `rank_list.py:read_quest_detail` — 2026-12-25
+- 委託戰鬥改用共用的 `set_count`（052）後未實機，下次跑任何委託任務時看次數有沒有設對 — `input.py:set_count`, `stage.py:delegate_runs` — 2026-12-26
 
 ## C. 等狀態（遊戲出現該狀態時順便做）
 
