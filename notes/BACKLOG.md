@@ -42,13 +42,13 @@
 
 - ⚠ 派遣進化英雄支援領主：接任務後 `run_hero_support_quest` 送出 ★4 英雄、任務計數未實機；047 起篩選依 `evolved` 切換並改排序 ▲，篩選與排序的點擊都沒實機（專業支援英雄1 跑時狀態已對，沒點到）。跑過進化英雄後，下次專業支援英雄也要看切回支援英雄篩選 — `misc.py:support_lord_heroes` — 2026-12-25
 - 使用1連鎖方塊：`run_chain_quest` 計數規則沒和遊戲對過（3連鎖 2026-12-24 接任務實機完成）；1連鎖方塊的基本功很重要1、3、4 照 wiki 補，未實機，接任務跑一次看 `is_quest_done` — `rank_quests.csv`, `battle.py:CLICK_COUNTS` — 2026-12-23
-- 賽拉任務：名字完全相符的判斷只用合成圖驗過（051；貝拉3 已於 2026-12-26 實機讀對並完成），清單出現時看真實詳情框有沒有讀對 — `rank_list.py:read_quest_detail` — 2026-12-25
 
 ## C. 等狀態（遊戲出現該狀態時順便做）
 
 - 加倍日：`complete_all` 加倍日分支（紫金一起領）未實機；非加倍日留紫金已實機（046）— `rank_list.py:complete_all` — 2026-12-25
 - 換行標題（團長嗎4）出現時：實機標題分數若低於 0.5 會變 unknown（表外任務擋下回 unknown 已於 2026-12-24 實機正常）— `rank_list.py:read_quest_detail, TITLE_MIN_RATIO` — 2026-12-24
 
+- [coding] 「Hot time 獎勵」視窗會蓋住主畫面，流程在 `wait_ready` 逾時中斷（2026-12-27 18:00 出現一次；時段另有 08:00、12:00）— `core/vision.py:wait_ready` — 2026-12-27
 - 果實超過 300：`prepare_stage` → `sell_fruits` 正常賣出未實機 — `stage.py:prepare_stage`, `inventory.py` — 2026-12-20
 - 釣魚中跳即興問答：`detect_cast_rod` 跳小窗提醒未實機 — `fishing.py:detect_cast_rod` — 2026-12-20
 - 打關卡／競技場時跳即興問答：`check_battle_ready`、`check_JJC_tickets` 的暫停未實機（古代訓練場進場已實機）— `battle.py` — 2026-12-25
