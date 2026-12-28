@@ -1079,5 +1079,11 @@
   "popo": {"x": 639, "y": 313, "comment": "城鎮-流浪商人 popo（外觀會換，位置固定）"},
   "popo_buy_pay": {"x": 663, "y": 373, "comment": "popo 商店-購買框-價格鈕（按下直接付款，沒有確認框）"},
   "popo_shop_close": {"x": 917, "y": 97, "comment": "popo 商店-X"},
-  "delegate_merchant": {"x": 398, "y": 313, "comment": "委託戰鬥-流浪商人出現時終止委任 勾選框（每次開啟都沒勾）"}
+  "delegate_merchant": {"x": 398, "y": 313, "comment": "委託戰鬥-流浪商人出現時終止委任 勾選框（每次開啟都沒勾）"},
+  "growth_book_tab": {"x": 613, "y": 116, "comment": "成長-書本分頁"},
+  "inherit_hero_first": {"x": 160, "y": 188, "comment": "成長-書本分頁-英雄清單第一隻"},
+  "inherit_book_first": {"x": 545, "y": 182, "comment": "成長-書本清單第一張卡（古代之書）"},
+  "inherit_btn": {"x": 792, "y": 429, "comment": "成長-書本-繼承"},
+  "inherit_skip": {"x": 685, "y": 265, "comment": "成長-繼承動畫，點擊略過"},
+  "inherit_result_ok": {"x": 480, "y": 424, "comment": "成長-繼承等級上升-確認"}
 }

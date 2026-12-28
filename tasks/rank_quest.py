@@ -151,6 +151,12 @@ def run_fruit_quest(row):
     misc.feed_success_fruits(int(row["count"]))
 
 
+@runner(goto=False, max_tries=1)  # used books cannot be recovered: a misread finish must not use more
+def run_inherit_quest(row):
+    """Rank quest 繼承: raise a hero's 繼承 level count times from town; the goal arrow is not needed."""
+    misc.inherit_hero(int(row["count"]))
+
+
 @runner(goto=False)
 def run_weapon_mod_quest(row):
     """Rank quest 改造武器大成功: modify the first 4★ weapon from town until 大成功; the goal arrow is not needed."""

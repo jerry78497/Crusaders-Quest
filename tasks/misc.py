@@ -292,6 +292,27 @@ def feed_success_fruits(count):
     vision.wait_ready("is_quest_home")
 
 
+def inherit_hero(count):
+    """From town: raise the 繼承 level of the first hero of 成長's book tab count times, one 古代之書 each, then return to town."""
+    inp.click_until("home_warehouse", "is_warehouse_menu")
+    inp.click("warehouse_growth")
+    # the tab may be remembered from the last visit
+    if vision.wait_any("is_growth_bread_tab", "is_growth_fruit_tab", "is_growth_book_tab") != "is_growth_book_tab":
+        inp.click("growth_book_tab")
+        vision.wait_ready("is_growth_book_tab")
+    inp.click("inherit_hero_first")
+    for _ in range(count):
+        vision.wait_ready("is_inherit_detail")
+        inp.click("inherit_book_first")  # the list shows only books this hero can use, 古代之書 first
+        vision.wait_ready("is_inherit_ready")
+        inp.click("inherit_btn")
+        inp.click_until("inherit_skip", "is_inherit_result")
+        inp.click("inherit_result_ok")
+    vision.wait_ready("is_inherit_detail")
+    inp.click("growth_close")
+    vision.wait_ready("is_quest_home")
+
+
 def ascend_weapon():
     """From town: identify one 陳舊 weapon, then ascend the first unequipped 4★ 超凡 weapon to 6★ (1,500 大難的碎片 in all); back to town."""
     inp.click_until("equip_btn", "is_equip_list")

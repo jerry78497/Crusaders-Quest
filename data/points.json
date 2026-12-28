@@ -966,5 +966,9 @@
   "is_popo_shop": {"x": 515, "y": 330, "target_rgb": [245, 239, 218], "tolerance": 0.95, "comment": "popo 商店-商品框左緣米色底（購買框開著時變暗）"},
   "is_popo_shop_x": {"x": 917, "y": 97, "target_rgb": [187, 141, 67], "tolerance": 0.95, "comment": "popo 商店-X（金）"},
   "is_popo_buy_dialog": {"x": 582, "y": 375, "target_rgb": [255, 240, 219], "tolerance": 0.95, "comment": "popo 商店-購買框價格鈕左框"},
-  "is_merchant_on": {"x": 400, "y": 310, "target_rgb": [162, 253, 90], "tolerance": 0.95, "comment": "委託戰鬥-流浪商人出現時終止委任已勾（綠勾）"}
+  "is_merchant_on": {"x": 400, "y": 310, "target_rgb": [162, 253, 90], "tolerance": 0.95, "comment": "委託戰鬥-流浪商人出現時終止委任已勾（綠勾）"},
+  "is_growth_book_tab": {"x": 590, "y": 110, "target_rgb": [244, 240, 218], "tolerance": 0.95, "comment": "成長-書本分頁已選（分頁米白底）"},
+  "is_inherit_detail": {"x": 215, "y": 110, "target_rgb": [102, 129, 139], "tolerance": 0.95, "comment": "成長-書本分頁-已選英雄（左側神殿背景；動畫中變暗）"},
+  "is_inherit_ready": {"x": 770, "y": 420, "target_rgb": [58, 199, 227], "tolerance": 0.95, "comment": "成長-繼承鈕藍（已選書）"},
+  "is_inherit_result": {"x": 530, "y": 410, "target_rgb": [60, 198, 227], "tolerance": 0.95, "comment": "成長-繼承等級上升視窗（確認鈕）"}
 }

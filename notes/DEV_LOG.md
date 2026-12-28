@@ -98,3 +98,4 @@
 - 📦 [053 執行器自訂重跑上限](notes/archive/053-runner-max-tries.md)：`@runner` 加 `max_tries`（預設 3），`run_until_done` 與 `run_script_quests` 都讀它；釣魚金幣設 1，判定未完成時最多花 12,000（原 36,000）。離線假物件測試通過，未實機。
 - 📦 [054 武器分解任務](notes/archive/054-weapon-dismantle-quest.md)：武器分解1～4 改由執行器跑，篩「未裝備＋一般」、低星先分解，每輪選清單前 4 列以內，不用滑動；`max_tries=1`。實機分解 5 把（4＋1）成功，武器分解1 接任務實機完成。
 - 📦 [055 刷流浪商人 popo](notes/archive/055-popo-merchant.md)：委託最後的審判到 popo 出現，向他買競技場入場券與鑰匙。實機委託自動終止、鑰匙 5 個與 10 個付款成功；入場券付款與委託提早結束的分支留 BACKLOG。
+- 📦 繼承任務執行器（輕量，無 note）：新增 `inherit_hero`／`run_inherit_quest`，倉庫→成長→書本分頁→第一隻英雄，每升 1 級用清單第一本書（古代之書）；書用掉拿不回來，`max_tries=1`。登記正在繼承中。團長1～3（2、3 照 wiki）。團長1 接任務實機完成；團長2、3 與連續繼承留 BACKLOG。錄影 `runs/inherit-hero/`。

@@ -198,3 +198,6 @@ title,goal,count,handling,runner
 我試一次英雄訓練。,★6英雄訓練達MAX,1,too_hard_to_script,
 英雄!你變強了!,達成果實MAX,1,too_hard_to_script,
 更加強大的超凡武器3,於超凡武器上新增欄位,1,too_hard_to_script,
+正在繼承中。團長1,繼承,1,done_by_script,run_inherit_quest
+正在繼承中。團長2,繼承,2,done_by_script,run_inherit_quest
+正在繼承中。團長3,繼承,3,done_by_script,run_inherit_quest
