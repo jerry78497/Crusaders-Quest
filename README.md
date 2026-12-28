@@ -162,6 +162,7 @@ tasks/         遊戲流程
   battle.py      戰鬥流程：開戰/結算等待、連鎖打法 chain_battle（1/2/3 格視窗＋任務計數）、女神/領主、Auto、各戰鬥模式
   battle_view.py 戰鬥畫面判讀（純函式）：方塊列顏色、領主量表、女神 TOUCH
   stage.py       選關與準備畫面：前往關卡、換隊、選女神、準備（含果實滿賣出）、委託戰鬥
+  popo_merchant.py 流浪商人 popo：委託到他出現（farm_popo），向他買競技場入場券與鑰匙（buy_from_popo）
   daily.py       每日流程：領獎、果樹園、各模式的進場步驟
   fishing.py     釣魚、用釣魚金幣在釣魚商店買金幣
   inventory.py   倉庫整理：持有上限時賣果實

@@ -45,6 +45,8 @@
 
 ## C. 等狀態（遊戲出現該狀態時順便做）
 
+- popo 賣入場券時：`buy_from_popo` 買入場券未實機（鑰匙付款已實機）— `popo_merchant.py:buy_visible` — 2026-12-28
+- 委託提早結束、popo 沒出現（滿倉或肉不足）：`farm_popo` 逾時 raise、不重刷，未實機 — `popo_merchant.py:farm_popo` — 2026-12-28
 - 加倍日：`complete_all` 加倍日分支（紫金一起領）未實機；非加倍日留紫金已實機（046）— `rank_list.py:complete_all` — 2026-12-25
 - 換行標題（團長嗎4）出現時：實機標題分數若低於 0.5 會變 unknown（表外任務擋下回 unknown 已於 2026-12-24 實機正常）— `rank_list.py:read_quest_detail, TITLE_MIN_RATIO` — 2026-12-24
 

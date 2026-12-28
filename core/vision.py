@@ -149,13 +149,13 @@ def wait_any(*names, timeout=READY_TIMEOUT):
     return _poll(lambda frame: next((n for n in names if match(frame, n)), None), f"wait_any {names}", timeout)[0]
 
 
-def locate_template(frame, name):
+def locate_template(frame, name, threshold=TEMPLATE_THRESHOLD):
     """Return the (x, y) center of the template inside its region on frame, or None if it is not there."""
     tmpl, mask, r = template(name)
     roi = frame[r["y"]:r["y"] + r["h"], r["x"]:r["x"] + r["w"]]
     result = cv2.matchTemplate(roi, tmpl, cv2.TM_SQDIFF_NORMED, mask=mask)
     min_val, _, min_loc, _ = cv2.minMaxLoc(result)
-    if min_val >= TEMPLATE_THRESHOLD:
+    if min_val >= threshold:
         return None
     x, y = min_loc[0] + r["x"], min_loc[1] + r["y"]
     print(f"found {name} score={min_val:.4f} at ({x}, {y})")

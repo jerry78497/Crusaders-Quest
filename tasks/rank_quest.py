@@ -190,21 +190,21 @@ def run_fishing_coin_quest(row):
 @runner(goto=False)
 def run_lord_quest(row):
     """Rank quest 使用領主技能: delegate 最後的審判 STAGE 03, whose auto battle fires the lord."""
-    stage.goto_judgment_stage3()
+    stage.goto_judgment(3)
     stage.delegate_battle(math.ceil(int(row["count"]) / LORD_USES_PER_RUN))
 
 
 @runner(goto=False)
 def run_booster_quest(row):
     """Rank quest 使用加速器: delegate 最後的審判 STAGE 03 with 使用推助器 on, one run per use."""
-    stage.goto_judgment_stage3()
+    stage.goto_judgment(3)
     stage.delegate_battle(int(row["count"]), booster=True)
 
 
 @runner(goto=False)
 def run_meat_quest(row):
     """Rank quest 使用肉: delegate 最後的審判 STAGE 03 until the meat spent covers the goal."""
-    stage.goto_judgment_stage3()
+    stage.goto_judgment(3)
     # a run costs MEAT_PER_JUDGMENT_RUN only with 使用推助器 on (user)
     stage.delegate_battle(math.ceil(int(row["count"]) / MEAT_PER_JUDGMENT_RUN), booster=True)
 

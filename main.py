@@ -10,7 +10,7 @@ import keyboard
 
 from core import input as inp
 from core import window
-from tasks import battle, daily, fishing, inventory, misc, rank_list, rank_quest, stage
+from tasks import battle, daily, fishing, inventory, misc, popo_merchant, rank_list, rank_quest, stage
 
 MODE_FLAGS = {"--record": "record", "--step": "step", "--show": "show"}
 SHOW = True  # True: magenta ring on each click + countdown on each wait, on Vysor (same as --show)
@@ -31,6 +31,8 @@ RUN = [
     # lambda: misc.bingo(1.5),
     # lambda: misc.get_revive_ring(100, 2),
     # lambda: battle.play_dungeon(6),
+    # lambda: popo_merchant.farm_popo(3, 1),  # 最後的審判 stage 1-3, number of popos
+    # popo_merchant.buy_from_popo,  # popo already standing in town
 ]
 
 DAILY = [rank_list.manage_rank_quests, rank_quest.accept_daily_quests, daily.collect_friends_reward,
@@ -45,6 +47,8 @@ TASKS = {f.__name__: f for f in DAILY} | {
     "play_dungeon": battle.play_dungeon,
     "sell_fruits": inventory.sell_fruits,
     "delegate_battle": stage.delegate_battle,
+    "farm_popo": popo_merchant.farm_popo,
+    "buy_from_popo": popo_merchant.buy_from_popo,
     "run_goddess_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_goddess_quest),
     "run_stage_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_stage_quest),
     "run_chapter_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_chapter_quest),

@@ -56,6 +56,7 @@ def select_goddess(slot):
 CHAPTER_LIST_X = 705
 CHAPTER_LIST_SCROLLS = 4  # drags to reach the top of the chapter list from any chapter
 DELEGATE_RUN_TIMEOUT = 180  # s allowed per delegated run; 皇宮 took ~32 s a run, 天界外圍 over 60 s
+DELEGATE_SLIDER = (332, 660, 230)  # x from, x to (past the right end), y; pressing + up to 999 takes over 16 min
 
 
 def goto_cheapest_chapter_stage():
@@ -77,8 +78,8 @@ def goto_cheapest_chapter_stage():
     vision.wait_ready("is_forest_tab_sel")  # STAGE 01 is preselected
 
 
-def goto_judgment_stage3():
-    """Home screen -> 挑戰 / 最後的審判 / STAGE 03 stage select (auto battle fires the lord about twice a run)."""
+def goto_judgment(stage):
+    """Home screen -> 挑戰 / 最後的審判 / STAGE 1-3 stage select (auto battle fires the lord about twice a run)."""
     # todo: 最後的審判 is the first EVENT card now → find it by name if the challenge list order changes
     inp.click_until("adventure", "is_adventure_portal")
     inp.click("adventure_portal_adventure")
@@ -87,8 +88,8 @@ def goto_judgment_stage3():
     vision.wait_ready("is_challenge_list")
     inp.click("challenge_judgment")
     vision.wait_ready("is_stage_boss_header", "is_stage_list_btn")
-    inp.click("judgment_stage3")
-    vision.wait_ready("is_judgment_stage3_sel")
+    inp.click(f"judgment_stage{stage}")
+    vision.wait_ready(f"is_judgment_stage{stage}_sel")
 
 
 def prepare_stage():
@@ -107,21 +108,36 @@ def prepare_stage():
     vision.wait_ready("is_prepare_vs")
 
 
-def delegate_battle(count, booster=False):
+def delegate_battle(count=None, booster=False, until_merchant=False):
     """Stage select -> delegate `count` runs with the delegate team, 使用推助器 set to booster -> back to town."""
     prepare_stage()
     change_team(2)
-    delegate_runs(count, booster)
+    delegate_runs(count, booster, until_merchant=until_merchant)
 
 
-def delegate_runs(count, booster=False, dialog="delegate"):
+def delegate_runs(count=None, booster=False, dialog="delegate", until_merchant=False):
     """Battle prepare screen -> delegate `count` runs with the team set there, 使用推助器 set to booster -> back to town.
 
-    dialog: "delegate" for stages, "delegate_training" for 古代訓練場 (its dialog sits elsewhere and has no booster)."""
+    dialog: "delegate" for stages, "delegate_training" for 古代訓練場 (its dialog sits elsewhere and has no booster).
+    until_merchant (stages only): ignore count, delegate the maximum and stop when 流浪商人 popo shows up."""
     vision.wait_ready("is_battle_prepare")
     inp.click("delegate_battle")
     vision.wait_ready(f"is_{dialog}_dialog")
-    inp.set_count(dialog, count)
+    if until_merchant:
+        x1, x2, y = DELEGATE_SLIDER
+        inp.drag(x1, y, x2, y, 0.6)
+        inp.wait(vision.MIN_CLICK_GAP)
+        shown = vision.read_text(vision.grab(), f"{dialog}_count", "eng", vision.DIGITS_CONFIG)
+        if not shown.isdigit() or int(shown) <= 1:
+            raise RuntimeError(f"委託次數拉到底後應大於 1，畫面是 {shown!r}")
+        count = int(shown)
+        inp.click("delegate_merchant")  # the dialog always opens with it off (user)
+        inp.wait(vision.MIN_CLICK_GAP)
+        if not vision.see("is_merchant_on"):
+            raise RuntimeError("「流浪商人出現時，將終止委任」沒勾上")
+        print(f"委託上限 {count} 場，popo 出現就停")
+    else:
+        inp.set_count(dialog, count)
     if vision.see("is_booster_on") != booster:
         inp.click("delegate_booster")
         inp.wait(vision.MIN_CLICK_GAP)

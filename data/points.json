@@ -834,6 +834,8 @@
   "is_fishing_leave_confirm": {"x": 555, "y": 375, "target_rgb": [58, 199, 228], "tolerance": 0.95, "comment": "離開釣魚場確認框-確認鈕（藍）"},
   "is_fishing_spot": {"x": 850, "y": 58, "target_rgb": [204, 252, 255], "tolerance": 0.95, "comment": "釣魚場畫面-右上暫停鈕（淺藍；左邊裝備欄在釣魚地圖也命中，不能單用）"},
   "is_challenge_list": {"x": 198, "y": 277, "target_rgb": [16, 19, 41], "tolerance": 0.95, "comment": "挑戰畫面-第一張卡是最後的審判（卡圖暗藍；標題旁問號筆畫太細會漏判）"},
+  "is_judgment_stage1_sel": {"x": 146, "y": 186, "target_rgb": [143, 123, 45], "tolerance": 0.95, "comment": "最後的審判選關-STAGE 01 列選中（金，2026-12-27 錄影 #8）"},
+  "is_judgment_stage2_sel": {"x": 146, "y": 246, "target_rgb": [143, 123, 45], "tolerance": 0.95, "comment": "最後的審判選關-STAGE 02 列選中（金，2026-12-27 錄影 #9）"},
   "is_judgment_stage3_sel": {"x": 146, "y": 296, "target_rgb": [143, 123, 45], "tolerance": 0.95, "comment": "最後的審判選關-STAGE 03 列選中（金）"},
   "is_hero_list": {"x": 820, "y": 445, "target_rgb": [111, 136, 58], "tolerance": 0.95, "comment": "英雄清單（隊伍編制 暗綠鈕；英雄情報裡是亮綠）"},
   "is_hero_filter_menu": {"x": 150, "y": 100, "target_rgb": [46, 46, 39], "tolerance": 0.95, "comment": "英雄篩選選單開啟（攻擊力 鈕變暗）"},
@@ -959,5 +961,10 @@
   "is_dismantle_row4_sel": {"x": 659, "y": 377, "target_rgb": [23, 148, 173], "tolerance": 0.95, "comment": "選擇分解-第 4 列已選（藍底）"},
   "is_dismantle_method": {"x": 522, "y": 424, "target_rgb": [60, 199, 230], "tolerance": 0.95, "comment": "選擇分解方式-確認鈕（藍）"},
   "is_dismantle_normal_sel": {"x": 457, "y": 211, "target_rgb": [77, 184, 191], "tolerance": 0.95, "comment": "選擇分解方式-普通分解已選（藍卡，免費）"},
-  "is_dismantle_result": {"x": 461, "y": 415, "target_rgb": [59, 200, 230], "tolerance": 0.95, "comment": "分解成功-確認鈕（藍）"}
+  "is_dismantle_result": {"x": 461, "y": 415, "target_rgb": [59, 200, 230], "tolerance": 0.95, "comment": "分解成功-確認鈕（藍）"},
+  "is_popo_in_town": {"x": 607, "y": 219, "target_rgb": [238, 64, 49], "tolerance": 0.95, "comment": "城鎮-popo 頭上倒數牌的紅底（數字左側；角色會動也會換，不能用）"},
+  "is_popo_shop": {"x": 515, "y": 330, "target_rgb": [245, 239, 218], "tolerance": 0.95, "comment": "popo 商店-商品框左緣米色底（購買框開著時變暗）"},
+  "is_popo_shop_x": {"x": 917, "y": 97, "target_rgb": [187, 141, 67], "tolerance": 0.95, "comment": "popo 商店-X（金）"},
+  "is_popo_buy_dialog": {"x": 582, "y": 375, "target_rgb": [255, 240, 219], "tolerance": 0.95, "comment": "popo 商店-購買框價格鈕左框"},
+  "is_merchant_on": {"x": 400, "y": 310, "target_rgb": [162, 253, 90], "tolerance": 0.95, "comment": "委託戰鬥-流浪商人出現時終止委任已勾（綠勾）"}
 }

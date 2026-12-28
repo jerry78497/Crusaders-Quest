@@ -909,6 +909,16 @@
     "y": 274,
     "comment": "挑戰-最後的審判（第一張）"
   },
+  "judgment_stage1": {
+    "x": 330,
+    "y": 186,
+    "comment": "最後的審判-STAGE 01 石壁與正門（列中心，2026-12-27 錄影 #8）"
+  },
+  "judgment_stage2": {
+    "x": 330,
+    "y": 246,
+    "comment": "最後的審判-STAGE 02 莊嚴的庭院（列中心，2026-12-27 錄影 #9）"
+  },
   "judgment_stage3": {
     "x": 330,
     "y": 295,
@@ -1065,5 +1075,9 @@
   "dismantle_btn": {"x": 794, "y": 440, "comment": "選擇分解-分解（和「選擇分解」同位置）"},
   "dismantle_confirm": {"x": 552, "y": 420, "comment": "選擇分解方式-確認"},
   "dismantle_skip": {"x": 499, "y": 284, "comment": "分解動畫-點一下跳過"},
-  "dismantle_result_ok": {"x": 480, "y": 397, "comment": "分解成功-確認"}
+  "dismantle_result_ok": {"x": 480, "y": 397, "comment": "分解成功-確認"},
+  "popo": {"x": 639, "y": 313, "comment": "城鎮-流浪商人 popo（外觀會換，位置固定）"},
+  "popo_buy_pay": {"x": 663, "y": 373, "comment": "popo 商店-購買框-價格鈕（按下直接付款，沒有確認框）"},
+  "popo_shop_close": {"x": 917, "y": 97, "comment": "popo 商店-X"},
+  "delegate_merchant": {"x": 398, "y": 313, "comment": "委託戰鬥-流浪商人出現時終止委任 勾選框（每次開啟都沒勾）"}
 }
