@@ -1,5 +1,6 @@
 title,goal,count,handling,runner
 完成第1季森林關卡,完成森林關卡,3,done_by_script,run_stage_quest
+完成第2季森林關卡,完成森林關卡(卡爾拉德大紀事),3,done_by_script,run_stage_quest
 完成第1季火山關卡,完成火山關卡,3,done_by_script,run_stage_quest
 完成第1季雪原關卡,完成雪原普通關卡,3,done_by_script,run_stage_quest
 完成第1季深海關卡,完成深海關卡,3,done_by_script,run_stage_quest
@@ -110,6 +111,7 @@ title,goal,count,handling,runner
 使用加速器!4,使用加速器,5,done_by_script,run_booster_quest
 使用生命淨水1,使用生命淨水,5,done_by_script,run_life_water_quest
 使用生命淨水2,使用生命淨水,10,done_by_script,run_life_water_quest
+使用生命淨水3,使用生命淨水,15,done_by_script,run_life_water_quest
 使用生命淨水4,使用生命淨水,20,done_by_script,run_life_water_quest
 逐漸變強的超凡武器1,使用大難的碎片,500,done_by_script,run_shard_quest
 逐漸變強的超凡武器2,使用大難的碎片,750,done_by_script,run_shard_quest
@@ -117,6 +119,7 @@ title,goal,count,handling,runner
 火爐就拜託了3,使用神奇火爐,3,done_by_script,run_oven_quest
 火爐就拜託了4,使用神奇火爐,1,done_by_script,run_oven_quest
 火爐就拜託了5,使用神奇火爐,2,done_by_script,run_oven_quest
+進行煉金術!1,煉金術工房合成,1,done_by_script,run_alchemy_quest
 進行煉金術!3,煉金術工房合成,7,done_by_script,run_alchemy_quest
 為了強大的技能,學習技能大成功,1,done_by_script,run_skill_quest
 海瑟拉最佳垂釣者!2,捕魚,3,done_by_script,run_fishing_quest
