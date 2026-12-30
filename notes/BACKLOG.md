@@ -43,6 +43,8 @@
 - ⚠ 派遣進化英雄支援領主：接任務後 `run_hero_support_quest` 送出 ★4 英雄、任務計數未實機；047 起篩選依 `evolved` 切換並改排序 ▲，篩選與排序的點擊都沒實機（專業支援英雄1 跑時狀態已對，沒點到）。跑過進化英雄後，下次專業支援英雄也要看切回支援英雄篩選 — `misc.py:support_lord_heroes` — 2026-12-25
 - 使用1連鎖方塊：`run_chain_quest` 計數規則沒和遊戲對過（3連鎖 2026-12-24 接任務實機完成）；1連鎖方塊的基本功很重要1、3、4 照 wiki 補，未實機，接任務跑一次看 `is_quest_done` — `rank_quests.csv`, `battle.py:CLICK_COUNTS` — 2026-12-23
 - 正在繼承中。團長2、3：照 wiki 補（升 2、3 級），目標文字沒看過，若不是「繼承」會變 unknown；`inherit_hero` 連續繼承 2 次以上也未實機 — `rank_quests.csv`, `misc.py:inherit_hero` — 2026-12-28
+- 編制隊伍（目標「編制隊伍」1 次）：沒有執行器，表裡暫記 `too_hard_to_script`；任務出現時錄一次操作再寫 — `rank_quests.csv` — 2026-12-30
+- 造訪故鄉4（目標「英雄返回」1 次）：沒有執行器，表裡暫記 `too_hard_to_script`；要先確認「英雄返回」會不會失去英雄，再決定要不要寫 — `rank_quests.csv` — 2026-12-30
 
 ## C. 等狀態（遊戲出現該狀態時順便做）
 
