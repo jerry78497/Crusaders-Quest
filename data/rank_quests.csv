@@ -211,5 +211,5 @@ title,goal,count,handling,runner
 正在繼承中。團長1,繼承,1,done_by_script,run_inherit_quest
 正在繼承中。團長2,繼承,2,done_by_script,run_inherit_quest
 正在繼承中。團長3,繼承,3,done_by_script,run_inherit_quest
-造訪故鄉4,英雄返回,1,too_hard_to_script,
+造訪故鄉4,英雄返回,1,done_by_script,run_return_hero_quest
 編制隊伍,編制隊伍,1,too_hard_to_script,

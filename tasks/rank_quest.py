@@ -215,6 +215,12 @@ def run_meat_quest(row):
     stage.delegate_battle(math.ceil(int(row["count"]) / MEAT_PER_JUDGMENT_RUN), booster=True)
 
 
+@runner(goto=False, max_tries=1)  # returned heroes cannot be recovered: a misread finish must not return more
+def run_return_hero_quest(row):
+    """Rank quest 英雄返回: return count low ★ heroes to the kingdom from town."""
+    misc.return_heroes(int(row["count"]))
+
+
 @runner(goto=False)
 def run_hero_support_quest(row):
     """Rank quests 派遣進化/支援英雄支援領主: send heroes to the lord from town; the goal arrow is not needed."""

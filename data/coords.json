@@ -1085,5 +1085,13 @@
   "inherit_book_first": {"x": 545, "y": 182, "comment": "成長-書本清單第一張卡（古代之書）"},
   "inherit_btn": {"x": 792, "y": 429, "comment": "成長-書本-繼承"},
   "inherit_skip": {"x": 685, "y": 265, "comment": "成長-繼承動畫，點擊略過"},
-  "inherit_result_ok": {"x": 480, "y": 424, "comment": "成長-繼承等級上升-確認"}
+  "inherit_result_ok": {"x": 480, "y": 424, "comment": "成長-繼承等級上升-確認"},
+  "hero_sort_dir": {"x": 218, "y": 436, "comment": "英雄清單-排序方向 ▲▼"},
+  "hero_sort_star": {"x": 266, "y": 113, "comment": "英雄排序篩選-星級"},
+  "hero_filter_orange": {"x": 366, "y": 233, "comment": "英雄篩選-橘色卷軸（低階一般英雄）"},
+  "hero_return_btn": {"x": 509, "y": 435, "comment": "英雄清單-返回王國"},
+  "hero_return_slot1": {"x": 156, "y": 185, "comment": "返回王國選取-第一排第1格"},
+  "hero_return_decide": {"x": 808, "y": 443, "comment": "返回王國選取-決定返回"},
+  "hero_return_confirm": {"x": 493, "y": 398, "comment": "返回王國確認框-確認"},
+  "hero_return_honor_ok": {"x": 477, "y": 399, "comment": "返回王國-獲得榮譽-確認"}
 }

@@ -8,6 +8,8 @@ ALCHEMY_SCROLL_TRIES = 8  # the fruit list bottoms out after ~3 drags
 ALCHEMY_DRAG = (320, 420, 320, 180)  # x1, y1, x2, y2 over the recipe list
 LEARN_TRY_TIMEOUT = 60  # s per 直到大成功 run before stopping and learning again; one run took ~75 s (150 RANK points + 5,000 gold a try)
 SUPPORT_SLOTS = 5  # only the first row of the 英雄支援 list is registered (user: pick from the left of row 1)
+RETURN_SLOTS = 8  # first row of the hero list; no quest tier is known to need more
+HERO_CARD_PITCH = 90.7  # px between hero list cards
 BINGO_ORANGE = (255, 148, 12)  # prize-line cell background; flipped is green (135,194,87), unflipped grey (128,124,102)
 BINGO_CELL_EDGE = 22  # px up-left of a cell center: plain background, clear of the reward icon
 BINGO_COLOR_TOL = 40  # max per-channel diff; orange vs green differs by 120 in red
@@ -399,6 +401,59 @@ def learn_skill():
     inp.click("quest_close")  # the hero info and hero list X sit where the quest panel X is
     vision.wait_ready("is_hero_list")
     inp.click("quest_close")
+    vision.wait_ready("is_quest_home")
+
+
+def return_heroes(count):
+    """From town: 返回王國 `count` low ★ heroes (orange scroll filter, fewest ★ first), then back to town.
+    The heroes are gone for good."""
+    if count > RETURN_SLOTS:
+        raise RuntimeError(f"返回英雄要 {count} 隻，只登記了第一排 {RETURN_SLOTS} 格")
+    inp.click_until("hero_btn", "is_hero_list")
+    # the sort direction is kept between visits
+    was_desc = vision.match(vision.wait_ready("is_hero_list"), "is_hero_sort_desc")
+    if was_desc:
+        inp.click("hero_sort_dir")
+        vision.wait_ready("is_hero_sort_asc")
+    inp.click("hero_filter_menu")
+    if not vision.match(vision.wait_ready("is_hero_filter_menu"), "is_hero_sort_star"):
+        inp.click("hero_sort_star")
+    frame = vision.wait_ready("is_hero_filter_menu", "is_hero_sort_star")
+    # learn_skill leaves these two on; stacked with the orange scroll they also list trained ★4 heroes
+    for toggle, on in (("hero_filter_star4", "is_hero_star4_on"), ("hero_filter_scroll3", "is_hero_scroll3_on")):
+        if vision.match(frame, on):
+            inp.click(toggle)
+            frame = vision.wait_ready("is_hero_filter_menu")
+    if not vision.match(frame, "is_hero_filter_none"):
+        raise RuntimeError("英雄清單有不認得的篩選，手動清掉再跑")
+    inp.click("hero_filter_orange")
+    vision.wait_ready("is_hero_orange_on")
+    inp.click("hero_filter_menu")
+    vision.wait_ready("is_hero_filter_closed", "is_hero_list")
+    inp.click("hero_return_btn")
+    vision.wait_ready("is_hero_return_select")
+    for i in range(1, count + 1):
+        inp.click("hero_return_slot1", dx=round((i - 1) * HERO_CARD_PITCH))
+        vision.wait_ready(f"is_hero_return_slot{i}_sel")
+    inp.click("hero_return_decide")
+    # confirm only when no 傳說/契約/進化/隱藏 hero is in the batch; anything else times out here
+    vision.wait_ready("is_hero_return_dialog", "is_hero_return_normal", "is_hero_return_no_legend",
+                      "is_hero_return_no_contract", "is_hero_return_no_evolved", "is_hero_return_no_hidden")
+    inp.click("hero_return_confirm")
+    vision.wait_ready("is_hero_return_honor", "is_hero_return_honor_bg")
+    inp.click("hero_return_honor_ok")
+    # put the list back the way it was
+    vision.wait_ready("is_hero_list")
+    inp.click("hero_filter_menu")
+    vision.wait_ready("is_hero_filter_menu", "is_hero_orange_on")
+    inp.click("hero_filter_orange")
+    vision.wait_ready("is_hero_filter_menu", "is_hero_filter_none")
+    inp.click("hero_filter_menu")
+    vision.wait_ready("is_hero_filter_closed", "is_hero_list")
+    if was_desc:
+        inp.click("hero_sort_dir")
+        vision.wait_ready("is_hero_sort_desc")
+    inp.click("quest_close")  # the hero list X sits where the quest panel X is
     vision.wait_ready("is_quest_home")
 
 
