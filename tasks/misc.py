@@ -457,6 +457,37 @@ def return_heroes(count):
     vision.wait_ready("is_quest_home")
 
 
+def form_team():
+    """From town: create a team named q, put 3 heroes in it, delete it again, then back to town."""
+    inp.click_until("hero_btn", "is_hero_list")
+    inp.click("team_open")
+    vision.wait_ready("is_team_panel")
+    inp.click("team_add")
+    vision.wait_ready("is_team_name_dialog")
+    inp.click("team_name_field")
+    vision.wait_ready("is_team_name_ime")  # the phone's own keyboard
+    inp.click("team_name_key_q")
+    inp.wait(vision.MIN_CLICK_GAP)
+    inp.click("team_name_ime_ok")
+    vision.wait_ready("is_team_name_typed")
+    inp.click("team_name_confirm")
+    vision.wait_ready("is_team_panel", "is_team_slot1_empty", "is_team_slot2_empty", "is_team_slot3_empty")
+    for i in range(1, 4):
+        inp.click(f"team_hero{i}")
+        vision.wait_ready(f"is_team_hero{i}_sel")
+    # deleting cannot be undone: only when the team under the trash button is the new one
+    if not vision.find_template(vision.grab(), "team_name_q"):
+        raise RuntimeError("垃圾桶上方的隊名不是剛建的 q，不刪；請手動處理")
+    inp.click("team_delete")
+    vision.wait_ready("is_team_delete_dialog", "is_team_delete_ok")
+    inp.click("team_delete_confirm")
+    vision.wait_ready("is_team_panel")
+    inp.click("quest_close")  # the 隊伍編制 X sits where the quest panel X is
+    vision.wait_ready("is_hero_list")
+    inp.click("quest_close")  # so does the hero list X
+    vision.wait_ready("is_quest_home")
+
+
 def support_lord_heroes(count, evolved):
     """From town: send `count` heroes, fewest ★ first, to 領主支援, then back to town.
     evolved=True sends 進化英雄 (★4 filter alone), False sends 支援英雄 (支援英雄 filter alone)."""

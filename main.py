@@ -59,6 +59,8 @@ TASKS = {f.__name__: f for f in DAILY} | {
     "support_lord_heroes": misc.support_lord_heroes,
     "run_return_hero_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_return_hero_quest),
     "return_heroes": misc.return_heroes,
+    "run_team_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_team_quest),
+    "form_team": misc.form_team,
     "run_friend_hero_quest":lambda goal: rank_quest.run_until_done(goal, rank_quest.run_friend_hero_quest),
     "friend_hero_battle": lambda: rank_quest.run_friend_hero_quest.body(None),
     "run_hero_support_quest": lambda goal: rank_quest.run_until_done(goal, rank_quest.run_hero_support_quest),

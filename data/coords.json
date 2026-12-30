@@ -1093,5 +1093,16 @@
   "hero_return_slot1": {"x": 156, "y": 185, "comment": "返回王國選取-第一排第1格"},
   "hero_return_decide": {"x": 808, "y": 443, "comment": "返回王國選取-決定返回"},
   "hero_return_confirm": {"x": 493, "y": 398, "comment": "返回王國確認框-確認"},
-  "hero_return_honor_ok": {"x": 477, "y": 399, "comment": "返回王國-獲得榮譽-確認"}
+  "hero_return_honor_ok": {"x": 477, "y": 399, "comment": "返回王國-獲得榮譽-確認"},
+  "team_open": {"x": 779, "y": 426, "comment": "英雄清單-隊伍編制"},
+  "team_add": {"x": 138, "y": 439, "comment": "隊伍編制-＋新增隊伍"},
+  "team_name_field": {"x": 486, "y": 227, "comment": "創建隊伍-名稱欄"},
+  "team_name_key_q": {"x": 71, "y": 270, "comment": "手機鍵盤-q"},
+  "team_name_ime_ok": {"x": 908, "y": 167, "comment": "手機鍵盤輸入列-確定"},
+  "team_name_confirm": {"x": 482, "y": 338, "comment": "創建隊伍-確認"},
+  "team_hero1": {"x": 476, "y": 183, "comment": "隊伍編制-英雄清單第1隻"},
+  "team_hero2": {"x": 541, "y": 183, "comment": "隊伍編制-英雄清單第2隻"},
+  "team_hero3": {"x": 607, "y": 183, "comment": "隊伍編制-英雄清單第3隻"},
+  "team_delete": {"x": 380, "y": 292, "comment": "隊伍編制-新隊伍的垃圾桶"},
+  "team_delete_confirm": {"x": 551, "y": 383, "comment": "刪除隊伍-刪除"}
 }

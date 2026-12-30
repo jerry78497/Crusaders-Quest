@@ -221,6 +221,12 @@ def run_return_hero_quest(row):
     misc.return_heroes(int(row["count"]))
 
 
+@runner(goto=False, max_tries=1)  # a misread finish must not create teams again
+def run_team_quest(row):
+    """Rank quest 編制隊伍: create, fill and delete a team from town."""
+    misc.form_team()
+
+
 @runner(goto=False)
 def run_hero_support_quest(row):
     """Rank quests 派遣進化/支援英雄支援領主: send heroes to the lord from town; the goal arrow is not needed."""

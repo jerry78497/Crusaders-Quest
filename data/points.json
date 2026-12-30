@@ -993,5 +993,17 @@
   "is_hero_return_no_evolved": {"x": 460, "y": 274, "target_rgb": [185, 171, 135], "tolerance": 0.95, "comment": "返回王國確認框-進化英雄列灰（0 位）"},
   "is_hero_return_no_hidden": {"x": 460, "y": 307, "target_rgb": [185, 171, 135], "tolerance": 0.95, "comment": "返回王國確認框-隱藏版英雄列灰（0 位）"},
   "is_hero_return_honor": {"x": 440, "y": 385, "target_rgb": [57, 199, 226], "tolerance": 0.95, "comment": "返回王國-獲得榮譽（確認鈕藍）"},
-  "is_hero_return_honor_bg": {"x": 390, "y": 392, "target_rgb": [10, 8, 4], "tolerance": 0.95, "comment": "返回王國-獲得榮譽（確認框此處是藍，這裡是暗底）"}
+  "is_hero_return_honor_bg": {"x": 390, "y": 392, "target_rgb": [10, 8, 4], "tolerance": 0.95, "comment": "返回王國-獲得榮譽（確認框此處是藍，這裡是暗底）"},
+  "is_team_panel": {"x": 125, "y": 428, "target_rgb": [57, 198, 226], "tolerance": 0.95, "comment": "隊伍編制畫面（＋ 藍鈕）"},
+  "is_team_name_dialog": {"x": 430, "y": 325, "target_rgb": [155, 151, 140], "tolerance": 0.95, "comment": "創建隊伍框（確認鈕灰）"},
+  "is_team_name_ime": {"x": 400, "y": 165, "target_rgb": [255, 255, 255], "tolerance": 0.95, "comment": "手機鍵盤輸入列（白）"},
+  "is_team_name_typed": {"x": 430, "y": 325, "target_rgb": [59, 200, 230], "tolerance": 0.95, "comment": "創建隊伍框-已輸入名稱（確認鈕藍）"},
+  "is_team_slot1_empty": {"x": 140, "y": 190, "target_rgb": [83, 72, 59], "tolerance": 0.95, "comment": "新隊伍第1格空"},
+  "is_team_slot2_empty": {"x": 205, "y": 190, "target_rgb": [86, 71, 57], "tolerance": 0.95, "comment": "新隊伍第2格空"},
+  "is_team_slot3_empty": {"x": 268, "y": 190, "target_rgb": [82, 72, 60], "tolerance": 0.95, "comment": "新隊伍第3格空"},
+  "is_team_hero1_sel": {"x": 451, "y": 170, "target_rgb": [58, 186, 195], "tolerance": 0.95, "comment": "隊伍編制-英雄清單第1隻已上場（藍底）"},
+  "is_team_hero2_sel": {"x": 517, "y": 170, "target_rgb": [58, 186, 195], "tolerance": 0.95, "comment": "隊伍編制-英雄清單第2隻已上場（藍底）"},
+  "is_team_hero3_sel": {"x": 583, "y": 170, "target_rgb": [58, 186, 195], "tolerance": 0.95, "comment": "隊伍編制-英雄清單第3隻已上場（藍底）"},
+  "is_team_delete_dialog": {"x": 360, "y": 375, "target_rgb": [255, 127, 78], "tolerance": 0.95, "comment": "刪除隊伍框（取消 紅鈕）"},
+  "is_team_delete_ok": {"x": 505, "y": 375, "target_rgb": [60, 198, 226], "tolerance": 0.95, "comment": "刪除隊伍框（刪除 藍鈕）"}
 }
