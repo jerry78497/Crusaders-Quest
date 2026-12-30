@@ -55,8 +55,6 @@
 
 - [coding] 「Hot time 獎勵」視窗會蓋住主畫面，流程在 `wait_ready` 逾時中斷（2026-12-27 18:00 出現一次；時段另有 08:00、12:00）— `core/vision.py:wait_ready` — 2026-12-27
 - 果實超過 300：`prepare_stage` → `sell_fruits` 正常賣出未實機 — `stage.py:prepare_stage`, `inventory.py` — 2026-12-20
-- 釣魚中跳即興問答：`detect_cast_rod` 跳小窗提醒未實機 — `fishing.py:detect_cast_rod` — 2026-12-20
-- 打關卡／競技場時跳即興問答：`check_battle_ready`、`check_JJC_tickets` 的暫停未實機（古代訓練場進場已實機）— `battle.py` — 2026-12-25
 
 ## D. 排程框架（設計題，先對齊大方向再開 note）
 
