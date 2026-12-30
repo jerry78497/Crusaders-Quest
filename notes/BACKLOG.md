@@ -48,7 +48,6 @@
 
 - 英雄支援選到的英雄分散在 2 塊以上農地時：連續立即收成未實機（1 塊已實機）— `misc.py:support_lord_heroes, harvest_selected_plot` — 2026-12-31
 - [coding] 委託次數已是 5 卻讀成空白，原因不明（24 次重試重現不了）；`set_count` 已改成重讀 3 次並存 `runs/count_misread-*.png`，再出現時看截圖找原因 — `input.py:set_count` — 2026-12-29
-- popo 賣入場券時：`buy_from_popo` 買入場券未實機（鑰匙付款已實機）— `popo_merchant.py:buy_visible` — 2026-12-28
 - 委託提早結束、popo 沒出現（滿倉或肉不足）：`farm_popo` 逾時 raise、不重刷，未實機 — `popo_merchant.py:farm_popo` — 2026-12-28
 - 換行標題（團長嗎4）出現時：實機標題分數若低於 0.5 會變 unknown（表外任務擋下回 unknown 已於 2026-12-24 實機正常）— `rank_list.py:read_quest_detail, TITLE_MIN_RATIO` — 2026-12-24
 
