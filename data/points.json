@@ -852,7 +852,7 @@
   "is_hero_support_panel": {"x": 186, "y": 70, "target_rgb": [65, 57, 39], "tolerance": 0.95, "comment": "英雄支援頁（標題列左側底色）"},
   "is_support_filter_menu": {"x": 225, "y": 257, "target_rgb": [254, 180, 81], "tolerance": 0.95, "comment": "英雄支援-排序篩選面板開著（友好度橘鈕）"},
   "is_support_filter_closed": {"x": 225, "y": 257, "target_rgb": [172, 144, 115], "tolerance": 0.95, "comment": "英雄支援-篩選面板已關（同位置露出背景）"},
-  "is_support_filter_on": {"x": 366, "y": 400, "target_rgb": [115, 161, 61], "tolerance": 0.95, "comment": "英雄支援-篩選「支援英雄」亮（綠）；要關掉，否則與★4疊加"},
+  "is_support_filter_on": {"x": 366, "y": 400, "target_rgb": [115, 161, 61], "tolerance": 0.95, "comment": "英雄支援-篩選「支援英雄」亮（綠）；要關掉，否則與白色卷軸疊加"},
   "is_support_confirm_dialog": {"x": 520, "y": 425, "target_rgb": [60, 199, 230], "tolerance": 0.95, "comment": "英雄支援-確定支援對話框（確認鈕藍）"},
   "is_support_anim": {"x": 40, "y": 250, "target_rgb": [0, 0, 0], "tolerance": 0.95, "comment": "英雄支援-送出後的過場動畫（左側黑邊）"},
   "is_support_slot1_sel": {"x": 430, "y": 215, "target_rgb": [176, 105, 16], "tolerance": 0.95, "comment": "英雄支援-第一排第1格已選（橘框）"},
@@ -863,8 +863,8 @@
   "is_support_reward_on": {"x": 270, "y": 337, "target_rgb": [69, 194, 220], "tolerance": 0.95, "comment": "英雄支援-追加支援獎勵可領（藍；領完變灰）"},
   "is_support_reward_popup": {"x": 740, "y": 430, "target_rgb": [60, 198, 229], "tolerance": 0.95, "comment": "英雄支援-獲得獎勵視窗（確認鈕藍）"},
   "is_support_filter_hero_off": {"x": 366, "y": 400, "target_rgb": [84, 72, 58], "tolerance": 0.95, "comment": "英雄支援-篩選「支援英雄」暗（關）"},
-  "is_support_filter_star4_on": {"x": 302, "y": 374, "target_rgb": [118, 162, 62], "tolerance": 0.95, "comment": "英雄支援-篩選★4亮（綠）＝進化英雄；狀態會保留到下次"},
-  "is_support_filter_star4_off": {"x": 302, "y": 374, "target_rgb": [84, 71, 59], "tolerance": 0.95, "comment": "英雄支援-篩選★4暗（關）"},
+  "is_support_filter_white_on": {"x": 267, "y": 400, "target_rgb": [116, 161, 61], "tolerance": 0.95, "comment": "英雄支援-篩選白色卷軸亮（綠）＝進化英雄；狀態會保留到下次"},
+  "is_support_filter_white_off": {"x": 267, "y": 400, "target_rgb": [84, 72, 58], "tolerance": 0.95, "comment": "英雄支援-篩選白色卷軸暗（關）"},
   "is_support_sort_desc": {"x": 504, "y": 418, "target_rgb": [231, 193, 51], "tolerance": 0.95, "comment": "英雄支援-排序 ▼ 降冪（黃）；▲ 時這點是暗底"},
   "is_support_sort_asc": {"x": 504, "y": 422, "target_rgb": [226, 192, 45], "tolerance": 0.95, "comment": "英雄支援-排序 ▲ 升冪（黃）；▼ 時這點是暗底"},
   "is_prepare_member1_empty": {"x": 225, "y": 150, "target_rgb": [48, 35, 30], "tolerance": 0.95, "comment": "戰鬥準備-隊伍第1格空（點頭像拿掉隊員後的剪影）"},
@@ -1005,5 +1005,9 @@
   "is_team_hero2_sel": {"x": 517, "y": 170, "target_rgb": [58, 186, 195], "tolerance": 0.95, "comment": "隊伍編制-英雄清單第2隻已上場（藍底）"},
   "is_team_hero3_sel": {"x": 583, "y": 170, "target_rgb": [58, 186, 195], "tolerance": 0.95, "comment": "隊伍編制-英雄清單第3隻已上場（藍底）"},
   "is_team_delete_dialog": {"x": 360, "y": 375, "target_rgb": [255, 127, 78], "tolerance": 0.95, "comment": "刪除隊伍框（取消 紅鈕）"},
-  "is_team_delete_ok": {"x": 505, "y": 375, "target_rgb": [60, 198, 226], "tolerance": 0.95, "comment": "刪除隊伍框（刪除 藍鈕）"}
+  "is_team_delete_ok": {"x": 505, "y": 375, "target_rgb": [60, 198, 226], "tolerance": 0.95, "comment": "刪除隊伍框（刪除 藍鈕）"},
+  "is_support_growing_dialog": {"x": 505, "y": 360, "target_rgb": [61, 199, 228], "tolerance": 0.95, "comment": "英雄支援-所選英雄栽培中（確認鈕藍）"},
+  "is_orchard": {"x": 110, "y": 64, "target_rgb": [71, 62, 47], "tolerance": 0.95, "comment": "果樹園（標題列底色）"},
+  "is_orchard_harvest_dialog": {"x": 335, "y": 425, "target_rgb": [255, 127, 80], "tolerance": 0.95, "comment": "果樹園-立即收成確認框（取消 紅鈕）"},
+  "is_orchard_harvest_result": {"x": 420, "y": 445, "target_rgb": [58, 199, 228], "tolerance": 0.95, "comment": "果樹園-栽培結果（確認鈕藍）"}
 }

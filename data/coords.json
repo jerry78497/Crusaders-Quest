@@ -1005,7 +1005,7 @@
   "support_slot5": {"x": 728, "y": 175, "comment": "英雄支援-第一排第5格（篩選面板開著時點這裡只會關面板）"},
   "support_reward": {"x": 293, "y": 337, "comment": "英雄支援-追加支援獎勵"},
   "support_reward_ok": {"x": 762, "y": 435, "comment": "英雄支援-獲得獎勵-確認"},
-  "support_filter_star4": {"x": 311, "y": 366, "comment": "英雄支援-篩選面板-★4"},
+  "support_filter_white": {"x": 277, "y": 409, "comment": "英雄支援-篩選面板-白色卷軸"},
   "support_sort_dir": {"x": 508, "y": 421, "comment": "英雄支援-排序方向鈕（▼/▲ 切換）"},
   "prepare_member1": {"x": 225, "y": 147, "comment": "戰鬥準備-隊伍第1格頭像（點一下拿掉隊員）"},
   "prepare_friend_tab": {"x": 735, "y": 218, "comment": "戰鬥準備-好友分頁"},
@@ -1104,5 +1104,8 @@
   "team_hero2": {"x": 541, "y": 183, "comment": "隊伍編制-英雄清單第2隻"},
   "team_hero3": {"x": 607, "y": 183, "comment": "隊伍編制-英雄清單第3隻"},
   "team_delete": {"x": 380, "y": 292, "comment": "隊伍編制-新隊伍的垃圾桶"},
-  "team_delete_confirm": {"x": 551, "y": 383, "comment": "刪除隊伍-刪除"}
+  "team_delete_confirm": {"x": 551, "y": 383, "comment": "刪除隊伍-刪除"},
+  "support_growing_ok": {"x": 552, "y": 374, "comment": "英雄支援-栽培中（要前往該農地嗎）-確認"},
+  "orchard_harvest_ok": {"x": 550, "y": 422, "comment": "果樹園-立即收成（花生命淨水）-確認"},
+  "orchard_result_ok": {"x": 480, "y": 443, "comment": "果樹園-栽培結果-確認"}
 }

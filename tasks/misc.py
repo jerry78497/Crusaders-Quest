@@ -9,6 +9,8 @@ ALCHEMY_DRAG = (320, 420, 320, 180)  # x1, y1, x2, y2 over the recipe list
 LEARN_TRY_TIMEOUT = 60  # s per 直到大成功 run before stopping and learning again; one run took ~75 s (150 RANK points + 5,000 gold a try)
 SUPPORT_SLOTS = 5  # only the first row of the 英雄支援 list is registered (user: pick from the left of row 1)
 RETURN_SLOTS = 8  # first row of the hero list; no quest tier is known to need more
+ORCHARD_DRAG = (766, 358, 766, 188)  # x1, y1, x2, y2 over the plot list; one drag shows the last plot
+ORCHARD_BTN_THRESHOLD = 0.1  # the list can stop between pixels (0.004); screens without the button score over 0.4
 HERO_CARD_PITCH = 90.7  # px between hero list cards
 BINGO_ORANGE = (255, 148, 12)  # prize-line cell background; flipped is green (135,194,87), unflipped grey (128,124,102)
 BINGO_CELL_EDGE = 22  # px up-left of a cell center: plain background, clear of the reward icon
@@ -488,9 +490,29 @@ def form_team():
     vision.wait_ready("is_quest_home")
 
 
+def harvest_selected_plot():
+    """In 果樹園: 立即收成 the selected plot (costs 生命淨水), then close 果樹園."""
+    vision.wait_ready("is_orchard")
+    # the button sits under the selected plot, so its height varies; the last plots can be below the list edge
+    button = vision.locate_template(vision.grab(), "orchard_harvest_btn", ORCHARD_BTN_THRESHOLD)
+    if not button:
+        inp.drag(*ORCHARD_DRAG, 0.6, 0.4)
+        vision.wait_ready("is_orchard")
+        button = vision.locate_template(vision.grab(), "orchard_harvest_btn", ORCHARD_BTN_THRESHOLD)
+    if not button:
+        raise RuntimeError("果樹園找不到「立即收成」按鈕")
+    inp.click_xy(*button)
+    vision.wait_ready("is_orchard_harvest_dialog")
+    inp.click("orchard_harvest_ok")
+    vision.wait_ready("is_orchard_harvest_result")
+    inp.click("orchard_result_ok")
+    vision.wait_ready("is_orchard")
+    inp.click("orchard_close")
+
+
 def support_lord_heroes(count, evolved):
     """From town: send `count` heroes, fewest ★ first, to 領主支援, then back to town.
-    evolved=True sends 進化英雄 (★4 filter alone), False sends 支援英雄 (支援英雄 filter alone)."""
+    evolved=True sends 進化英雄 (white scroll filter alone), False sends 支援英雄 (支援英雄 filter alone)."""
     if count > SUPPORT_SLOTS:
         raise RuntimeError(f"支援英雄要 {count} 隻，只登記了第一排 {SUPPORT_SLOTS} 格")
     inp.click_until("home_lord", "is_lord_panel")
@@ -505,7 +527,7 @@ def support_lord_heroes(count, evolved):
     # filters stay as last left and stack, so set each one; a blind click can toggle one off
     frame = vision.wait_ready("is_support_filter_menu")
     for toggle, on, off, want_on in (("support_filter_hero", "is_support_filter_on", "is_support_filter_hero_off", not evolved),
-                                     ("support_filter_star4", "is_support_filter_star4_on", "is_support_filter_star4_off", evolved)):
+                                     ("support_filter_white", "is_support_filter_white_on", "is_support_filter_white_off", evolved)):
         if vision.match(frame, on) != want_on:
             inp.click(toggle)
             frame = vision.wait_ready(on if want_on else off)
@@ -514,11 +536,19 @@ def support_lord_heroes(count, evolved):
     if not vision.match(vision.wait_ready("is_support_filter_closed"), "is_support_sort_asc"):
         inp.click("support_sort_dir")
         vision.wait_ready("is_support_sort_asc")
-    for i in range(1, count + 1):
-        inp.click(f"support_slot{i}")
-        vision.wait_ready(f"is_support_slot{i}_sel")
-    inp.click("support_decide")
-    vision.wait_ready("is_support_confirm_dialog")
+    # heroes growing fruit in 果樹園 must be harvested first, one plot per dialog; the way back clears the selection
+    for _ in range(count + 1):
+        for i in range(1, count + 1):
+            inp.click(f"support_slot{i}")
+            vision.wait_ready(f"is_support_slot{i}_sel")
+        inp.click("support_decide")
+        if vision.wait_any("is_support_growing_dialog", "is_support_confirm_dialog") == "is_support_confirm_dialog":
+            break
+        inp.click("support_growing_ok")
+        harvest_selected_plot()
+        vision.wait_ready("is_hero_support_panel")
+    else:
+        raise RuntimeError(f"收成 {count + 1} 次後，所選英雄仍在栽培中")
     inp.click("support_confirm_ok")
     vision.wait_ready("is_support_anim")
     inp.click_until("support_anim_skip", "is_hero_support_panel")

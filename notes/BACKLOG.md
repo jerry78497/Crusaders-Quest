@@ -40,13 +40,13 @@
 
 ## B. 等任務（清單出現該任務時順便做）
 
-- 進化英雄前往支援（派 ★4 英雄給領主）：還沒實機跑過，接到時看送出的是不是 ★4、任務有沒有完成。跑完後，下次專業支援英雄要看 ★4 篩選有沒有關掉（支援英雄篩選與排序已於 2026-12-30 實機通過）— `misc.py:support_lord_heroes` — 2026-12-30
 - 使用1連鎖方塊：`run_chain_quest` 計數規則沒和遊戲對過（3連鎖 2026-12-24 接任務實機完成）；1連鎖方塊的基本功很重要1、3、4 照 wiki 補，未實機，接任務跑一次看 `is_quest_done` — `rank_quests.csv`, `battle.py:CLICK_COUNTS` — 2026-12-23
 - 正在繼承中。團長2、3：照 wiki 補（升 2、3 級），目標文字沒看過，若不是「繼承」會變 unknown；`inherit_hero` 連續繼承 2 次以上也未實機 — `rank_quests.csv`, `misc.py:inherit_hero` — 2026-12-28
 - 編制隊伍（`run_team_quest`）：放完英雄後會刪掉該隊，使用者只驗證過「不刪」會完成；接到任務時看刪掉後任務有沒有完成 — `misc.py:form_team` — 2026-12-31
 
 ## C. 等狀態（遊戲出現該狀態時順便做）
 
+- 英雄支援選到的英雄分散在 2 塊以上農地時：連續立即收成未實機（1 塊已實機）— `misc.py:support_lord_heroes, harvest_selected_plot` — 2026-12-31
 - [coding] 委託次數已是 5 卻讀成空白，原因不明（24 次重試重現不了）；`set_count` 已改成重讀 3 次並存 `runs/count_misread-*.png`，再出現時看截圖找原因 — `input.py:set_count` — 2026-12-29
 - popo 賣入場券時：`buy_from_popo` 買入場券未實機（鑰匙付款已實機）— `popo_merchant.py:buy_visible` — 2026-12-28
 - 委託提早結束、popo 沒出現（滿倉或肉不足）：`farm_popo` 逾時 raise、不重刷，未實機 — `popo_merchant.py:farm_popo` — 2026-12-28
