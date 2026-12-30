@@ -213,3 +213,6 @@ title,goal,count,handling,runner
 正在繼承中。團長3,繼承,3,done_by_script,run_inherit_quest
 造訪故鄉4,英雄返回,1,done_by_script,run_return_hero_quest
 編制隊伍,編制隊伍,1,done_by_script,run_team_quest
+禮尚往來1,贈予好友榮譽,5,done_by_daily,
+完成第2季羅德企業總部,完成第2季羅德企業總部,3,done_by_script,run_stage_quest
+學習技能2,技能修練,2,done_by_script,run_skill_train_quest

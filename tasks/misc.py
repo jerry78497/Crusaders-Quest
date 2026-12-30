@@ -360,22 +360,8 @@ def ascend_weapon():
     vision.wait_ready("is_quest_home")
 
 
-def learn_skill():
-    """From town: train the first skill of the first ★4 hero (filtered) with 直到大成功 checked, then back to town."""
-    inp.click_until("hero_btn", "is_hero_list")
-    inp.click("hero_filter_menu")
-    frame = vision.wait_ready("is_hero_filter_menu")
-    # the filter may be kept from the last visit, and a second click would clear it
-    for toggle, on in (("hero_filter_star4", "is_hero_star4_on"), ("hero_filter_scroll3", "is_hero_scroll3_on")):
-        if not vision.match(frame, on):
-            inp.click(toggle)
-            frame = vision.wait_ready(on)
-    inp.click("hero_filter_menu")
-    vision.wait_ready("is_hero_list")
-    inp.click_until("hero_list_first", "is_hero_info")
-    inp.click("hero_info_skill")
-    vision.wait_ready("is_skill_lab")
-    inp.click("skill_lab_first")
+def train_until_great():
+    """In 技能研究所 with a skill open: train with 直到大成功 checked until 大成功; ends on the result screen."""
     while True:
         vision.wait_ready("is_skill_train_btn")
         inp.click("skill_train")
@@ -396,6 +382,49 @@ def learn_skill():
             # the stopped result has the same 確認 as a 大成功; 重新嘗試 there would only try once
             vision.wait_ready("is_learn_skill_done")
             inp.click("learn_done_confirm")
+
+
+def train_times(times):
+    """In 技能研究所 with a skill open: train it `times` times, 直到大成功 unchecked; ends on the result screen."""
+    vision.wait_ready("is_skill_train_btn")
+    inp.click("skill_train")
+    if vision.match(vision.wait_ready("is_learn_skill_dialog"), "is_learn_until_great_on"):
+        inp.click("learn_until_great")
+        vision.wait_ready("is_learn_until_great_off")
+    inp.click("learn_confirm")
+    for i in range(times):
+        if i:
+            vision.wait_ready("is_learn_retry")
+            # the old result still on screen would count as this try: go on only once it is gone
+            while vision.see("is_learn_retry"):
+                inp.click("learn_retry")
+                inp.wait(vision.MIN_CLICK_GAP)
+        # a hero that already has a special skill asks once more before overwriting it
+        if vision.wait_any("is_learn_skill_done", "is_skill_overwrite_dialog", timeout=LEARN_TRY_TIMEOUT) == "is_skill_overwrite_dialog":
+            inp.click("learn_confirm")
+            vision.wait_ready("is_learn_skill_done", timeout=LEARN_TRY_TIMEOUT)
+
+
+def learn_skill(times=None):
+    """From town: train the first skill of the first ★4 hero (filtered) until 大成功, or `times` times if given, then back to town."""
+    inp.click_until("hero_btn", "is_hero_list")
+    inp.click("hero_filter_menu")
+    frame = vision.wait_ready("is_hero_filter_menu")
+    # the filter may be kept from the last visit, and a second click would clear it
+    for toggle, on in (("hero_filter_star4", "is_hero_star4_on"), ("hero_filter_scroll3", "is_hero_scroll3_on")):
+        if not vision.match(frame, on):
+            inp.click(toggle)
+            frame = vision.wait_ready(on)
+    inp.click("hero_filter_menu")
+    vision.wait_ready("is_hero_list")
+    inp.click_until("hero_list_first", "is_hero_info")
+    inp.click("hero_info_skill")
+    vision.wait_ready("is_skill_lab")
+    inp.click("skill_lab_first")
+    if times:
+        train_times(times)
+    else:
+        train_until_great()
     inp.click("learn_done_confirm")
     vision.wait_ready("is_skill_lab")
     inp.click("skill_lab_close")

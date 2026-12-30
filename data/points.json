@@ -1009,5 +1009,7 @@
   "is_support_growing_dialog": {"x": 505, "y": 360, "target_rgb": [61, 199, 228], "tolerance": 0.95, "comment": "英雄支援-所選英雄栽培中（確認鈕藍）"},
   "is_orchard": {"x": 110, "y": 64, "target_rgb": [71, 62, 47], "tolerance": 0.95, "comment": "果樹園（標題列底色）"},
   "is_orchard_harvest_dialog": {"x": 335, "y": 425, "target_rgb": [255, 127, 80], "tolerance": 0.95, "comment": "果樹園-立即收成確認框（取消 紅鈕）"},
-  "is_orchard_harvest_result": {"x": 420, "y": 445, "target_rgb": [58, 199, 228], "tolerance": 0.95, "comment": "果樹園-栽培結果（確認鈕藍）"}
+  "is_orchard_harvest_result": {"x": 420, "y": 445, "target_rgb": [58, 199, 228], "tolerance": 0.95, "comment": "果樹園-栽培結果（確認鈕藍）"},
+  "is_learn_until_great_off": {"x": 574, "y": 366, "target_rgb": [86, 72, 57], "tolerance": 0.95, "comment": "學習技能-直到大成功連續傳授 未勾"},
+  "is_learn_retry": {"x": 750, "y": 402, "target_rgb": [158, 218, 83], "tolerance": 0.95, "comment": "完成學習技能-重新嘗試鈕（綠）"}
 }

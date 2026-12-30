@@ -139,6 +139,12 @@ def run_skill_quest(row):
     misc.learn_skill()
 
 
+@runner(goto=False)
+def run_skill_train_quest(row):
+    """Rank quest 技能修練: train a skill count times from town, any result counts."""
+    misc.learn_skill(int(row["count"]))
+
+
 @runner(goto=True)
 def run_ring_quest(row):
     """Rank quest 轉換戒指選項: the goal arrow opens 裝備's ring tab; convert a ring option count times."""

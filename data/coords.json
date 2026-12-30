@@ -1107,5 +1107,6 @@
   "team_delete_confirm": {"x": 551, "y": 383, "comment": "刪除隊伍-刪除"},
   "support_growing_ok": {"x": 552, "y": 374, "comment": "英雄支援-栽培中（要前往該農地嗎）-確認"},
   "orchard_harvest_ok": {"x": 550, "y": 422, "comment": "果樹園-立即收成（花生命淨水）-確認"},
-  "orchard_result_ok": {"x": 480, "y": 443, "comment": "果樹園-栽培結果-確認"}
+  "orchard_result_ok": {"x": 480, "y": 443, "comment": "果樹園-栽培結果-確認"},
+  "learn_retry": {"x": 763, "y": 391, "comment": "完成學習技能-重新嘗試（再練一次）"}
 }
