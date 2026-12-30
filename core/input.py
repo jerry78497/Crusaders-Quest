@@ -18,6 +18,7 @@ JITTER = 5  # px of random offset per click
 DRAG_STEPS = 50
 RETRY_AFTER = 3.0  # s without a reaction before click_until clicks again; panels open within ~1 s
 RETRY_TRIES = 8  # covers the ~10 s town settle with margin
+COUNT_READS = 3  # a correct 5 once read as empty (2026-12-29); a wrong count still fails every read
 MARK_STYLE = [((0, 0, 0), 5), ((255, 0, 255), 2)]  # black outline, then magenta: visible on any button color
 
 modes = set()  # subset of {"record", "step", "show"}; set by main.py from CLI flags
@@ -121,9 +122,14 @@ def set_count(name, count):
         click(f"{name}_plus")
         wait(vision.MIN_CLICK_GAP)
     # a dropped click or too little of the resource would set a smaller number without any error
-    shown = vision.read_text(vision.grab(), f"{name}_count", "eng", vision.DIGITS_CONFIG)
-    if shown != str(count):
-        raise RuntimeError(f"{name} 次數要 {count}，畫面是 {shown!r}（資源不夠或點擊被吞）")
+    for _ in range(COUNT_READS):
+        frame = vision.grab()
+        shown = vision.read_text(frame, f"{name}_count", "eng", vision.DIGITS_CONFIG)
+        if shown == str(count):
+            return
+        print(f"{name} 次數讀到 {shown!r}，應為 {count}，截圖 {save_frame('count_misread', frame)}")
+        wait(vision.MIN_CLICK_GAP)
+    raise RuntimeError(f"{name} 次數要 {count}，畫面是 {shown!r}（資源不夠或點擊被吞）")
 
 
 def click_xy(x, y):

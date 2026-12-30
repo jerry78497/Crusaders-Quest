@@ -10,8 +10,11 @@ title,goal,count,handling,runner
 完成第2季皇城庭院,完成銅鐵意志,3,done_by_script,run_stage_quest
 完成第2季宮廷城門前,完成忠誠的形態,3,done_by_script,run_stage_quest
 完成第2季斯諾里艾塔,完成第2季斯諾里艾塔,3,done_by_script,run_stage_quest
+完成第2季夢幻神殿下層,完成第2季夢幻神殿下層,3,done_by_script,run_stage_quest
+完成第2季被遺棄的別宮關卡,完成別宮關卡,3,done_by_script,run_stage_quest
 完成天空的實驗船!1,完成天界外圍,1,done_by_script,run_stage_quest
 完成伊甸瓦克舊城!1,完成伊甸瓦克舊城,1,done_by_script,run_stage_quest
+完成伊甸瓦克舊城!2,完成伊甸瓦克舊城,3,done_by_script,run_stage_quest
 完成雄偉的皇城！1,完成雄偉的皇室,1,done_by_script,run_stage_quest
 完成雄偉的皇城！2,完成雄偉的皇室,3,done_by_script,run_stage_quest
 遺失物,完成雄偉的皇室,5,done_by_script,run_stage_quest
@@ -127,6 +130,7 @@ title,goal,count,handling,runner
 海瑟拉最佳垂釣者!4,捕魚,7,done_by_script,run_fishing_quest
 海瑟拉最佳垂釣者!5,捕魚,10,done_by_script,run_fishing_quest
 海瑟拉最佳姜太公!1,捕魚,15,done_by_script,run_fishing_quest
+海瑟拉最佳姜太公!2,捕魚,20,done_by_script,run_fishing_quest
 進化英雄前往支援1,派遣進化英雄支援領主,1,done_by_script,run_hero_support_quest
 進化英雄前往支援2,派遣進化英雄支援領主,2,done_by_script,run_hero_support_quest
 專業支援英雄1,派遣支援英雄支援領主,1,done_by_script,run_hero_support_quest
@@ -141,6 +145,7 @@ title,goal,count,handling,runner
 變更戒指副選項3,轉換戒指選項,3,done_by_script,run_ring_quest
 鬥技場挑戰!1,鬥技場對戰,1,done_by_script,
 鬥技場挑戰!3,鬥技場對戰,1,done_by_script,
+鬥技場挑戰!4,鬥技場對戰,1,done_by_script,
 鬥技場熟客,鬥技場對戰,1,done_by_script,
 禮尚往來3,贈予好友榮譽,15,done_by_daily,
 每日任務!1,完成每日任務,3,done_by_daily,
@@ -201,3 +206,5 @@ title,goal,count,handling,runner
 正在繼承中。團長1,繼承,1,done_by_script,run_inherit_quest
 正在繼承中。團長2,繼承,2,done_by_script,run_inherit_quest
 正在繼承中。團長3,繼承,3,done_by_script,run_inherit_quest
+造訪故鄉4,英雄返回,1,too_hard_to_script,
+編制隊伍,編制隊伍,1,too_hard_to_script,

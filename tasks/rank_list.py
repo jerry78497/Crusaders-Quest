@@ -207,9 +207,11 @@ def read_quest_detail(frame):
         rows = [row for row in rows if title_number(row["title"]) == number]
     # an unregistered quest can land on a near goal: its title body must also score highest on this row
     title = vision.read_text(frame, "quest_title", threshold=TITLE_THRESHOLD)
-    if len(rows) == 1:
+    if rows:
         scores = {title_body(row["title"]): SequenceMatcher(None, title_body(title), title_body(row["title"])).ratio()
                   for row in quest_table()}
+        # two series can share goal and number (捕魚: 垂釣者!2, 姜太公!2): the title body picks one
+        rows.sort(key=lambda row: scores[title_body(row["title"])], reverse=True)
         title_score = scores[title_body(rows[0]["title"])]
         # "in", not equality: OCR adds stray characters around the name (上貝拉, 使用女神貝拉%)
         names_read = all(name in title and name in goal for name in LOOKALIKE_NAMES if name in best)

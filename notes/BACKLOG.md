@@ -46,6 +46,7 @@
 
 ## C. 等狀態（遊戲出現該狀態時順便做）
 
+- [coding] 委託次數已是 5 卻讀成空白，原因不明（24 次重試重現不了）；`set_count` 已改成重讀 3 次並存 `runs/count_misread-*.png`，再出現時看截圖找原因 — `input.py:set_count` — 2026-12-29
 - popo 賣入場券時：`buy_from_popo` 買入場券未實機（鑰匙付款已實機）— `popo_merchant.py:buy_visible` — 2026-12-28
 - 委託提早結束、popo 沒出現（滿倉或肉不足）：`farm_popo` 逾時 raise、不重刷，未實機 — `popo_merchant.py:farm_popo` — 2026-12-28
 - 加倍日：`complete_all` 加倍日分支（紫金一起領）未實機；非加倍日留紫金已實機（046）— `rank_list.py:complete_all` — 2026-12-25
