@@ -21,6 +21,7 @@ title,goal,count,handling,runner
 完成勞工們居住區!1,完成勞工們居住區,1,done_by_script,run_stage_quest
 完成勞工們居住區!2,完成勞工們居住區,3,done_by_script,run_stage_quest
 完成極地的幻影!1,完成極地的幻影,1,done_by_script,run_stage_quest
+完成極地的幻影!2,完成極地的幻影,3,done_by_script,run_stage_quest
 完成隱蔽的別宮1,完成隱蔽的別宮,1,done_by_script,run_stage_quest
 完成隱蔽的別宮2,完成隱蔽的別宮,3,done_by_script,run_stage_quest
 完成混亂的城市關卡1,完成混亂的城市,1,done_by_script,run_stage_quest
@@ -134,6 +135,7 @@ title,goal,count,handling,runner
 進化英雄前往支援1,派遣進化英雄支援領主,1,done_by_script,run_hero_support_quest
 進化英雄前往支援2,派遣進化英雄支援領主,2,done_by_script,run_hero_support_quest
 專業支援英雄1,派遣支援英雄支援領主,1,done_by_script,run_hero_support_quest
+專業支援英雄2,派遣支援英雄支援領主,2,done_by_script,run_hero_support_quest
 我朋友很多4,使用好友的英雄,1,done_by_script,run_friend_hero_quest
 訓練英雄3,英雄訓練,5,done_by_script,
 神秘果實1,餵食果實,2,done_by_script,run_fruit_quest
@@ -144,6 +146,7 @@ title,goal,count,handling,runner
 變更戒指副選項2,轉換戒指選項,2,done_by_script,run_ring_quest
 變更戒指副選項3,轉換戒指選項,3,done_by_script,run_ring_quest
 鬥技場挑戰!1,鬥技場對戰,1,done_by_script,
+鬥技場挑戰!2,鬥技場對戰,1,done_by_script,
 鬥技場挑戰!3,鬥技場對戰,1,done_by_script,
 鬥技場挑戰!4,鬥技場對戰,1,done_by_script,
 鬥技場熟客,鬥技場對戰,1,done_by_script,
@@ -152,6 +155,7 @@ title,goal,count,handling,runner
 每日任務!2,完成每日任務,4,done_by_daily,
 每日任務!3,完成每日任務,5,done_by_daily,
 每日任務!4,完成每日任務,30,done_by_daily,
+完成靈魂要塞關卡1,完成靈魂要塞,1,done_by_daily,
 完成靈魂要塞關卡2,完成靈魂要塞,2,done_by_daily,
 完成靈魂要塞關卡3,完成靈魂要塞,3,done_by_daily,
 完成靈魂要塞關卡4,完成靈魂要塞,4,done_by_daily,
@@ -159,6 +163,7 @@ title,goal,count,handling,runner
 新的危險1,完成暗黑行軍(拉爾),1,done_by_daily,
 夜幕低垂,完成猛進的黑暗(拉爾),1,done_by_daily,
 紅蓮遠征隊1,進行紅蓮之力,1,done_by_daily,
+靈魂要塞遠征隊4,進行靈魂要塞,4,done_by_daily,
 我要成為果實之王!1,完成果樹園栽培,1,done_by_daily,
 我要成為果實之王!2,完成果樹園栽培,2,done_by_daily,
 進入競技場1,使用競技場入場券,1,done_by_daily,
