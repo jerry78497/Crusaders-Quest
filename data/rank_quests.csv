@@ -190,6 +190,7 @@ title,goal,count,handling,runner
 勇士團團長!金幣夠用嗎?4,使用金幣,50000,too_hard_to_script,
 勇士團團長!金幣夠用嗎?5,使用金幣,200000,too_hard_to_script,
 勇士團團長!金幣夠用嗎?6,使用金幣,300000,too_hard_to_script,
+貓咪與海3,使用釣魚金幣,5000,done_by_script,run_fishing_coin_quest
 貓咪與海4,使用釣魚金幣,10000,done_by_script,run_fishing_coin_quest
 武器分解1,武器分解,1,done_by_script,run_weapon_dismantle_quest
 武器分解2,武器分解,2,done_by_script,run_weapon_dismantle_quest
